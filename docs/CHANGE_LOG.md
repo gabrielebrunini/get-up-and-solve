@@ -77,3 +77,11 @@ Every departure from the brief, and why. "Evidence" points to `MARKET_AUDIT.md` 
 - Scrambles for KITCHEN, GARDEN, CANDLE and TORTOISE were replaced. Each had a second valid answer.
 - MOUNTAIN was dropped from the missing-vowels puzzle because MAINTAIN also fits.
 - The first version of the cryptograms had several valid readings. Hint letters are now chosen to leave exactly one.
+
+## Illustration and proofreading pass, December 27, 2026
+
+Hands that were meant to rest on a chair now reach the chair back. Days 5, 8, 14, 16, 20, 25 and 28 had arms that stopped short, so the drawing disagreed with the step. Day 15 and the march in Day 21 now show the opposite arm and knee in a front view. Day 16, step 3, keeps the fingertips on the chair.
+
+Text fixes: Day 1 "you decide"; Day 2 "Fewer buzzes mean"; Day 4 no longer names January; Day 6 "nothing there"; Day 7 "did not work"; Day 10 and Day 14 now say the lean is backward, matching the drawing; Day 25 "If your knees hurt."
+
+The book stays at 100 pages. The author allowed 100 to 120, and nothing in this pass needed another page.

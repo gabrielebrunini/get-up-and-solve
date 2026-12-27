@@ -137,7 +137,7 @@ This week you only watch your habits. No grand gestures.
 
 **Today's screen rule:** Eat one meal today with your phone out of reach.
 
-**Why it helps.** When the phone is next to your plate, your hand decides. When it is across the room, you do.
+**Why it helps.** When the phone is next to your plate, your hand decides. When it is across the room, you decide.
 
 - Pick the meal now. Breakfast counts.
 - Put the phone in another room before you sit down.
@@ -192,7 +192,7 @@ DAY 02 | WEEK 1: NOTICE
 
 **Today's screen rule:** Turn off notifications from every app. Keep the ones from people.
 
-**Why it helps.** A buzz feels urgent even when it is only a shoe sale. Fewer buzzes means fewer reasons to look.
+**Why it helps.** A buzz feels urgent even when it is only a shoe sale. Fewer buzzes mean fewer reasons to look.
 
 - In your phone's settings, search for "Notifications".
 - Leave calls and messages on. Switch the rest off for today.
@@ -331,7 +331,7 @@ Illustration: `illustrations/svg/day04-*.svg`
 
 Join the dots in order, starting at 1. Join the last dot back to 1.
 
-*It has been waiting by the door since January.*
+*It has been waiting by the door.*
 
 No wrong answers here
 
@@ -412,7 +412,7 @@ DAY 06 | WEEK 1: NOTICE
 
 **Today's screen rule:** During one wait today, look up instead of down.
 
-**Why it helps.** A line, an elevator, a kettle. Small waits are where most quick checks begin, and nothing in there needs checking.
+**Why it helps.** A line, an elevator, a kettle. Small waits are where most quick checks begin, and nothing there needs checking.
 
 - Choose one wait: the bus, the coffee line, the microwave.
 - Look around and find three things you had not noticed.
@@ -470,7 +470,7 @@ DAY 07 | WEEK 1: NOTICE
 **Why it helps.** You picked a 30-minute window on page 4. After a week, you know whether it was a plan or a wish.
 
 - If it worked on most days, keep it.
-- If it did not, move it to a calmer hour. Shorter is fine.
+- If it did not work, move it to a calmer hour. Shorter is fine.
 
 **5-minute movement snack: Gentle Flow 1**
 
@@ -646,7 +646,7 @@ DAY 10 | WEEK 2: SPACE
 Where: Desk. Level: Gentle. Good for: upper back
 
 1. Sit tall. Cradle your head in both hands.
-2. Breathe out. Lean your upper back over the top of the chair.
+2. Breathe out. Lean back until your upper back rests on the chair.
 3. Breathe in and come back to tall.
 
 **8 slow leans. Rest 20 seconds. Do 4 sets.**
@@ -866,7 +866,7 @@ DAY 14 | WEEK 2: SPACE
 Where: Living room. Level: Gentle. Good for: hips, upper back and legs
 
 1. Hold a chair. Step one leg back, bend both knees. 20 seconds each.
-2. Sit. Head in your hands. Lean over the chair back 5 times.
+2. Sit. Head in your hands. Lean back over the chair back 5 times.
 3. Stand up and march in place for 20 steps.
 
 **Go from 1 to 3 without hurrying. Do 3 rounds.**
@@ -1488,7 +1488,7 @@ Easier: Dip only a few inches.
 
 Harder: Take 3 seconds on the way down.
 
-Take care: Do your knees hurt? Stop and do slow sit-to-stands from a chair instead.
+Take care: If your knees hurt, stop and do slow sit-to-stands from a chair instead.
 
 Illustration: `illustrations/svg/day25-*.svg`
 

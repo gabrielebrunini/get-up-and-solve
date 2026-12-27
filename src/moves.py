@@ -107,10 +107,11 @@ def chair_facing_away(s, x):
 
 def d5():
     hair = "pony"; out = []
-    s = new(); t = chair_facing_away(s, 24); Side(hip=(0, HY), arm=dict(to=(20, 47), bend=-1, end=-10), leg2=(-90, -90, 0), hair=hair).draw(s); floor(s, -34, 48); out.append(s)
-    s = new(); chair_facing_away(s, 24); Side(hip=(-14, HY - 1.2), torso=48, neck=44, head=44, arm=dict(to=(20.5, 47), bend=-1, end=-10), leg=dict(to=(-17, AY)), leg2=dict(to=(-13, AY)), hair=hair).draw(s); floor(s, -34, 48)
+    # chair close enough that a standing arm can rest on the back
+    s = new(); t = chair_facing_away(s, 16); Side(hip=(0, HY), arm=dict(to=(13.6, 46.2), bend=-1, end=-20), leg2=(-90, -90, 0), hair=hair).draw(s); floor(s, -34, 40); out.append(s)
+    s = new(); chair_facing_away(s, 24); Side(hip=(-14, HY - 1.2), torso=48, neck=44, head=44, arm=dict(to=(21.6, 46.2), bend=-1, end=-16), leg=dict(to=(-17, AY)), leg2=dict(to=(-13, AY)), hair=hair).draw(s); floor(s, -34, 48)
     arrow(s, [(-14, 14), (-27, 14)]); out.append(s)
-    s = new(); chair_facing_away(s, 24); Side(hip=(-35, HY - 1.2), torso=5, neck=0, head=-4, arm=dict(to=(20.5, 47.4), bend=-1, end=-4), leg=dict(to=(-33, AY)), leg2=dict(to=(-30, AY)), hair=hair).draw(s); floor(s, -48, 46)
+    s = new(); chair_facing_away(s, 24); Side(hip=(-35, HY - 1.2), torso=5, neck=0, head=-4, arm=dict(to=(21.6, 46.4), bend=-1, end=-8), leg=dict(to=(-33, AY)), leg2=dict(to=(-30, AY)), hair=hair).draw(s); floor(s, -48, 46)
     arrow(s, [(-36, 66), (-50, 66)]); out.append(s)
     return out, (-51, -2, 46, 104)
 
@@ -140,7 +141,7 @@ def d7():
     hair = "curly"; out = []
     s = new(); Side(hip=(0, HY), arm=(-100, -86), leg2=(-90, -90, 0), neck=93, head=90, hair=hair, shoulder_shift=(-2.0, 1.8)).draw(s); arc_arrow(s, (-3, 77), 12.5, 118, 262); floor(s, -20, 20); out.append(s)
     s = new(); Side(hip=(0, HY), torso=91, curve=-2.4, neck=93, head=98, arm=dict(to=(-13.5, 53.5), bend=-1, end=-120), leg2=(-90, -90, 0), hair=hair).draw(s); floor(s, -20, 20); arrow(s, [(11, 66), (17, 70), (17, 79)]); out.append(s)
-    s = new(); chair(s, 18, facing=1); Side(hip=(-41, HY - 1.2), torso=5, neck=0, head=-4, arm=dict(to=(14.5, 47.4), bend=-1, end=-4), leg=dict(to=(-39, AY)), leg2=dict(to=(-36, AY)), hair=hair).draw(s); floor(s, -54, 40); arrow(s, [(-42, 66), (-56, 66)]); out.append(s)
+    s = new(); chair(s, 18, facing=1); Side(hip=(-41, HY - 1.2), torso=5, neck=0, head=-4, arm=dict(to=(15.6, 46.4), bend=-1, end=-8), leg=dict(to=(-39, AY)), leg2=dict(to=(-36, AY)), hair=hair).draw(s); floor(s, -54, 40); arrow(s, [(-42, 66), (-56, 66)]); out.append(s)
     return out, [(-48, -2, 48, 104), (-48, -2, 48, 104), (-56, -2, 40, 104)]
 
 
@@ -148,13 +149,14 @@ def d7():
 
 def d8():
     hair = "bun"; out = []
-    s = new(); chair(s, 34, facing=1); Side(hip=(0, HY), leg2=(-90, -90, 0), arm=dict(to=(29, 46.5), bend=-1, end=-10), arm2=(-92, -86), hair=hair).draw(s); floor(s, -34, 56); out.append(s)
-    pose = dict(leg2=dict(to=(12.5, AY), end=0), leg=dict(to=(-26, 7.6), end=-42), arm2=dict(to=(29.5, 46.5), bend=-1, end=-10), hair=hair)
-    s = new(); chair(s, 34, facing=1); Side(hip=(-4, 45), torso=86, arm=(-92, -84), **pose).draw(s); floor(s, -34, 56); arrow(s, [(-12, 14), (-25, 18)]) if False else None
-    arrow(s, [(-6, -5), (-26, -5)]); out.append(s)
-    s = new(); chair(s, 34, facing=1); Side(hip=(-1.5, 43.6), torso=92, arm=dict(to=(5.5, 48), bend=-1, end=-20), **pose).draw(s); floor(s, -34, 56)
-    arc_arrow(s, (-3, 45), 14, 200, 262); out.append(s)
-    return out, (-36, -8, 57, 102)
+    # one hand stays on the chair back in every panel
+    s = new(); chair(s, 16, facing=1); Side(hip=(0, HY), leg2=(-90, -90, 0), arm=dict(to=(13.6, 46.2), bend=-1, end=-20), arm2=(-92, -86), hair=hair).draw(s); floor(s, -34, 40); out.append(s)
+    pose = dict(leg2=dict(to=(8.5, AY), end=0), leg=dict(to=(-24, 7.6), end=-42), arm=dict(to=(15.6, 46.2), bend=-1, end=-16), hair=hair)
+    s = new(); chair(s, 18, facing=1); Side(hip=(-2, 45), torso=86, arm2=(-92, -84), **pose).draw(s); floor(s, -34, 42)
+    arrow(s, [(-8, -5), (-26, -5)]); out.append(s)
+    s = new(); chair(s, 18, facing=1); Side(hip=(-0.5, 43.6), torso=92, arm2=dict(to=(4.5, 48), bend=-1, end=-20), **pose).draw(s); floor(s, -34, 42)
+    arc_arrow(s, (-2, 45), 14, 200, 262); out.append(s)
+    return out, (-36, -8, 44, 102)
 
 
 def mat(s, x0, x1):
@@ -220,11 +222,11 @@ def d13():
 
 def d14():
     hair = "bald"; out = []
-    s = new(); chair(s, 30, facing=1); Side(hip=(-6, 43.8), torso=91, leg2=dict(to=(8.5, AY)), leg=dict(to=(-28, 7.6), end=-42), arm2=dict(to=(25.5, 46.5), bend=-1, end=-10), arm=(-92, -84), hair=hair).draw(s); floor(s, -38, 50); arc_arrow(s, (-7, 45), 14, 200, 262); out.append(s)
+    s = new(); chair(s, 18, facing=1); Side(hip=(-4, 43.8), torso=91, leg2=dict(to=(8.5, AY)), leg=dict(to=(-26, 7.6), end=-42), arm=dict(to=(15.6, 46.2), bend=-1, end=-16), arm2=(-92, -84), hair=hair).draw(s); floor(s, -38, 42); arc_arrow(s, (-5, 45), 14, 200, 262); out.append(s)
     kw = dict(torso=104, curve=-3.2, neck=116, head=116); t = Side(hip=(0, SH), **kw); h = add(t.neck_top, d2(178, 7.4))
     s = new(); seated(s, hair, arm=dict(to=h, bend=-1, end=191), arm2="none", **kw); floor(s, -34, 48); arc_arrow(s, (-2, 58), 30, 74, 104); out.append(s)
     s = new(); march(s, 0, hair, reach=False); floor(s, -34, 40); out.append(s)
-    return out, (-39, -3, 50, 102)
+    return out, (-39, -3, 44, 102)
 
 
 # --- week 3 -----------------------------------------------------------------
@@ -239,21 +241,36 @@ def march(s, x, hair, reach=True, far=False):
     return Side(hip=(x, HY), torso=90, leg=dn if far else up, leg2=up if far else dn, arm=hi if far else lo, arm2=lo if far else hi, hair=hair).draw(s)
 
 
+def march_front(s, hair, right=True):
+    """Front view. right=True lifts the viewer's right knee and the opposite arm."""
+    stand = (-88, -90)
+    knee_r = (28, -78, 0.4, 0.62, 0.95)
+    knee_l = (152, -102, -0.4, 0.62, 0.95)
+    down_r, down_l = (-78, -84), (-102, -96)
+    up_r, up_l = (78, 92), (102, 88)
+    if right:
+        Front(hip=(0, HY), hair=hair, legR=knee_r, legL=stand, leg_over="R", armR=down_r, armL=up_l).draw(s)
+    else:
+        Front(hip=(0, HY), hair=hair, legL=knee_l, legR=stand, leg_over="L", armL=down_l, armR=up_r).draw(s)
+
+
 def d15():
     hair = "short"; out = []
-    s = new(); Side(hip=(0, HY), leg2=(-90, -90, 0), hair=hair).draw(s); floor(s, -20, 32); out.append(s)
-    s = new(); march(s, 0, hair); floor(s, -20, 32); arrow(s, [(33, 34), (33, 48)]); out.append(s)
-    s = new(); march(s, 0, hair, far=True); floor(s, -20, 32); arrow(s, [(13, 100), (13, 114)]); out.append(s)
-    return out, (-20, -2, 37, 121)
+    s = new(); Front(hip=(0, HY), hair=hair).draw(s); floor(s, -22, 22); out.append(s)
+    s = new(); march_front(s, hair, right=True); floor(s, -22, 22); arrow(s, [(16, 28), (16, 42)]); out.append(s)
+    s = new(); march_front(s, hair, right=False); floor(s, -22, 22); arrow(s, [(-16, 28), (-16, 42)]); out.append(s)
+    return out, (-28, -2, 28, 112)
 
 
 def d16():
     hair = "pony"; out = []
-    s = new(); chair(s, 25, facing=1); Side(hip=(0, HY), leg2=(-90, -90, 0), arm=(-92, -86), arm2=dict(to=(21, 46.8), bend=-1, end=-10), hair=hair).draw(s); floor(s, -26, 48); out.append(s)
+    hold = dict(to=(13.6, 46.2), bend=-1, end=-20)
+    s = new(); chair(s, 16, facing=1); Side(hip=(0, HY), leg2=(-90, -90, 0), arm=(-92, -86), arm2=hold, hair=hair).draw(s); floor(s, -26, 40); out.append(s)
     lift = (-66, -128, -36)
-    s = new(); chair(s, 25, facing=1); Side(hip=(0, HY), leg=lift, leg2=(-90, -90, 0), arm=(-92, -86), arm2=dict(to=(21, 46.8), bend=-1, end=-10), hair=hair).draw(s); floor(s, -26, 48); arrow(s, [(-16, 5), (-16, 17)]); out.append(s)
-    s = new(); chair(s, 25, facing=1); Side(hip=(0, HY), leg=lift, leg2=(-90, -90, 0), arm=(-60, -46), arm2=(-28, -8), hair=hair).draw(s); floor(s, -26, 48); out.append(s)
-    return out, (-24, -2, 47, 103)
+    s = new(); chair(s, 16, facing=1); Side(hip=(0, HY), leg=lift, leg2=(-90, -90, 0), arm=(-92, -86), arm2=hold, hair=hair).draw(s); floor(s, -26, 40); arrow(s, [(-16, 5), (-16, 17)]); out.append(s)
+    # fingertips still touch the chair; the harder hover is not this step
+    s = new(); chair(s, 16, facing=1); Side(hip=(0, HY), leg=lift, leg2=(-90, -90, 0), arm=(-92, -86), arm2=dict(to=(13.2, 46.6), bend=-1, end=-8), hair=hair).draw(s); floor(s, -26, 40); out.append(s)
+    return out, (-24, -2, 40, 103)
 
 
 def d17():
@@ -292,17 +309,18 @@ def d19():
 
 def d20():
     hair = "short"; out = []
-    s = new(); chair(s, 25, facing=1); Side(hip=(0, HY), leg2=(-90, -90, 0), arm=dict(to=(21, 46.8), bend=-1, end=-10), hair=hair).draw(s); floor(s, -20, 48); out.append(s)
-    s = new(); chair(s, 25, facing=1)
-    Side(hip=(3, HY + 6.4), leg=(-90, -90, -40), leg2=(-90, -90, -40), arm=dict(to=(21, 46.8), bend=-1, end=-10), hair=hair).draw(s); floor(s, -20, 48); arrow(s, [(-12, 4), (-12, 16)]); out.append(s)
-    s = new(); chair(s, 25, facing=1); f = Side(hip=(0, HY), leg=(-52, -108, 0), leg2=(-90, -90, 0), arm=(-92, -86), arm2=dict(to=(21, 46.8), bend=-1, end=-10), hair=hair).draw(s); floor(s, -20, 48)
+    hold = dict(to=(13.6, 46.2), bend=-1, end=-20)
+    s = new(); chair(s, 16, facing=1); Side(hip=(0, HY), leg2=(-90, -90, 0), arm=hold, hair=hair).draw(s); floor(s, -20, 40); out.append(s)
+    s = new(); chair(s, 13, facing=1)
+    Side(hip=(0.4, HY + 1.5), leg=(-90, -90, -38), leg2=(-90, -90, -38), arm=dict(to=(10.6, 48.4), bend=-1, end=-40), hair=hair).draw(s); floor(s, -20, 36); arrow(s, [(-12, 4), (-12, 12)]); out.append(s)
+    s = new(); chair(s, 16, facing=1); f = Side(hip=(0, HY), leg=(-52, -108, 0), leg2=(-90, -90, 0), arm=(-92, -86), arm2=hold, hair=hair).draw(s); floor(s, -20, 40)
     arc_arrow(s, add(f.an, (7.5, -0.5)), 6.8, -75, 130, head=3.0); out.append(s)
-    return out, (-18, -4, 47, 110)
+    return out, (-18, -4, 40, 110)
 
 
 def d21():
     hair = "bob"; out = []
-    s = new(); march(s, 0, hair); floor(s, -22, 32); arrow(s, [(33, 34), (33, 48)]); out.append(s)
+    s = new(); march_front(s, hair, right=True); floor(s, -22, 22); arrow(s, [(16, 28), (16, 42)]); out.append(s)
     s = new(); wx = 38; t = 72; ank = (-13, AY + 1); hip = add(ank, d2(t, 46.6))
     Side(hip=hip, torso=t, neck=t, head=t, arm=dict(to=(wx - 3.2, 72), bend=-1, end=84), leg=(t + 180, t + 180, -8), leg2=(t + 180, t + 180, -8), hair=hair).draw(s); wall(s, wx, 112); floor(s, -26, wx); arrow(s, [(-8, 90), (3, 87)]); out.append(s)
     s = new(); chair(s, -9); Side(hip=(3.5, 35), torso=56, neck=62, head=72, leg=dict(to=(20, AY), bend=1), leg2=dict(to=(17, AY), bend=1), arm=(-6, 4), hair=hair).draw(s); floor(s, -16, 42); arrow(s, [(-10, 50), (-8, 64)]); out.append(s)
@@ -349,12 +367,12 @@ def d25():
     hair = "bald"; out = []
     # chair beside the figure, on the far side, so it never hides the legs
     def pose(s, hip, torso=90):
-        chair(s, 33, facing=1)
-        Side(hip=hip, torso=torso, leg2=dict(to=(15, AY), bend=1), leg=dict(to=(-22, 7.8), end=-44, bend=1), arm2=dict(to=(29, 46.8), bend=-1, end=-10), arm=(-92, -86), hair=hair).draw(s); floor(s, -34, 56)
+        chair(s, 18, facing=1)
+        Side(hip=hip, torso=torso, leg2=dict(to=(12, AY), bend=1), leg=dict(to=(-22, 7.8), end=-44, bend=1), arm=dict(to=(15.6, 46.2), bend=-1, end=-16), arm2=(-92, -86), hair=hair).draw(s); floor(s, -34, 42)
     s = new(); pose(s, (-3, 47)); out.append(s)
     s = new(); pose(s, (-2, 33)); arrow(s, [(-19, 62), (-19, 46)]); out.append(s)
     s = new(); pose(s, (-3, 47)); arrow(s, [(-19, 50), (-19, 66)]); out.append(s)
-    return out, (-34, -2, 57, 100)
+    return out, (-34, -2, 44, 100)
 
 
 def d26():
@@ -380,7 +398,7 @@ def d27():
 def d28():
     hair = "short"; out = []
     s = new(); chair(s, -9); Side(hip=(3.5, 35), torso=56, neck=62, head=72, leg=dict(to=(20, AY), bend=1), leg2=dict(to=(17, AY), bend=1), arm=(-6, 4), hair=hair).draw(s); floor(s, -16, 42); arrow(s, [(-10, 50), (-8, 64)]); out.append(s)
-    s = new(); chair(s, 25, facing=1); Side(hip=(3, HY + 6.4), leg=(-90, -90, -40), leg2=(-90, -90, -40), arm=dict(to=(21, 46.8), bend=-1, end=-10), hair=hair).draw(s); floor(s, -20, 48); arrow(s, [(-12, 4), (-12, 16)]); out.append(s)
+    s = new(); chair(s, 13, facing=1); Side(hip=(0.4, HY + 1.5), leg=(-90, -90, -38), leg2=(-90, -90, -38), arm=dict(to=(10.6, 48.4), bend=-1, end=-40), hair=hair).draw(s); floor(s, -20, 36); arrow(s, [(-12, 4), (-12, 12)]); out.append(s)
     s = new(); Front(hip=(2, HY), hair=hair, lean=-19, armR=(98, 122), armL=(-108, -96), legR=(-84, -90), legL=(-96, -90)).draw(s); floor(s, -26, 26); arc_arrow(s, (4, 74), 37, 62, 92); out.append(s)
     return out, None
 
