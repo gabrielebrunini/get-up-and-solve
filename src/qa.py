@@ -97,7 +97,9 @@ B, W, S = 9, 432, 16.2; safe = [(B + 18, B + W - 18), (B + W, B + W + S), (B + W
 bar = pymupdf.Rect(279, 552.6, 423, 639)
 for b in cv[0].get_text("dict")["blocks"]:
     for l in b.get("lines", []):
-        x0, y0, x1, y1 = l["bbox"]; s = "".join(q["text"] for q in l["spans"])
+        x0, y0, x1, y1 = l["bbox"]
+        if abs(l["dir"][0]) > .5: y0 = min(q["origin"][1] - .76 * q["size"] for q in l["spans"])  # top of the letters, not of the line box
+        s = "".join(q["text"] for q in l["spans"])
         if not any(a - .6 <= x0 and x1 <= c + .6 for a, c in safe) or y0 < B + 9 or y1 > 657 - 9: bad.append(s)
         if pymupdf.Rect(l["bbox"]).intersects(bar): bad.append("barcode: " + s)
 sp = [l["bbox"] for b in cv[0].get_text("dict")["blocks"] for l in b.get("lines", []) if abs(l["dir"][1]) > .5]
@@ -109,6 +111,8 @@ ok("Spine text stays inside the 0.1 in safe strip (within 0.01 in)", len(dk) and
 b = im[int(7.70 * 300):int(8.85 * 300), int(3.90 * 300):int(5.85 * 300)]; ok("Barcode area is blank white", b.min() >= 250, b.min())
 edge = [im[2, :-1], im[-3, :-1], im[:, 2], im[:, -3]]; ok("Background reaches all four bleed edges", all((e.min(1) < 235).all() for e in edge))
 ok("Cover title and subtitle match the KDP fields", cfg.SUBTITLE in ct and cfg.TITLE.upper() in ct, "")
+ok("Title page carries the same title and subtitle", cfg.TITLE.upper() in flat[0] and cfg.SUBTITLE in flat[0], "")
+ok("The old title is gone from the interior and cover", not any("scroll less" in t.lower() for t in flat + [ct]), "")
 
 if os.path.exists(f"{ROOT}/docs/listing.md"):
     L = open(f"{ROOT}/docs/listing.md").read(); desc = re.search(r"```html\n(.*?)```", L, re.S)[1].strip()

@@ -107,7 +107,7 @@
  {
   "check": "Spine text stays inside the 0.1 in safe strip (within 0.01 in)",
   "result": "PASS",
-  "detail": "0.060 in from left fold, 0.060 in from right fold"
+  "detail": "0.080 in from left fold, 0.060 in from right fold"
  },
  {
   "check": "Barcode area is blank white",
@@ -125,9 +125,19 @@
   "detail": ""
  },
  {
+  "check": "Title page carries the same title and subtitle",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "The old title is gone from the interior and cover",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
   "check": "Description under 4,000 characters with tags",
   "result": "PASS",
-  "detail": "1963"
+  "detail": "1957"
  },
  {
   "check": "Description claims clean",
@@ -137,7 +147,7 @@
  {
   "check": "Seven keyword slots, 50 characters or fewer, no title words",
   "result": "PASS",
-  "detail": "[38, 40, 42, 44, 40, 46, 40]"
+  "detail": "[42, 40, 46, 44, 47, 46, 43]"
  },
  {
   "check": "No word repeated across keyword slots",

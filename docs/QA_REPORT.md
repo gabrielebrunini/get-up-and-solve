@@ -29,13 +29,15 @@ Run on the finished PDFs by `src/qa.py`, December 27, 2026.
 | Cover fonts embedded | PASS |  |
 | Cover claims clean | PASS | clean |
 | Cover text at least 0.25 in inside trim, barcode box empty | PASS | all lines inside |
-| Spine text stays inside the 0.1 in safe strip (within 0.01 in) | PASS | 0.060 in from left fold, 0.060 in from right fold |
+| Spine text stays inside the 0.1 in safe strip (within 0.01 in) | PASS | 0.080 in from left fold, 0.060 in from right fold |
 | Barcode area is blank white | PASS | 255 |
 | Background reaches all four bleed edges | PASS |  |
 | Cover title and subtitle match the KDP fields | PASS |  |
-| Description under 4,000 characters with tags | PASS | 1963 |
+| Title page carries the same title and subtitle | PASS |  |
+| The old title is gone from the interior and cover | PASS |  |
+| Description under 4,000 characters with tags | PASS | 1957 |
 | Description claims clean | PASS | [] |
-| Seven keyword slots, 50 characters or fewer, no title words | PASS | [38, 40, 42, 44, 40, 46, 40] |
+| Seven keyword slots, 50 characters or fewer, no title words | PASS | [42, 40, 46, 44, 47, 46, 43] |
 | No word repeated across keyword slots | PASS | [] |
 
 Layout was also checked in the browser before printing: no overflow, no overlaps, nothing outside the text block.
@@ -75,6 +77,6 @@ Layout was also checked in the browser before printing: no overflow, no overlaps
 4. **KDP's previewer**, for both files.
 5. **At least five puzzles of different kinds**, solved by hand on paper.
 6. **The safety text on page 2**, ideally by a lawyer.
-7. **A trademark search** for the title on the USPTO site.
+7. **A trademark search** for "get up and solve" on the USPTO site. ESPN holds a live mark for GET UP alone.
 8. **Category names** inside KDP.
 9. **The author name** on pages 1, 2 and 100, and in the copyright line.

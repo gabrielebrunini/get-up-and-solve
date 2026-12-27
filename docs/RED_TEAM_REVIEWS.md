@@ -42,7 +42,7 @@ Read against the finished pages for Days 1, 8, 15 and 30. These are imagined rea
 | All the answers | Back | Yes, for everything that has one. Drawing pages have none |
 | Every puzzle checked for one correct solution | Listing | Yes, for the 54 with answers. Word searches: every word appears once |
 | No app, nothing to scan | Back, listing | Yes |
-| Screen-free | Title | Yes for the book. Six rules change something on the phone. Disclosed |
+| Screen-free | Subtitle | Yes for the book. Six rules change something on the phone. Disclosed |
 | Any health, focus or screen-time result | Nowhere | Not claimed |
 
 ## 4. Kill list: parts of the brief that were cut or should be
@@ -53,15 +53,15 @@ Read against the finished pages for Days 1, 8, 15 and 30. These are imagined rea
 4. **Deep teal as the lead cover color. Cut.** Rivals own it.
 5. **"Habit tracker no journaling" and "phone addiction" keywords. Cut.** Wrong buyers.
 6. **The New Year launch. Cut.** Review alone can take 3 to 4 weeks.
-7. **The title. Should change.** Your decision.
-8. **100 pages. Should grow.** Your decision.
+7. **The title "Scroll Less, Move More". Cut.** You chose *Get Up and Solve*.
+8. **100 pages. Should grow.** You chose to test this length first.
 
 ## 5. The case against publishing
 
-This book arrives late. *The Brain Stack* already offers puzzles, movement and a phone-down habit, with 260 pages, 65 ratings and a promise of no AI art. Ours has 100 pages, no ratings, no author with a following and AI in every part of it. The title sends anyone who half-remembers it to a page of "Scroll Less, Live More". Amazon is full of 30-day phone books that nobody has rated. Two books with nearly this exact idea, *Brain & Body Wellness* and *Body & Brain: 30-Day Challenge*, show no ratings at all. Ads will not rescue it: we lose money above a 40.8% ACOS, and one puzzle publisher reports 50 to 70%. The January rush is over before review can finish. The trend that proves demand may be gone by the time we have ten reviews. A reader who wants puzzles gets more elsewhere. A reader who wants exercise watches a video. A stricter producer would stop, spend the same effort on a 160-page brain-stack book with a searchable name, and launch it before September.
+This book arrives late. *The Brain Stack* already offers puzzles, movement and a phone-down habit, with 260 pages, 65 ratings and a promise of no AI art. Ours has 100 pages, no ratings, no author with a following and AI in every part of it. The new title is clear of rivals, but nobody searches for it. Amazon is full of 30-day phone books that nobody has rated. Two books with nearly this exact idea, *Brain & Body Wellness* and *Body & Brain: 30-Day Challenge*, show no ratings at all. Ads will not rescue it: we lose money above a 40.8% ACOS, and one puzzle publisher reports 50 to 70%. The January rush is over before review can finish. The trend that proves demand may be gone by the time we have ten reviews. A reader who wants puzzles gets more elsewhere. A reader who wants exercise watches a video. A stricter producer would stop, spend the same effort on a 160-page brain-stack book with a searchable name, and launch it before September.
 
 **Does it win?** Partly.
 
 - It **wins** against launching this edition with an ad budget and expecting profit.
 - It **does not win** against publishing it as a cheap test. Printing is on demand, the files exist, and the real risk is a proof copy, a professional movement check and your name on the cover.
-- It **wins** on what should come next. If only one book gets real money behind it, make it the longer one with the better title.
+- It **wins** on what should come next. If only one book gets real money behind it, make it the longer one.

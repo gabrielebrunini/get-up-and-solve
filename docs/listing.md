@@ -4,16 +4,12 @@
 
 | Field | Text |
 |---|---|
-| Title | Scroll Less, Move More |
-| Subtitle | The 30-Day Screen-Free Activity Book |
+| Title | Get Up and Solve |
+| Subtitle | The 30-Day Screen-Free Activity Book for Adults: 5-Minute Movement Breaks & Brain Puzzles |
 | Author | [AUTHOR NAME] |
 | Series, edition | Leave blank |
 
-**Optional longer subtitle, needs your approval:** "The 30-Day Screen-Free Activity Book for Adults: 5-Minute Movement Breaks & Brain Puzzles"
-
-- For: it says "adults". Amazon's autocomplete finishes `screen free activity book` with "for kids", so shoppers may assume this is for children. It also states the movement half in search results.
-- Against: the cover must carry the same words, which makes the type smaller.
-- My advice: take it. The gain in clarity is worth more than the clean cover.
+Type both exactly as shown. The cover and page 1 carry the same words, which KDP requires. Together they are 105 characters, under KDP's limit of 200.
 
 ## Keywords
 
@@ -21,15 +17,15 @@ Seven slots, 50 characters or fewer, no word repeated, none taken from the title
 
 | Slot | Text | Length |
 |---|---|---|
-| 1 | `brain stacking for adults analog hobby` | 38 |
+| 1 | `stacking analog hobby offline fun grownups` | 42 |
 | 2 | `digital detox workbook phone habit reset` | 40 |
-| 3 | `desk stretches chair exercise office break` | 42 |
+| 3 | `desk stretching chair exercises office workers` | 46 |
 | 4 | `sudoku mazes word search cryptogram nonogram` | 44 |
-| 5 | `stop doomscrolling offline fun women men` | 40 |
+| 5 | `stop doomscrolling scroll less unplug women men` | 47 |
 | 6 | `coworker birthday gift white elephant stocking` | 46 |
-| 7 | `unplug logic teasers doodle easy fitness` | 40 |
+| 7 | `logic teasers doodles easy fitness beginner` | 43 |
 
-"Brain stacking" is true of the contents: a small pile of offline activities. If the trend fades, replace slot 1 first.
+Slot 1 aims at "brain stacking". The word "brain" is already in the subtitle, so only "stacking" is needed. The phrase is true of the contents: a small pile of offline activities. INFERENCE: Amazon combines words from the title and the keyword slots, but it does not publish how much each one counts. If the trend fades, replace slot 1 first.
 
 ## Categories
 
@@ -45,7 +41,7 @@ Avoid Compulsive Behavior and other mental-health categories, where several riva
 
 ```html
 <p><b>Your thumb has done enough today. Give the rest of you a turn.</b></p>
-<p><b>Scroll Less, Move More</b> is a paper activity book for grown-ups who pick up the phone to check the weather and look up forty minutes later. It will not lecture you. It gives you something else to do.</p>
+<p><b>Get Up and Solve</b> is a paper activity book for grown-ups who pick up the phone to check the weather and look up forty minutes later. It will not lecture you. It gives you something else to do.</p>
 <p><b>How a day works</b></p>
 <ul>
 <li><b>One phone rule.</b> It lasts one day. Day 1: eat one meal with your phone out of reach.</li>

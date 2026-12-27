@@ -5,7 +5,7 @@ All data retrieved December 27, 2026 unless a line says otherwise. Labels: **FAC
 ## Read this first: what threatens the project
 
 1. **The concept is not new, and the closest rival is already winning.** *The Brain Stack: 60 Days of Daily Brain Puzzles, Adult Coloring Pages, Easy Mindful Movement & Journal Prompts* is self-published, 6x9, 260 pages, $17.95, out since October 30, 2026. It shows #21,838 in Books and 4.7 stars from 65 ratings ([product page](https://www.amazon.com/dp/B0HPWM21F6)). FACT. It offers puzzles, movement and a phone-down habit, which is our promise. It also advertises "no AI art", which we cannot say.
-2. **The locked title sits on a crowded phrase.** A search for `scroll less move more` returns a page of "Scroll Less, Live More" books. See the title section.
+2. **The first title sat on a crowded phrase.** A search for `scroll less move more` returns a page of "Scroll Less, Live More" books. **Resolved December 27, 2026:** the author changed the title to *Get Up and Solve*. See the title section.
 3. **"30-day phone detox" is flooded.** 16 of the top 20 results are under a year old, 11 are under 90 days old, 18 have zero ratings. FACT. A plain habit-and-tracker book would be the next one in that pile.
 4. **100 pages looks thin next to the books that sell.** The brain-stacking books run 136 to 264 pages at $9.99 to $17.95. FACT. See the page-count challenge.
 5. **The January window is gone.** Today is December 27. KDP says review of activity and puzzle books "might take 3-4 weeks" ([KDP low-content page](https://kdp.amazon.com/en_US/help/topic/GGE5T76TWKA85DJM)). FACT. A proof copy has to ship first. INFERENCE: the book would go live in late January or February at the earliest. Treat it as an evergreen launch, not a New Year launch.
@@ -40,7 +40,20 @@ All data retrieved December 27, 2026 unless a line says otherwise. Labels: **FAC
 
 Rejected: "Phone Down, Body Up", because BODY UP is a live registration in class 41.
 
-**What was built.** The locked title and subtitle, with MOVE MORE as the biggest thing on the cover. The title is one line in `src/config.py`, so changing it is a rebuild, not a redesign.
+**Decision, December 27, 2026.** The author chose **Get Up and Solve** with the subtitle *The 30-Day Screen-Free Activity Book for Adults: 5-Minute Movement Breaks & Brain Puzzles*. The book, cover and listing now carry both.
+
+**Second check of the new title, same day**
+
+| Check | What was seen | Label |
+|---|---|---|
+| Amazon Books, `get up and solve` without quotes | 16 results on page 1. None has this title. Mostly math and mystery puzzle books, many for children | FACT |
+| Web search for the exact phrase with book, puzzle, workbook | No book with this title | FACT |
+| Web search for the exact phrase as a trademark | No exact match | FACT |
+| GET UP on its own | Live registration held by ESPN (serial [88521631](https://www.trademarkia.com/get-up-88521631), education and entertainment services), and one by US Figure Skating (serial [86909451](https://www.trademarkia.com/get-up-86909451)) | FACT |
+
+INFERENCE: *Get Up and Solve* as a whole phrase looks clear for a book, and common words are hard to own. Two cautions. Do not shorten the name to "Get Up" in ads, a series name or merchandise. And search the USPTO site yourself, because it was not reachable from here. This is a database check, not legal advice.
+
+The new title has its own weak point: nobody searches for it either, and next to children's math books it could look like one. The words "for Adults" in the subtitle do that work now.
 
 ## LOCKED-ITEM CHALLENGE 2: 100 pages
 

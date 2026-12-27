@@ -3,8 +3,8 @@
 ## Before you press publish
 
 1. Put your author name in `src/config.py` and run `./build.sh`.
-2. Decide on the title and subtitle (`MARKET_AUDIT.md`, challenge 1, and `listing.md`).
-3. Search the USPTO trademark site for the title. It was not reachable from here.
+2. Search the USPTO trademark site for `"get up and solve"`. It was not reachable from here. ESPN holds a live mark for GET UP alone, so always use the full title.
+3. Skip ads at first. You chose to test this edition without an ad budget. The ad section below is for later, if at all.
 4. Do all 30 moves yourself with the book open. Then ask a physical therapist or certified trainer to read the 30 movement pages.
 5. Order a proof copy. Check the coral, the spine text, the answer pages and whether pencil shows through the paper.
 6. Give the proof to three people. Watch them do Day 1 without helping.
@@ -28,7 +28,7 @@ KDP says activity and puzzle books "might take 3-4 weeks" to review ([source](ht
 3. Keep $12.99 if units fall by less than 11%. ESTIMATE: 1 - (4.89 / 5.49) = 10.9%.
 4. Go back if they fall by more. Do not test in December.
 
-## A small ad test
+## A small ad test (later, optional)
 
 Ads start only after the first few ratings, and only with money you can lose.
 

@@ -6,8 +6,8 @@ Every departure from the brief, and why. "Evidence" points to `MARKET_AUDIT.md` 
 
 | Item | Status |
 |---|---|
-| Title and subtitle | Kept. Challenged in MA, "LOCKED-ITEM CHALLENGE 1" |
-| 100 pages | Kept. Challenged in MA, "LOCKED-ITEM CHALLENGE 2" |
+| Title and subtitle | **Changed with the author's approval, December 27, 2026.** Was *Scroll Less, Move More: The 30-Day Screen-Free Activity Book*. Now *Get Up and Solve: The 30-Day Screen-Free Activity Book for Adults: 5-Minute Movement Breaks & Brain Puzzles* |
+| 100 pages | Kept. Challenged in MA, "LOCKED-ITEM CHALLENGE 2". The author chose to test this length first, without an ad budget |
 | US market, 6x9, black and white, white paper, screen-free, no journaling, beginner-safe | Kept, no challenge |
 
 ## Changed because of evidence
@@ -59,6 +59,9 @@ Every departure from the brief, and why. "Evidence" points to `MARKET_AUDIT.md` 
 | 27 | Cream cover background | Coral | Cream melted into Amazon's white page in the shelf test |
 | 28 | Reading level Grade 7 to 8 | About Grade 1 to 4 by formula | Short instructions score low. Making them harder would help nobody. Adults do not notice, they just follow them |
 | 29 | Deep teal, coral, off-white, near-black | One yellow shirt added | Separates the third figure from the coral background |
+| 30 | "MOVE MORE" as the biggest words on the cover | "GET UP" and "SOLVE" at equal size | New title. The first figure sits with a phone, the next ones get up |
+| 31 | Clock in place of an O | Maze only, plus a pencil | The new title has one O. The subtitle now says "5-Minute" |
+| 32 | Keywords | "scroll less" added. "brain", "adults" and "break" removed | They are in the subtitle now, and KDP counts those words already |
 
 ## Refused
 

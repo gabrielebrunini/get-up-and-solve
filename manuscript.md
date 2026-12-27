@@ -1,13 +1,13 @@
-# Scroll Less, Move More
-## The 30-Day Screen-Free Activity Book
+# Get Up and Solve
+## The 30-Day Screen-Free Activity Book for Adults: 5-Minute Movement Breaks & Brain Puzzles
 
 Every word in the interior, page by page. Generated from `src/content.py` by `src/assets.py`. Puzzle contents are in `puzzles/puzzles.json`.
 
 ### Page 1: Title
 
-Scroll Less, Move More
+Get Up and Solve
 
-The 30-Day Screen-Free Activity Book
+The 30-Day Screen-Free Activity Book for Adults: 5-Minute Movement Breaks & Brain Puzzles
 
 [AUTHOR NAME]
 

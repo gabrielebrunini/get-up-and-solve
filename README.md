@@ -1,4 +1,4 @@
-# Scroll Less, Move More
+# Get Up and Solve
 
 Source and print files for a 100-page, 6 x 9 in, black-and-white activity book for US adults: 30 phone rules, 30 five-minute moves, 60 puzzles and doodles. Made for Amazon KDP paperback.
 
@@ -44,6 +44,6 @@ Set `CHROME` if Chrome is not at `/usr/local/bin/google-chrome`. The last step r
 | A puzzle | `src/puzzles.py`, then `PUZZLES=1 ./build.sh` |
 | The cover | `src/cover.py` |
 
-A new title also changes the cover. Check the big two-line word layout in `src/cover.py`, because the maze and clock stand in for the two Os.
+The big lettering on the cover and on page 1 is drawn for this title. A new title needs new lettering in `src/cover.py` and `src/book.py`. The build stops if you change only the config.
 
 Fonts are Nunito Sans, Source Serif 4 and Atkinson Hyperlegible, all under the SIL Open Font License. The licenses are in `build/fonts/`.

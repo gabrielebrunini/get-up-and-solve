@@ -1,5 +1,5 @@
-"""Cover: three front concepts, thumbnails, and the full wrap of the winner. All sizes in points; front trim is 432 x 648."""
-import json, math, os, random, subprocess, sys
+"""Cover: the front in two color versions and the full wrap of the winner. All sizes in points; front trim is 432 x 648."""
+import math, os, subprocess, sys
 from PIL import Image, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
 import config as cfg
@@ -38,9 +38,6 @@ def walk(stride=21, lean=86, swing=36, bend=52, lift=6, **k):
 SKIN = [("#c98a63", "#a96c48"), ("#7d4a2f", "#613722"), ("#edbf9b", "#cf9b75"), ("#a5673f", "#84502f")]
 
 
-def ribbon(top, thick, fill, edge, x0=-20, x1=460): return R(x0, top, x1 - x0, thick, fill) + R(x0, top + thick, x1 - x0, 3.2, edge)
-
-
 def tile(kind, x, y, s, c=INK, bg=WHITE, sk=0):
     """One puzzle tile, s points square."""
     o = R(x, y, s, s, bg, s * .1); u = s / 6; g = lambda d, w=.07: f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{s * w:.2f}" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -53,33 +50,8 @@ def tile(kind, x, y, s, c=INK, bg=WHITE, sk=0):
     return o
 
 
-def cta(y, fg, bg, size=12.4):
-    t = BLURB_TITLE; a = [s.strip() for s in t.rstrip(".").split(".")]
-    s = "  \u00b7  ".join(a); return R(-B, y, W + 2 * B, 648 + B - y, bg) + T(W / 2, y + (H - y) / 2 + 1.5, s, size, fg, 800, "middle")
-
-
-# ------------------------------------------------------------------ concepts
-
-def concept_a():
-    """Figure steps off the feed, which turns into a path of puzzles."""
-    o = R(-B, -B, W + 3 * B, H + 2 * B, CORAL); m = 30; w = W - 2 * m
-    o += T(m - 1, 63, "Scroll Less,", 43, CREAM, 900)
-    f = fit("MOVE", w); f2 = fit("MORE", w); h1 = .705 * f; y1 = 78 + h1; y2 = y1 + 14 + .705 * f2
-    o += T(m - 5, y1, "MOVE", f * 1.015, CREAM) + T(m - 5, y2, "MORE", f2 * 1.015, CREAM)
-    s = cfg.SUBTITLE; fs = fit(s, w, 800); o += T(m, y2 + 29, s, fs, INK, 800)
-    fl = 530
-    o += R(-B, 592, W + 3 * B, H + B - 592, INK)
-    o += R(-B, fl, W + 3 * B, 62, CREAM)
-    o += f'<g transform="translate(76 {fl + 2}) rotate(-7)"><rect x="-47" y="-176" width="94" height="190" rx="15" fill="{INK}"/><path d="M-39 -158a8 8 0 0 1 8 -8h62a8 8 0 0 1 8 8V14h-78Z" fill="{CREAM}"/>'
-    for i in range(3): o += f'<circle cx="-27" cy="{-148 + i * 50}" r="6" fill="{TEAL}"/>' + R(-16, -153 + i * 50, 44, 4, INK, 2) + R(-16, -146 + i * 50, 28, 4, INK, 2) + R(-33, -137 + i * 50, 66, 24, ["#e6d7bd", CORAL, "#e6d7bd"][i], 3)
-    o += "</g>" + "".join(tile(k, 9 + i * 53, fl + 9, 45, INK, WHITE) for i, k in enumerate(["word", "maze", "sudoku", "nono", "dots", "sudoku", "maze", "word"]))
-    o += fig(270, fl, 2.0, **walk(24, 85, 40, 60, 7, hair="bun", head=93))
-    t = [s.strip() for s in BLURB_TITLE.rstrip(".").split(".")]
-    return o + T(W / 2, 624, "  \u00b7  ".join(t), 12.6, CREAM, 800, "middle")
-
-
 def maze_o(cx, cy, r, th, c, CREAM=CREAM):
-    """The letter O as a round maze. Uses the verified maze of Day 23, thinned to three rings."""
+    """The letter O as a round maze. Decoration only."""
     o = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{c}"/>'
     rng = [(r * .80, 200, 500), (r * .575, 20, 315), (r * .35, 235, 540)]
     for q, a, b in rng:
@@ -90,56 +62,47 @@ def maze_o(cx, cy, r, th, c, CREAM=CREAM):
     return o
 
 
-def concept_b(warm=False):
-    """Type first. The two Os are a maze and a five-minute clock. Four people move along the bottom."""
+def ink(t):
+    """Left and right edge of the letters themselves, in thousandths of the font size."""
+    from fontTools.ttLib import TTFont
+    F = TTFont(f"{ROOT}/build/fonts/NunitoSans-Black.ttf"); n = [F.getBestCmap()[ord(c)] for c in t]; u = 1000 / F["head"].unitsPerEm; g, h = F["glyf"], F["hmtx"]
+    return g[n[0]].xMin * u, (sum(h[i][0] for i in n[:-1]) + g[n[-1]].xMax) * u
+
+
+def squeezed(t, x, y, f, sq):
+    return f'<g transform="translate({x:.2f} {y:.2f}) scale({sq:.4f} 1)">' + T(-ink(t)[0] * f / 1000, 0, t, f, INK, extra='style="font-kerning:none"') + "</g>"
+
+
+def subtitle_lines():
+    a, b = cfg.SUBTITLE.split(": ", 1) if ": " in cfg.SUBTITLE else (cfg.SUBTITLE, "")
+    return [a + ":", b] if b else [a]
+
+
+def front(warm=True):
+    """GET UP and SOLVE at the same size. The O is a maze, the rule is a pencil, and someone puts the phone down and gets up."""
     bg, band, pop = (CORAL, CREAM, CREAM) if warm else (CREAM, CORAL, CORAL); red, red2 = (CREAM, "#e6d7bd") if warm else (CORAL, "#cf4a2c")
-    o = R(-B, -B, W + 3 * B, H + 2 * B, bg); m = 27; w = W - 2 * m
-    o += T(m, 65, "Scroll Less,", 46, INK, 900)
-    f = 158; gap = 3.0
-    def ink(t):
-        from fontTools.ttLib import TTFont
-        F = TTFont(f"{ROOT}/build/fonts/NunitoSans-Black.ttf"); n = [F.getBestCmap()[ord(c)] for c in t]; u = 1000 / F["head"].unitsPerEm; g, h = F["glyf"], F["hmtx"]
-        return g[n[0]].xMin * u, 0, (sum(h[i][0] for i in n[:-1]) + g[n[-1]].xMax) * u, 0
-    cap = .705 * f; y1 = 84 + cap; y2 = y1 + 17 + cap; r = cap / 2 + 1.5
-    for y, a, b, kind in ((y1, "M", "VE", "maze"), (y2, "M", "RE", "clock")):
-        ba, bb = ink(a), ink(b); wa, wb = (ba[2] - ba[0]) / 1000, (bb[2] - bb[0]) / 1000
-        sq = (w - 2 * r - 2 * gap) / (wa + wb) / f  # narrow the letters so each round O gets its own space
-        o += f'<g transform="translate({m} {y}) scale({sq:.4f} 1)">' + T(-ba[0] * f / 1000, 0, a, f, INK) + "</g>"
-        xb = W - m - wb * f * sq; o += f'<g transform="translate({xb:.2f} {y}) scale({sq:.4f} 1)">' + T(-bb[0] * f / 1000, 0, b, f, INK) + "</g>"
-        cx = m + wa * f * sq + gap + r; cy = y - cap / 2
-        if kind == "maze": o += maze_o(cx, cy, r, 5.6, pop, bg)
-        else:
-            o += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{TEAL}"/><circle cx="{cx}" cy="{cy}" r="{r * .74}" fill="{CREAM}"/>'
-            o += f'<path d="M{cx} {cy}V{cy - r * .74:.2f}A{r * .74:.2f} {r * .74:.2f} 0 0 1 {cx + r * .37:.2f} {cy - r * .641:.2f}Z" fill="{CORAL}"/>'
-            for i in range(12):
-                c1, s1 = math.cos(i * math.pi / 6), math.sin(i * math.pi / 6); o += f'<path d="M{cx + r * .6 * c1:.2f} {cy + r * .6 * s1:.2f}L{cx + r * .68 * c1:.2f} {cy + r * .68 * s1:.2f}" stroke="{INK}" stroke-width="2.4" stroke-linecap="round"/>'
-            o += f'<path d="M{cx} {cy}L{cx + r * .26:.2f} {cy - r * .45:.2f}M{cx} {cy}V{cy - r * .36:.2f}" stroke="{INK}" stroke-width="5" stroke-linecap="round"/><circle cx="{cx}" cy="{cy}" r="4.5" fill="{INK}"/>'
-    s = cfg.SUBTITLE; fs = fit(s, w, 800); o += T(m, y2 + 32, s, fs, INK, 800)
-    fl = 572; o += R(-B, fl, W + 3 * B, H + B - fl, band)
-    k = 1.72; S = SKIN
-    o += fig(62, fl, k, hip=(0, HY), torso=90, leg=(4, -92, -8), leg2=(-90, -90, 0), arm=(-94, -84), arm2=(84, 88), hair="curly", skin=S[1][0], dark=S[1][1], shirt=red, shirt2=red2)
-    ch = lambda q: "".join(f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' for d in q)
-    o += ch([f"M133 {fl - 3}L137 {fl - 38}H168L172 {fl - 3}M137 {fl - 38}L131 {fl - 80}"])
-    o += fig(172, fl, k, hip=(-6, 31), torso=62, neck=70, head=80, leg=dict(to=(9, AY), bend=1), leg2=dict(to=(6, AY), bend=1), arm=(2, 6), hair="bob", skin=S[2][0], dark=S[2][1], shirt=TEAL, shirt2="#0a3f3f", shorts=INK, shorts2="#000")
-    o += fig(270, fl, k, hip=(0, HY), torso=90, leg=(-89, -90, 0), leg2=(-93, -91, 0), arm=(80, 88), arm2=(72, 84), hair="short", skin=S[3][0], dark=S[3][1], shirt="#f4b740", shirt2="#d99a1f")
-    o += fig(360, fl, k, **walk(21, 86, 36, 58, 6, hair="bun", skin=S[0][0], dark=S[0][1], shirt=red, shirt2=red2))
-    t = [s.strip() for s in BLURB_TITLE.rstrip(".").split(".")]
-    return o + T(W / 2, fl + 42, "  \u00b7  ".join(t), 12.6, INK, 800, "middle")
+    o = R(-B, -B, W + 3 * B, H + 2 * B, bg); m = 27; w = W - 2 * m; f = 146; cap = .705 * f; em = lambda t: (ink(t)[1] - ink(t)[0]) / 1000 * f
+    y1 = 36 + cap; o += squeezed("GET UP", m, y1, f, w / em("GET UP"))
+    ya = y1 + 38; o += T(m - 1, ya, "AND", 35, INK, 900); x0, x1, yc = m + 92, W - m, ya - 12.3
+    o += R(x0 + 14, yc - 6, x1 - x0 - 44, 12, "#f4b740") + R(x0, yc - 6, 10, 12, TEAL, 3) + R(x0 + 8, yc - 6, 7, 12, INK) + f'<path d="M{x1 - 30} {yc - 6}L{x1} {yc}L{x1 - 30} {yc + 6}Z" fill="#edbf9b"/><path d="M{x1 - 10} {yc - 2}L{x1} {yc}L{x1 - 10} {yc + 2}Z" fill="{INK}"/>'
+    y2 = ya + 13 + cap; r = cap / 2 + 1.5; gap = 3.5; sq = (w - 2 * r - 2 * gap) / (em("S") + em("LVE"))
+    o += squeezed("S", m, y2, f, sq) + squeezed("LVE", W - m - em("LVE") * sq, y2, f, sq) + maze_o(m + em("S") * sq + gap + r, y2 - cap / 2, r, 5.6, pop, bg)
+    y = y2 + 8
+    for t in subtitle_lines(): fs = min(fit(t, w, 800), 19.5); y += fs * 1.0 + 5; o += T(m, y, t, fs, INK, 800)
+    fl = 580; o += R(-B, fl, W + 3 * B, H + B - fl, band); k = 1.82; S = SKIN
+    line = lambda d, c=INK, q=5: f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{q}" stroke-linecap="round" stroke-linejoin="round"/>'
+    chair = lambda x: line(f"M{x} {fl - 3}L{x + 4} {fl - 40}H{x + 36}L{x + 40} {fl - 3}M{x + 4} {fl - 40}L{x - 2} {fl - 84}")
+    who = dict(hair="bun", skin=S[0][0], dark=S[0][1], shirt=red, shirt2=red2)
+    o += chair(34) + fig(56, fl, k, hip=(0, 27.8), torso=84, curve=3.5, neck=66, head=58, leg=(-1, -90, 0), leg2=(-4, -86, 0), arm=(-62, 34), arm2=(-56, 38), **who)
+    o += f'<g transform="translate(98 {fl - 86}) rotate(24)">' + R(-5, -13, 10, 26, INK, 2.5) + "</g>"
+    o += chair(143) + fig(180, fl, k, hip=(-6, 31), torso=62, neck=70, head=80, leg=dict(to=(9, AY), bend=1), leg2=dict(to=(6, AY), bend=1), arm=(2, 6), hair="bob", skin=S[2][0], dark=S[2][1], shirt=TEAL, shirt2="#0a3f3f", shorts=INK, shorts2="#000")
+    o += fig(278, fl, k, hip=(0, HY), torso=90, leg=(-89, -90, 0), leg2=(-93, -91, 0), arm=(80, 88), arm2=(72, 84), hair="short", skin=S[3][0], dark=S[3][1], shirt="#f4b740", shirt2="#d99a1f")
+    o += fig(360, fl, k, **walk(20, 86, 36, 58, 6, hair="curly", skin=S[1][0], dark=S[1][1], shirt=red, shirt2=red2))
+    t = [q.strip() for q in BLURB_TITLE.rstrip(".").split(".")]
+    return o + T(W / 2, fl + 38, "  \u00b7  ".join(t), 12.6, INK, 800, "middle")
 
 
-def concept_c():
-    """Flat lay: sneakers, pencil, puzzle page."""
-    o = R(-B, -B, W + 3 * B, H + 2 * B, TEAL); m = 30; w = W - 2 * m
-    o += T(W / 2, 62, "Scroll Less,", 40, CREAM, 900, "middle"); f = fit("MOVE MORE", w); o += T(W / 2, 62 + 17 + .705 * f, "MOVE MORE", f, CREAM, 900, "middle")
-    s = cfg.SUBTITLE; o += T(W / 2, 170, s, fit(s, w, 800), CREAM, 800, "middle")
-    o += f'<g transform="translate(150 370) rotate(-8)">' + R(-105, -150, 210, 290, CREAM, 6) + "".join(tile(k, -88 + 92 * (i % 2), -132 + 92 * (i // 2), 84, INK, WHITE) for i, k in enumerate(["sudoku", "maze", "word", "nono", "dots", "sudoku"])) + "</g>"
-    o += f'<g transform="translate(240 520) rotate(-38)">' + R(-110, -8, 190, 16, CORAL) + R(-128, -8, 18, 16, "#e6d7bd", 3) + f'<path d="M80 -8L108 0L80 8Z" fill="#edbf9b"/><path d="M99 -2.6L108 0L99 2.6Z" fill="{INK}"/></g>'
-    for x, rot in ((318, 6), (382, 14)):
-        o += f'<g transform="translate({x} 330) rotate({rot}) scale(1.05)"><path d="M0 -92C24 -92 30 -60 27 -30C25 -8 24 20 25 50C26 78 14 88 0 88S-26 78 -25 50C-24 20 -25 -8 -27 -30C-30 -60 -24 -92 0 -92Z" fill="{CREAM}"/><path d="M0 -84C18 -84 23 -58 21 -32C19 -8 18 20 19 48C20 70 11 80 0 80S-20 70 -19 48C-18 20 -19 -8 -21 -32C-23 -58 -18 -84 0 -84Z" fill="{CORAL}"/><ellipse cx="0" cy="44" rx="13" ry="28" fill="{INK}"/>' + "".join(f'<path d="M-11 {y}L11 {y + 5}M11 {y}L-11 {y + 5}" stroke="{CREAM}" stroke-width="3" stroke-linecap="round"/>' for y in (-38, -25, -12, 1)) + "</g>"
-    return o + cta(590, CREAM, INK)
-
-
-C = dict(A=concept_a, B=lambda: concept_b(True), B_cream=concept_b, C=concept_c)
+C = dict(coral=front, cream=lambda: front(False))
 
 
 def shot(svg, w, h, out, scale=None, pdf=None):
@@ -172,7 +135,7 @@ BAR = (3.875 * 72, 7.675 * 72, 144.0, 86.4)  # KDP barcode box measured from the
 
 def back_svg():
     """Back cover in sheet coordinates (bleed included)."""
-    x = B + 33; end = B + W + SPINE + 1; o = R(0, 0, end, H + 2 * B, CORAL) + R(0, 581, end, 90, CREAM)
+    x = B + 33; end = B + W + SPINE + 1; o = R(0, 0, end, H + 2 * B, CORAL) + R(0, 589, end, 90, CREAM)
     o += f'<path d="M0 166H{B + W - 27}q18 0 18 18V600H0Z" fill="{CREAM}"/>'
     f = min(fit(t, W - 76) for t in BACK["hook"]); y = 64
     for t in BACK["hook"]: o += T(x, y, t, f, INK); y += f * 1.08
@@ -197,16 +160,16 @@ def back_svg():
 def wrap_svg(k):
     named = not cfg.AUTHOR.startswith("["); sw = 2 * B + 2 * W + SPINE; sh = H + 2 * B; cx = B + W + SPINE / 2
     o = back_svg() + f'<svg x="{B + W + SPINE:.2f}" y="0" width="{W + B + 3:.2f}" height="{sh}" viewBox="0 {-B} {W + B + 3} {sh}">{C[k]()}</svg>' 
-    o += R(B + W + SPINE - 2, 581, 6, sh - 581, CREAM) + R(B + W + SPINE - 2, 0, 5, 581, CORAL)
+    o += R(B + W + SPINE - 2, 589, 6, sh - 589, CREAM) + R(B + W + SPINE - 2, 0, 5, 589, CORAL)
     o += f'<g transform="translate({cx:.2f} {B + 30}) rotate(90)">' + T(0, 2.4, cfg.TITLE.upper(), 8.8, INK, 900, ls=1.1) + (T(H - 60, 2.4, cfg.AUTHOR.upper(), 8.8, INK, 700, "end", 1) if named else "") + "</g>"
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{sw + 3}pt" height="{sh}pt" viewBox="0 0 {sw + 3} {sh}">{o}</svg>', sw, sh
 
 
-WINNER = "B"
+WINNER = "coral"
 
 if __name__ == "__main__":
     os.makedirs(f"{ROOT}/cover", exist_ok=True); out = f"{ROOT}/build/out"
-    for k in C: shot(front_svg(k), W, H, f"{ROOT}/cover/concept_{k}.png", 2)
+    for k in C: shot(front_svg(k), W, H, f"{ROOT}/cover/front_{k}.png", 2)
     shot(front_svg(WINNER), W, H, f"{out}/front.png", 1800 / 576); Image.open(f"{out}/front.png").convert("RGB").resize((1800, 2700)).save(f"{ROOT}/cover_front.jpg", quality=94, dpi=(300, 300))
     v, sw, sh = wrap_svg(WINNER); shot(v, sw + 3, sh, f"{out}/wrap.png", 2, f"{out}/wrap_rgb.pdf")
     subprocess.run(["gs", "-q", "-dNOPAUSE", "-dBATCH", "-sDEVICE=pdfwrite", "-dCompatibilityLevel=1.4", "-sColorConversionStrategy=CMYK", "-dProcessColorModel=/DeviceCMYK", "-dFIXEDMEDIA", f"-dDEVICEWIDTHPOINTS={sw}", f"-dDEVICEHEIGHTPOINTS={sh}", "-dEmbedAllFonts=true", "-dSubsetFonts=true", "-dAutoRotatePages=/None", f"-sOutputFile={ROOT}/cover_fullwrap.pdf", f"{out}/wrap_rgb.pdf"], check=True)
