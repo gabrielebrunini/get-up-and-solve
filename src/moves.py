@@ -346,11 +346,11 @@ def d22():
 
 def d23():
     hair = "pony"; out = []
-    s = new(); Front(hip=(0, HY), hair=hair, armR=(-62, 78), armL=(242, 102)).draw(s); floor(s, -22, 22); out.append(s)
-    # front view: viewer's right knee lifts to meet the opposite hand
+    s = new(); Front(hip=(0, HY), hair=hair, armR=(-28, 52), armL=(-152, 128)).draw(s); floor(s, -22, 22); out.append(s)
+    # front view: the opposite elbow drives toward the lifted knee, forearm hanging naturally
     kneeR = dict(legR=(35, -88, 0.0, 0.42, 0.95), leg_over="R"); kneeL = dict(legL=(145, -92, 0.0, 0.42, 0.95), leg_over="L")
-    s = new(); Front(hip=(0, HY), hair=hair, twist=0.95, armL=dict(to=(11, 63), bend=1, end=0), armR=(-40, 78), **kneeR).draw(s); floor(s, -22, 22); arrow(s, [(23, 40), (23, 54)]); out.append(s)
-    s = new(); Front(hip=(0, HY), hair=hair, twist=0.95, armR=dict(to=(-11, 63), bend=-1, end=180), armL=(220, 102), **kneeL).draw(s); floor(s, -22, 22); arrow(s, [(-23, 40), (-23, 54)]); out.append(s)
+    s = new(); Front(hip=(0, HY), hair=hair, twist=0.9, armL=(-15, -55), armR=(-80, -95), **kneeR).draw(s); floor(s, -22, 22); arrow(s, [(23, 40), (23, 54)]); out.append(s)
+    s = new(); Front(hip=(0, HY), hair=hair, twist=0.9, armR=(195, 235), armL=(-100, -85), **kneeL).draw(s); floor(s, -22, 22); arrow(s, [(-23, 40), (-23, 54)]); out.append(s)
     return out, (-29, -2, 29, 104)
 
 
@@ -359,7 +359,7 @@ def d24():
     legs = dict(legR=(-84, -90), legL=(-96, -90))
     s = new(); Front(hip=(0, HY), hair=hair, armR=(82, 92), armL=(-104, -94), **legs).draw(s); floor(s, -26, 26); arrow(s, [(24, 86), (24, 104)]); out.append(s)
     s = new(); Front(hip=(2, HY), hair=hair, lean=-19, armR=(98, 122), armL=(-108, -96), **legs).draw(s); floor(s, -26, 26); arc_arrow(s, (4, 74), 37, 62, 92); out.append(s)
-    s = new(); f = Front(hip=(0, HY), hair=hair, twist=0.8, headstyle="left", armR=dict(to=(-5.5, 68), bend=-1, end=165), armL=dict(to=(5.5, 65), bend=1, end=15), **legs).draw(s); floor(s, -26, 26); arc_arrow(s, (0, 58), 21, -20, -160, ry=6) ; out.append(s)
+    s = new(); Front(hip=(0, HY), hair=hair, twist=0.75, headstyle="left", armR=dict(to=(-7, 64), bend=1, end=170), armL=dict(to=(7, 62), bend=-1, end=10), **legs).draw(s); floor(s, -26, 26); arc_arrow(s, (0, 58), 21, -20, -160, ry=6); out.append(s)
     return out, (-32, -2, 30, 121)
 
 
@@ -381,7 +381,7 @@ def d26():
     # seated figure-4, front view: thighs foreshortened toward the viewer
     def fig4(s, tlen):
         chair_front(s, 1)
-        Front(hip=(0, 27.5), hair=hair, tlen=tlen, armR=dict(to=(8.5, 36), bend=1, end=-150), armL=dict(to=(-17, 32), bend=-1, end=-70), legR=(-50, -90, 0.6, 0.30, 0.82), legL=(184, 6, "-62", 0.62, 1.1), leg_over="L", head=90).draw(s)
+        Front(hip=(0, 27.5), hair=hair, tlen=tlen, armR=dict(to=(9, 34), bend=1, end=-140), armL=dict(to=(-16, 31), bend=-1, end=-60), legR=(-55, -90, 0.55, 0.32, 0.85), legL=(214, 0, 0, 0.55, 1.05), leg_over="L", head=90).draw(s)
     s = new(); fig4(s, 1.0); floor(s, -26, 26); out.append(s)
     s = new(); fig4(s, 0.84); floor(s, -26, 26); arrow(s, [(24, 78), (24, 64)]); out.append(s)
     return out, (-30, -2, 30, 102)

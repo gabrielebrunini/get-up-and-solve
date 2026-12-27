@@ -613,7 +613,7 @@ def tangle(seed, lines, goal, w=330, h=150):
             if not ok: break
         if ok and cross >= n + 3:
             g = goal % n
-            return dict(type="tangle", n=n, w=w, h=h, curves=[[[round(float(x), 1), round(float(y), 1)] for x, y in zip(X[::4], Yi[::4])] + [[w, round(float(Yi[-1]), 1)]] for Yi in Y], perm=perm, goal=g, start=perm.index(g), seed=s, solver="geometry check", unique=f"line {'ABCDE'[perm.index(g)]} ends at the target; {cross} crossings, all wider than 28 degrees")
+            return dict(type="tangle", n=n, w=w, h=h, curves=[[[round(float(x), 1), round(float(y), 1)] for x, y in zip(X[::4], Yi[::4])] + [[w, round(float(Yi[-1]), 1)]] for Yi in Y], perm=perm, goal=g, start=perm.index(g), seed=s, solver="geometry check", unique=f"line {'ABCDEF'[perm.index(g)]} ends at the target; {cross} crossings, all wider than 28 degrees")
     raise RuntimeError("tangle")
 
 
@@ -737,7 +737,17 @@ def dots_sunrise():
         c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
         rays.append(f"M{175 + 82 * c:.1f} {196 + 82 * s:.1f}L{175 + 112 * c:.1f} {196 + 112 * s:.1f}")
     deco = rays + ["M20 300l9 -17l9 17zM44 326l10 -20l10 20zM312 286l9 -17l9 17zM322 344l10 -20l10 20z"]
-    return dots("Sunrise over the trail", [dict(pts=G1, closed=False), dict(pts=G2, closed=False), dict(pts=G3, closed=False)], deco)
+    p = dots("Sunrise over the trail", [dict(pts=G1, closed=False), dict(pts=G2, closed=False), dict(pts=G3, closed=False)], deco)
+    # Odds follow the ridge and sun. Evens follow the trail. The next number is rarely the nearest dot.
+    order = list(range(len(G1))) + list(range(len(G1), len(G1) + len(G2) + len(G3)))
+    odds = [i for i in order if i < len(G1)]
+    evens = [i for i in order if i >= len(G1)]
+    nums = [0] * len(order)
+    for k, i in enumerate(odds): nums[i] = 2 * k + 1
+    for k, i in enumerate(evens): nums[i] = 2 * k + 2
+    p["labels"] = [(nums[i], x, y, s) for i, (_, x, y, s) in enumerate(p["labels"])]
+    p["unique"] = f"{len(order)} dots; odds trace the ridge and sun, evens trace the trail"
+    return p
 
 
 SYM = {
@@ -798,11 +808,11 @@ def build():
     }
     P = {}
     M = P.setdefault("main", {}); Q = P.setdefault("quick", {})
-    M[1] = maze_rect(101, 11, 15, .30)
-    M[2] = wordsearch(200, 12, ["QUIET", "PAUSE", "CALM", "HUSH", "BREATHE", "SILENCE", "REST", "PEACE", "STILL", "MUTE", "NAP", "SLOW"], ["E", "S"])
-    M[3] = sudoku(300, 6, 2, 3, 18)
+    M[1] = maze_rect(101, 15, 19, .28)
+    M[2] = wordsearch(200, 12, ["QUIET", "PAUSE", "CALM", "HUSH", "BREATHE", "SILENCE", "REST", "PEACE", "STILL", "MUTE", "NAP", "SLOW"], ["E", "S", "SE", "W", "N", "NE"])
+    M[3] = sudoku(300, 6, 2, 3, 13)
     M[4] = dots_sneaker()
-    M[5] = cryptogram(500, "A good talk needs two people and zero screens.", 5)
+    M[5] = cryptogram(500, "A good talk needs two people and zero screens.", 3)
     M[6] = symmetry("PLANT", "Potted plant")
     M[7] = ladder(["DESK", "DISK", "RISK", "RISE", "WISE", "WISH"], ["What a computer once stored files on", "Chance of things going wrong", "Get up", "Full of good sense"])
     M[8] = nonogram("MUG")
@@ -828,13 +838,13 @@ def build():
     M[28] = wordsearch(2800, 14, ["WALK", "STRETCH", "PENCIL", "BEDTIME", "DINNER", "FRIENDS", "SUNLIGHT", "LAUGHTER", "PUZZLES", "STAIRS", "GARDEN", "READING", "MUSIC", "BALANCE", "SLEEP", "WINDOW"], list(DIRS), message="KEEP WHAT WORKED AND DROP THE REST")
     M[29] = cryptogram(2900, "You did not find more time. You just stopped giving it away for free.", 2)
     M[30] = dots_sunrise()
-    Q[1] = scramble(1, ["pencil", "hammock", "puzzle", "window"], "Offline things")
-    Q[2] = pyramid(20, 4, 1, 9, 4)
-    Q[3] = tangle(30, 3, 1)
+    Q[1] = scramble(1, ["bookmark", "hammock", "crossword", "windowsill"], "Offline things")
+    Q[2] = pyramid(20, 4, 3, 15, 4)
+    Q[3] = tangle(30, 4, 1)
     Q[4] = vowels(["BICYCLE", "HAMMOCK", "PENCIL", "UMBRELLA", "BOOKMARK"], "Things that never need charging")
-    Q[5] = futoshiki(50, 4, 3, 6)
-    Q[6] = binary(60, 6, 14)
-    Q[7] = tangle(70, 4, 2)
+    Q[5] = futoshiki(50, 4, 2, 6)
+    Q[6] = binary(60, 6, 11)
+    Q[7] = tangle(70, 5, 2)
     Q[8] = scramble(8, ["cushion", "blanket", "teacup", "pillow"], "Around the house")
     Q[9] = pyramid(90, 5, 1, 9, 5)
     Q[10] = futoshiki(100, 4, 2, 6)
@@ -853,7 +863,7 @@ def build():
     Q[23] = binary(230, 6, 8)
     Q[24] = futoshiki(240, 4, 0, 8)
     Q[25] = scramble(25, ["elephant", "kangaroo", "hedgehog", "giraffe"], "Animals with no phone at all")
-    Q[26] = tangle(260, 5, 1)
+    Q[26] = tangle(260, 6, 1, h=168)
     Q[27] = pyramid(270, 5, 4, 19, 5)
     Q[28] = futoshiki(280, 4, 0, 7)
     Q[29] = binary(290, 6, 7)
@@ -861,7 +871,7 @@ def build():
     return P
 
 
-STARS = {1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 2, 9: 2, 10: 2, 11: 2, 12: 2, 13: 1, 14: 2, 15: 2, 16: 2, 17: 2, 18: 3, 19: 2, 20: 2, 21: 1, 22: 3, 23: 3, 24: 3, 25: 3, 26: 3, 27: 2, 28: 2, 29: 3, 30: 2}
+STARS = {1: 2, 2: 2, 3: 2, 4: 1, 5: 2, 6: 1, 7: 2, 8: 2, 9: 2, 10: 2, 11: 2, 12: 2, 13: 1, 14: 2, 15: 2, 16: 2, 17: 2, 18: 3, 19: 2, 20: 2, 21: 1, 22: 3, 23: 3, 24: 3, 25: 3, 26: 3, 27: 2, 28: 2, 29: 3, 30: 2}
 MINUTES = {1: 5, 2: 5, 3: 8, 4: 5, 5: 8, 6: 10, 7: 5, 8: 8, 9: 6, 10: 8, 11: 10, 12: 10, 13: 8, 14: 8, 15: 12, 16: 8, 17: 12, 18: 10, 19: 15, 20: 12, 21: 10, 22: 15, 23: 10, 24: 10, 25: 15, 26: 15, 27: 15, 28: 12, 29: 15, 30: 10}
 
 
@@ -874,5 +884,5 @@ if __name__ == "__main__":
         for d in range(1, 31):
             for slot in ("main", "quick"):
                 p = P[slot][d]
-                w.writerow([f"D{d:02d}-{'B' if slot == 'main' else 'C'}", d, 3 * d + (4 if slot == "main" else 5), "Brain Break" if slot == "main" else "Quick Break", p["type"], p["seed"], p["solver"], p["unique"], "PASS", STARS[d] if slot == "main" else "-", MINUTES[d] if slot == "main" else 3])
+                w.writerow([f"D{d:02d}-{'B' if slot == 'main' else 'C'}", d, 3 * d + (6 if slot == "main" else 7), "Brain Break" if slot == "main" else "Quick Break", p["type"], p["seed"], p["solver"], p["unique"], "PASS", STARS[d] if slot == "main" else "-", MINUTES[d] if slot == "main" else 3])
     print("all puzzles generated and verified")

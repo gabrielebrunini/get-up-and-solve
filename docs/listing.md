@@ -56,7 +56,7 @@ Avoid Compulsive Behavior and other mental-health categories, where several riva
 <li>30 beginner-friendly moves: desk stretches, short walks, wall push-ups, balance and more</li>
 <li>60 puzzles and doodles: mazes, word searches, sudoku, codes, word ladders, logic grids, picture grids, dot to dots and others</li>
 <li>Answers in the back, and every puzzle checked for one correct solution</li>
-<li>100 pages, 6 x 9 inches, black and white, with 11-point text</li>
+<li>102 pages, 6 x 9 inches, black and white, with 11-point text</li>
 </ul>
 <p><b>What you need:</b> a pencil, a sturdy chair, a wall and a doorway. Three moves use the floor, and each has a version that does not.</p>
 <p><b>What this book is not:</b> it is not a journal, a workout plan or a medical program. It has no app and nothing to scan. A few rules ask you to change a setting on your phone, and then you put it down again.</p>

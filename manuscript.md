@@ -35,6 +35,8 @@ You choose what to do and how far to go. The author and publisher are not respon
 
 Maybe you bought this book. Maybe someone handed it to you with a look. Either way, nobody here will lecture you about your phone. You get something else to do instead.
 
+This book is for adults. The puzzles get harder as you go, and the moves are meant to wake you up.
+
 Each day has three short parts:
 
 **A. One rule, one move.** A small phone rule for the day and a five-minute movement break.
@@ -45,19 +47,67 @@ Each day has three short parts:
 
 **You need:** A pencil, a sturdy chair, a wall and something that tells time. Counting in your head works too.
 
-**Before Day 1,** pick a 30-minute phone-free window on page 4. You tick it off every day.
+**Before Day 1,** pick a 30-minute phone-free window on page 6. You tick it off every day.
 
-**Short on time?** A full day takes about 10 to 20 minutes, in any order. In a rush, do the move and the Quick Break.
+**Short on time?** A full day takes about 15 to 25 minutes, in any order. In a rush, do the move and the Quick Break.
 
 **Missed a day?** Resume at today, not at the start. There are no dates in this book, so nobody can prove anything.
 
-**Stuck?** Answers start on page 96. Looking is not cheating. It is research.
+**Stuck?** Answers start on page 98. Looking is not cheating. It is research.
 
 **Too easy or too hard?** Every move has an easier and a harder version. More stars mean a tougher puzzle.
 
 If your screen habits feel out of control, or come with worry or low mood that will not lift, consider talking to a healthcare professional. A book is a fine tool. It is not that tool.
 
-### Page 4: Your Starting Line
+### Page 4: How the 30 Days Work
+
+Do the days in order. Start on any date. The whole plan fits on this page.
+
+**1. Set your starting line.** On page 6, pick a phone-free window and a home for the phone. Write down your screen time if you know it.
+
+**2. Read the rule.** Each morning, read that day's rule and do it. The rule lasts one day. You are not quitting your phone.
+
+**3. Do the five-minute move.** Follow the three drawings. Easy, Medium and Hard tell you how much work to expect. Use Easier or Harder if you need to.
+
+**4. Solve the Brain Break.** Use the puzzle when you would normally scroll. Later days ask for more thinking. Answers are at the back.
+
+**5. Check in for one minute.** Tick the four boxes. Circle your urge and your energy. Try the Quick Break if you still want something to do.
+
+**6. Keep going, even after a miss.** Miss a day? Do the next day, not Day 1 again. On Day 30, turn to page 101 and pick the three rules you will keep.
+
+**Easy.** Lighter work. You should finish able to talk.
+
+**Medium.** More effort. You will feel it, and you can still breathe.
+
+**Hard.** The strongest moves in the book. Still no equipment.
+
+Tick a box when you finish a step today. Then do the same six steps tomorrow.
+
+### Page 5: What One Day Looks Like
+
+A full day takes about 15 to 25 minutes. You can split it up. Here is the order that works for most people.
+
+**Morning.** Read the rule on page A and start it before the day gets busy. If the rule is about waking up, do it first.
+
+**Any spare five minutes.** Do the movement snack. Stand up, follow the drawings, and stop when the dose is done.
+
+**The hour you usually scroll.** Put the phone in its home. Open page B and work the Brain Break with a pencil.
+
+**Evening.** Tick page C. If you kept the phone-free window, tick that box too. Then try the Quick Break.
+
+**Week 1, Notice.** Days 1 to 7. Watch when you reach for the phone.
+
+**Week 2, Space.** Days 8 to 14. Put a little distance in the way.
+
+**Week 3, Swap.** Days 15 to 21. Do something else with those minutes.
+
+**Week 4, Keep.** Days 22 to 30. Choose the three rules worth keeping.
+
+**Try this now.** On the next page, tick one window. That tick is the first move of the book.
+
+Nothing here needs an app, a login or a perfect streak. The book only works if you use the pencil.
+
+### Page 6: Your Starting Line
 
 Two minutes of ticking. No essays.
 
@@ -104,7 +154,7 @@ Daily average: ____ h ____ m
 
 *That is your starting line. It is not a grade.*
 
-### Page 5: The Scroll-Swap Menu
+### Page 7: The Scroll-Swap Menu
 
 Twenty things that take five minutes and have no comments section. Tick the ones you try.
 
@@ -129,7 +179,7 @@ Twenty things that take five minutes and have no comments section. Tick the ones
 - [ ] Shuffle a deck of cards, badly
 - [ ] Lie on the floor and do nothing
 
-### Page 6: Day 1, rule and movement
+### Page 8: Day 1, rule and movement
 
 DAY 01 | WEEK 1: NOTICE
 
@@ -144,13 +194,13 @@ This week you only watch your habits. No grand gestures.
 
 **5-minute movement snack: Chin Tucks and Shoulder Rolls**
 
-Where: Desk. Level: Gentle. Good for: neck and shoulders
+Where: Desk. Level: Easy. Good for: neck and shoulders
 
 1. Sit or stand tall. Look straight ahead.
 2. Slide your chin straight back. Hold for 3 seconds. Yes, it makes a double chin.
 3. Roll both shoulders up, back and down in slow circles.
 
-**5 tucks, then 10 rolls. Rest 20 seconds. Do 3 rounds.**
+**8 tucks, then 12 rolls. Rest 15 seconds. Do 3 rounds.**
 
 Easier: Make the slide tiny. Tiny still counts.
 
@@ -160,7 +210,7 @@ Take care: Keep your eyes level. Stop if you feel dizzy or your arms tingle.
 
 Illustration: `illustrations/svg/day01-*.svg`
 
-### Page 7: Day 1, Brain Break
+### Page 9: Day 1, Brain Break
 
 **The Way Out** (maze)
 
@@ -168,9 +218,9 @@ Start at the top arrow. Find the one path through the phone and out at the botto
 
 *Most people go in to check the weather.*
 
-Answer on page 96
+Answer on page 98
 
-### Page 8: Day 1, check-in
+### Page 10: Day 1, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -184,9 +234,9 @@ One meal down. Nobody missed you.
 
 Unscramble each word. Every one has a single answer.
 
-Answer on page 96
+Answer on page 98
 
-### Page 9: Day 2, rule and movement
+### Page 11: Day 2, rule and movement
 
 DAY 02 | WEEK 1: NOTICE
 
@@ -199,13 +249,13 @@ DAY 02 | WEEK 1: NOTICE
 
 **5-minute movement snack: Doorway Chest Opener**
 
-Where: Living room. Level: Gentle. Good for: chest and front of shoulders
+Where: Living room. Level: Easy. Good for: chest and front of shoulders
 
 1. Stand in an open doorway.
 2. Rest your forearms on the frame, elbows just below shoulder height.
 3. Step one foot through until your chest feels a light stretch.
 
-**Hold 30 seconds. Rest 15 seconds. Do 5, switching the front foot.**
+**Hold 35 seconds. Rest 10 seconds. Do 6, switching the front foot.**
 
 Easier: Take a smaller step, or lower your arms.
 
@@ -215,17 +265,17 @@ Take care: If the front of your shoulder pinches, lower your arms or stop.
 
 Illustration: `illustrations/svg/day02-*.svg`
 
-### Page 10: Day 2, Brain Break
+### Page 12: Day 2, Brain Break
 
 **Peace and Quiet** (wordsearch)
 
-Find all 12 words. They run across and down.
+Find all 12 words. They run in every direction, including backward.
 
 *None of these words has ever sent a notification.*
 
-Answer on page 96
+Answer on page 98
 
-### Page 11: Day 2, check-in
+### Page 13: Day 2, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -239,9 +289,9 @@ Your pocket just got quieter.
 
 Each brick is the sum of the two bricks below it. Fill in the gaps.
 
-Answer on page 96
+Answer on page 98
 
-### Page 12: Day 3, rule and movement
+### Page 14: Day 3, rule and movement
 
 DAY 03 | WEEK 1: NOTICE
 
@@ -254,13 +304,13 @@ DAY 03 | WEEK 1: NOTICE
 
 **5-minute movement snack: Seated Cat-Cow**
 
-Where: Desk. Level: Gentle. Good for: the whole back
+Where: Desk. Level: Easy. Good for: the whole back
 
 1. Sit near the front of a chair. Feet flat, hands on thighs.
 2. Breathe in. Tip your hips forward and lift your chest.
 3. Breathe out. Round your back and let your chin drop.
 
-**10 slow rounds. Rest 20 seconds. Do 3 sets.**
+**12 slow rounds. Rest 15 seconds. Do 3 sets.**
 
 Easier: Move only your upper back.
 
@@ -270,7 +320,7 @@ Take care: Stay in the range that feels easy. This is not a contest with the cha
 
 Illustration: `illustrations/svg/day03-*.svg`
 
-### Page 13: Day 3, Brain Break
+### Page 15: Day 3, Brain Break
 
 **Six by Six** (sudoku)
 
@@ -278,9 +328,9 @@ Fill the grid so that every row, column and box has the numbers 1 to 6 once.
 
 *Six numbers. No passwords.*
 
-Answer on page 96
+Answer on page 98
 
-### Page 14: Day 3, check-in
+### Page 16: Day 3, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -294,9 +344,9 @@ You beat the feed to breakfast.
 
 One line leads to the lamp. Follow it with your eyes first, then your pencil.
 
-Answer on page 96
+Answer on page 98
 
-### Page 15: Day 4, rule and movement
+### Page 17: Day 4, rule and movement
 
 DAY 04 | WEEK 1: NOTICE
 
@@ -309,13 +359,13 @@ DAY 04 | WEEK 1: NOTICE
 
 **5-minute movement snack: Wrist and Thumb Release**
 
-Where: Desk. Level: Gentle. Good for: hands, wrists and forearms
+Where: Desk. Level: Easy. Good for: hands, wrists and forearms
 
 1. Hold one arm out. Make a soft fist.
 2. Open your hand wide. Spread your fingers and thumb.
 3. With your other hand, gently draw the fingers back.
 
-**Open and close 10 times, then hold the stretch 20 seconds. Switch hands. Do 3 rounds.**
+**Open and close 12 times, then hold the stretch 20 seconds. Switch hands. Do 3 rounds.**
 
 Easier: Keep your elbow bent.
 
@@ -325,7 +375,7 @@ Take care: Use a light pull only. Stop if your fingers tingle.
 
 Illustration: `illustrations/svg/day04-*.svg`
 
-### Page 16: Day 4, Brain Break
+### Page 18: Day 4, Brain Break
 
 **Ready to Go** (dots)
 
@@ -335,7 +385,7 @@ Join the dots in order, starting at 1. Join the last dot back to 1.
 
 No wrong answers here
 
-### Page 17: Day 4, check-in
+### Page 19: Day 4, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -349,9 +399,9 @@ The fruit bowl has a new roommate.
 
 The vowels have wandered off. Put A, E, I, O and U back.
 
-Answer on page 96
+Answer on page 98
 
-### Page 18: Day 5, rule and movement
+### Page 20: Day 5, rule and movement
 
 DAY 05 | WEEK 1: NOTICE
 
@@ -364,13 +414,13 @@ DAY 05 | WEEK 1: NOTICE
 
 **5-minute movement snack: Chair-Back Long Stretch**
 
-Where: Living room. Level: Gentle. Good for: back, shoulders and backs of legs
+Where: Living room. Level: Easy. Good for: back, shoulders and backs of legs
 
 1. Stand behind a heavy chair. Rest both hands on its back.
 2. Walk your feet backward and push your hips away.
 3. Keep your knees soft. Lower your chest until your back feels long.
 
-**Hold 20 seconds. Walk in and stand up slowly. Do 8.**
+**Hold 25 seconds. Walk in and stand up slowly. Do 8.**
 
 Easier: Use a kitchen counter and stay higher.
 
@@ -380,7 +430,7 @@ Take care: The chair must not slide. Put it against a wall if it might.
 
 Illustration: `illustrations/svg/day05-*.svg`
 
-### Page 19: Day 5, Brain Break
+### Page 21: Day 5, Brain Break
 
 **Table Talk** (cryptogram)
 
@@ -388,9 +438,9 @@ Each letter stands for another letter. Use the hints, then guess the short words
 
 *The oldest form of messaging.*
 
-Answer on page 96
+Answer on page 98
 
-### Page 20: Day 5, check-in
+### Page 22: Day 5, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -404,9 +454,9 @@ Somebody got all of you today.
 
 Use 1 to 4 once in every row and column. The arrows point to the smaller number.
 
-Answer on page 96
+Answer on page 98
 
-### Page 21: Day 6, rule and movement
+### Page 23: Day 6, rule and movement
 
 DAY 06 | WEEK 1: NOTICE
 
@@ -419,10 +469,10 @@ DAY 06 | WEEK 1: NOTICE
 
 **5-minute movement snack: Five-Minute Phone-Free Walk**
 
-Where: Outdoors. Level: Gentle. Good for: legs, lungs and mood
+Where: Outdoors. Level: Easy. Good for: legs, lungs and mood
 
 1. Leave the phone at home, or in a pocket you will not open.
-2. Walk at an easy pace and let your arms swing.
+2. Walk at a brisk pace you can keep, and let your arms swing.
 3. Look for one thing you have never noticed before.
 
 **Walk 2 to 3 minutes out, then turn around. 5 minutes in all.**
@@ -435,7 +485,7 @@ Take care: Choose a well-lit route and watch for traffic.
 
 Illustration: `illustrations/svg/day06-*.svg`
 
-### Page 22: Day 6, Brain Break
+### Page 24: Day 6, Brain Break
 
 **The Other Half** (symmetry)
 
@@ -445,7 +495,7 @@ Copy each line onto the empty side, as if the dashed line were a mirror. Count s
 
 No wrong answers here
 
-### Page 23: Day 6, check-in
+### Page 25: Day 6, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -459,22 +509,22 @@ The world has been there all along.
 
 Three suns, three moons in every row and column. Never three alike in a line.
 
-Answer on page 96
+Answer on page 98
 
-### Page 24: Day 7, rule and movement
+### Page 26: Day 7, rule and movement
 
 DAY 07 | WEEK 1: NOTICE
 
 **Today's screen rule:** Check your phone-free window. Keep it, move it or shrink it.
 
-**Why it helps.** You picked a 30-minute window on page 4. After a week, you know whether it was a plan or a wish.
+**Why it helps.** You picked a 30-minute window on page 6. After a week, you know whether it was a plan or a wish.
 
 - If it worked on most days, keep it.
 - If it did not work, move it to a calmer hour. Shorter is fine.
 
-**5-minute movement snack: Gentle Flow 1**
+**5-minute movement snack: Easy Flow 1**
 
-Where: Living room. Level: Gentle. Good for: neck, chest and back
+Where: Living room. Level: Easy. Good for: neck, chest and back
 
 1. Roll both shoulders back slowly, 10 times.
 2. Rest your hands on your lower back. Lift your chest for three breaths.
@@ -490,7 +540,7 @@ Take care: In step 2, lift your chest. Do not lean back. The chair must not slid
 
 Illustration: `illustrations/svg/day07-*.svg`
 
-### Page 25: Day 7, Brain Break
+### Page 27: Day 7, Brain Break
 
 **Desk to Wish** (ladder)
 
@@ -498,9 +548,9 @@ Change one letter at a time to get from the top word to the bottom. The clues he
 
 *The first word is optional. The last one is not.*
 
-Answer on page 96
+Answer on page 98
 
-### Page 26: Day 7, check-in
+### Page 28: Day 7, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -516,9 +566,9 @@ One week. That was the hard one.
 
 One line leads to the phone. Follow it with your eyes first, then your pencil.
 
-Answer on page 96
+Answer on page 98
 
-### Page 27: Day 8, rule and movement
+### Page 29: Day 8, rule and movement
 
 DAY 08 | WEEK 2: SPACE
 
@@ -533,13 +583,13 @@ This week you put a little distance between you and the phone.
 
 **5-minute movement snack: Standing Hip Flexor Stretch**
 
-Where: Living room. Level: Gentle. Good for: front of the hips after sitting
+Where: Living room. Level: Easy. Good for: front of the hips after sitting
 
 1. Stand behind a chair and hold it with one hand.
 2. Take a long step back with one foot. Let that heel lift.
 3. Bend both knees a little and tuck your hips under.
 
-**Hold 30 seconds, then switch legs. Do 4 on each side.**
+**Hold 32 seconds, then switch legs. Do 4 on each side.**
 
 Easier: Take a shorter step.
 
@@ -549,7 +599,7 @@ Take care: You should feel this in the front of the hip, not in your lower back.
 
 Illustration: `illustrations/svg/day08-*.svg`
 
-### Page 28: Day 8, Brain Break
+### Page 30: Day 8, Brain Break
 
 **Picture Grid 1** (nonogram)
 
@@ -557,9 +607,9 @@ The numbers show how many squares to shade in a row, in order. Leave a gap betwe
 
 *Hint: it is best when hot.*
 
-Answer on page 96
+Answer on page 98
 
-### Page 29: Day 8, check-in
+### Page 31: Day 8, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -573,9 +623,9 @@ The calculator is thrilled.
 
 Unscramble each word. Every one has a single answer.
 
-Answer on page 96
+Answer on page 98
 
-### Page 30: Day 9, rule and movement
+### Page 32: Day 9, rule and movement
 
 DAY 09 | WEEK 2: SPACE
 
@@ -588,13 +638,13 @@ DAY 09 | WEEK 2: SPACE
 
 **5-minute movement snack: Glute Bridge**
 
-Where: Living room. Level: Steady. Good for: hips and backs of legs
+Where: Living room. Level: Medium. Good for: hips and backs of legs
 
 1. Lie on your back. Bend your knees and keep your feet flat.
 2. Breathe out, press your feet down and lift your hips.
 3. Stop when shoulders, hips and knees line up. Lower slowly.
 
-**10 slow lifts. Rest 30 seconds. Do 3 sets.**
+**12 slow lifts. Rest 25 seconds. Do 3 sets.**
 
 Easier: Lift halfway. No floor? Sit tall and squeeze your glutes 10 times.
 
@@ -604,7 +654,7 @@ Take care: Lift with your hips. Do not arch your lower back.
 
 Illustration: `illustrations/svg/day09-*.svg`
 
-### Page 31: Day 9, Brain Break
+### Page 33: Day 9, Brain Break
 
 **Long Way Home** (maze)
 
@@ -612,9 +662,9 @@ Start at the top arrow and find the one path to the bottom arrow.
 
 *No, there is no map view.*
 
-Answer on page 96
+Answer on page 98
 
-### Page 32: Day 9, check-in
+### Page 34: Day 9, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -628,9 +678,9 @@ Good night, phone. Over there.
 
 Each brick is the sum of the two bricks below it. Fill in the gaps.
 
-Answer on page 96
+Answer on page 98
 
-### Page 33: Day 10, rule and movement
+### Page 35: Day 10, rule and movement
 
 DAY 10 | WEEK 2: SPACE
 
@@ -643,13 +693,13 @@ DAY 10 | WEEK 2: SPACE
 
 **5-minute movement snack: Chair-Back Upper Back Release**
 
-Where: Desk. Level: Gentle. Good for: upper back
+Where: Desk. Level: Easy. Good for: upper back
 
 1. Sit tall. Cradle your head in both hands.
 2. Breathe out. Lean back until your upper back rests on the chair.
 3. Breathe in and come back to tall.
 
-**8 slow leans. Rest 20 seconds. Do 4 sets.**
+**10 slow leans. Rest 15 seconds. Do 4 sets.**
 
 Easier: Cross your arms over your chest instead.
 
@@ -659,7 +709,7 @@ Take care: Use a firm chair that will not tip or roll. Let your hands hold your 
 
 Illustration: `illustrations/svg/day10-*.svg`
 
-### Page 34: Day 10, Brain Break
+### Page 36: Day 10, Brain Break
 
 **About Time** (wordsearch)
 
@@ -667,9 +717,9 @@ Find all 14 words. They run across, down and on the diagonal.
 
 *Set a timer if you like. It fits the theme.*
 
-Answer on page 96
+Answer on page 98
 
-### Page 35: Day 10, check-in
+### Page 37: Day 10, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -683,9 +733,9 @@ The timer won. You did too.
 
 Use 1 to 4 once in every row and column. The arrows point to the smaller number.
 
-Answer on page 96
+Answer on page 98
 
-### Page 36: Day 11, rule and movement
+### Page 38: Day 11, rule and movement
 
 DAY 11 | WEEK 2: SPACE
 
@@ -698,13 +748,13 @@ DAY 11 | WEEK 2: SPACE
 
 **5-minute movement snack: Bird-Dog**
 
-Where: Living room. Level: Steady. Good for: back, hips and balance
+Where: Living room. Level: Hard. Good for: back, hips and balance
 
 1. Kneel on all fours. Hands under shoulders, knees under hips.
 2. Slide one leg back and lift it to hip height.
 3. Reach the opposite arm forward. Hold 3 seconds, then switch sides.
 
-**6 on each side. Rest 30 seconds. Do 3 sets.**
+**8 on each side. Rest 20 seconds. Do 3 sets.**
 
 Easier: Lift only the leg. No floor? Stand and put your hands on a wall.
 
@@ -714,7 +764,7 @@ Take care: Keep your back flat and your hips level. Lift lower if they tip.
 
 Illustration: `illustrations/svg/day11-*.svg`
 
-### Page 37: Day 11, Brain Break
+### Page 39: Day 11, Brain Break
 
 **Six by Six, Tougher** (sudoku)
 
@@ -722,9 +772,9 @@ Fill the grid so that every row, column and box has the numbers 1 to 6 once.
 
 *Already in black and white, so you are ahead.*
 
-Answer on page 96
+Answer on page 98
 
-### Page 38: Day 11, check-in
+### Page 40: Day 11, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -738,9 +788,9 @@ The evening has fewer colors. Better ones.
 
 The vowels have wandered off. Put A, E, I, O and U back.
 
-Answer on page 96
+Answer on page 98
 
-### Page 39: Day 12, rule and movement
+### Page 41: Day 12, rule and movement
 
 DAY 12 | WEEK 2: SPACE
 
@@ -753,13 +803,13 @@ DAY 12 | WEEK 2: SPACE
 
 **5-minute movement snack: Far Look and Slow Head Turns**
 
-Where: Anywhere. Level: Gentle. Good for: eyes and neck after close-up work
+Where: Anywhere. Level: Easy. Good for: eyes and neck after close-up work
 
 1. Stand by a window. Rest your eyes on something far away.
 2. Turn your head slowly to one side. Pause for a breath.
 3. Turn to the other side. Keep your shoulders down.
 
-**Look far for 30 seconds, then turn 5 times each way. Do 3 rounds.**
+**Look far for 40 seconds, then turn 6 times each way. Do 3 rounds.**
 
 Easier: Do it sitting down.
 
@@ -769,7 +819,7 @@ Take care: Turn slowly and stop if you feel dizzy.
 
 Illustration: `illustrations/svg/day12-*.svg`
 
-### Page 40: Day 12, Brain Break
+### Page 42: Day 12, Brain Break
 
 **The Longer Evening** (cryptogram)
 
@@ -777,9 +827,9 @@ Each letter stands for another letter. Use the hints, then guess the short words
 
 *Spoiler: it was there the whole time.*
 
-Answer on page 97
+Answer on page 99
 
-### Page 41: Day 12, check-in
+### Page 43: Day 12, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -793,9 +843,9 @@ Sixty minutes, all yours.
 
 One line leads to the kite. Follow it with your eyes first, then your pencil.
 
-Answer on page 97
+Answer on page 99
 
-### Page 42: Day 13, rule and movement
+### Page 44: Day 13, rule and movement
 
 DAY 13 | WEEK 2: SPACE
 
@@ -808,7 +858,7 @@ DAY 13 | WEEK 2: SPACE
 
 **5-minute movement snack: Easy and Brisk Walk**
 
-Where: Outdoors. Level: Steady. Good for: legs and lungs
+Where: Outdoors. Level: Medium. Good for: legs and lungs
 
 1. Walk at an easy pace for about one minute.
 2. Speed up for 60 steps. You should still be able to talk.
@@ -824,7 +874,7 @@ Take care: Wear shoes that stay on and slow down at crossings.
 
 Illustration: `illustrations/svg/day13-*.svg`
 
-### Page 43: Day 13, Brain Break
+### Page 45: Day 13, Brain Break
 
 **Who Goes There?** (dots)
 
@@ -834,7 +884,7 @@ Join the dots in order, starting at 1. Join the last dot back to 1.
 
 No wrong answers here
 
-### Page 44: Day 13, check-in
+### Page 46: Day 13, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -848,9 +898,9 @@ Lunch had flavor today.
 
 Three suns, three moons in every row and column. Never three alike in a line.
 
-Answer on page 97
+Answer on page 99
 
-### Page 45: Day 14, rule and movement
+### Page 47: Day 14, rule and movement
 
 DAY 14 | WEEK 2: SPACE
 
@@ -861,11 +911,11 @@ DAY 14 | WEEK 2: SPACE
 - Hand goes to the phone? Stand first, then look.
 - Sit down only when the phone does too.
 
-**5-minute movement snack: Gentle Flow 2**
+**5-minute movement snack: Easy Flow 2**
 
-Where: Living room. Level: Gentle. Good for: hips, upper back and legs
+Where: Living room. Level: Easy. Good for: hips, upper back and legs
 
-1. Hold a chair. Step one leg back, bend both knees. 20 seconds each.
+1. Hold a chair. Step one leg back, bend both knees. 25 seconds each.
 2. Sit. Head in your hands. Lean back over the chair back 5 times.
 3. Stand up and march in place for 20 steps.
 
@@ -879,7 +929,7 @@ Take care: Use a chair that will not slide or tip.
 
 Illustration: `illustrations/svg/day14-*.svg`
 
-### Page 46: Day 14, Brain Break
+### Page 48: Day 14, Brain Break
 
 **Seat to Gold** (ladder)
 
@@ -887,9 +937,9 @@ Change one letter at a time to get from the top word to the bottom. The clues he
 
 *It starts sitting down and ends well.*
 
-Answer on page 97
+Answer on page 99
 
-### Page 47: Day 14, check-in
+### Page 49: Day 14, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -905,9 +955,9 @@ Two weeks, mostly standing.
 
 Each brick is the sum of the two bricks below it. Fill in the gaps.
 
-Answer on page 97
+Answer on page 99
 
-### Page 48: Day 15, rule and movement
+### Page 50: Day 15, rule and movement
 
 DAY 15 | WEEK 3: SWAP
 
@@ -922,13 +972,13 @@ This week you put something better where the scroll used to be.
 
 **5-minute movement snack: March and Reach**
 
-Where: Anywhere. Level: Steady. Good for: legs, shoulders and waking up
+Where: Anywhere. Level: Medium. Good for: legs, shoulders and waking up
 
 1. Stand tall with your feet under your hips.
 2. Lift one knee and reach the opposite arm up.
 3. Lower both, then switch sides. Find a steady beat.
 
-**March for 40 seconds. Rest 20 seconds. Do 4 rounds.**
+**March for 50 seconds. Rest 15 seconds. Do 4 rounds.**
 
 Easier: Keep your toes down and lift only your heels.
 
@@ -938,7 +988,7 @@ Take care: Stand next to a wall if your balance is shaky.
 
 Illustration: `illustrations/svg/day15-*.svg`
 
-### Page 49: Day 15, Brain Break
+### Page 51: Day 15, Brain Break
 
 **Picture Grid 2** (nonogram)
 
@@ -946,9 +996,9 @@ The numbers show how many squares to shade in a row, in order. Leave a gap betwe
 
 *Hint: it ignores you on purpose.*
 
-Answer on page 97
+Answer on page 99
 
-### Page 50: Day 15, check-in
+### Page 52: Day 15, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -962,9 +1012,9 @@ Halfway. The view is good from here.
 
 Unscramble each word. Every one has a single answer.
 
-Answer on page 97
+Answer on page 99
 
-### Page 51: Day 16, rule and movement
+### Page 53: Day 16, rule and movement
 
 DAY 16 | WEEK 3: SWAP
 
@@ -977,13 +1027,13 @@ DAY 16 | WEEK 3: SWAP
 
 **5-minute movement snack: Single-Leg Balance**
 
-Where: Living room. Level: Steady. Good for: ankles, hips and balance
+Where: Living room. Level: Medium. Good for: ankles, hips and balance
 
 1. Stand behind a sturdy chair and hold it.
 2. Shift your weight to one foot. Lift the other a little.
 3. Loosen your grip until only your fingertips touch the chair.
 
-**Hold 20 seconds, then switch. Do 5 on each side.**
+**Hold 25 seconds, then switch. Do 5 on each side.**
 
 Easier: Keep the toes of the lifted foot on the floor.
 
@@ -993,7 +1043,7 @@ Take care: Stay within reach of the chair and clear the floor around you.
 
 Illustration: `illustrations/svg/day16-*.svg`
 
-### Page 52: Day 16, Brain Break
+### Page 54: Day 16, Brain Break
 
 **Three Phones, Three Homes** (logic)
 
@@ -1001,9 +1051,9 @@ Work out where each person put the phone and how they spent the evening. Use the
 
 *One of them used a mitten. Nobody is judging.*
 
-Answer on page 97
+Answer on page 99
 
-### Page 53: Day 16, check-in
+### Page 55: Day 16, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -1017,9 +1067,9 @@ Shortest bathroom visit in years.
 
 One line leads to the plug. Follow it with your eyes first, then your pencil.
 
-Answer on page 97
+Answer on page 99
 
-### Page 54: Day 17, rule and movement
+### Page 56: Day 17, rule and movement
 
 DAY 17 | WEEK 3: SWAP
 
@@ -1032,13 +1082,13 @@ DAY 17 | WEEK 3: SWAP
 
 **5-minute movement snack: Wall Push-Ups**
 
-Where: Anywhere. Level: Steady. Good for: chest, arms and shoulders
+Where: Anywhere. Level: Hard. Good for: chest, arms and shoulders
 
 1. Put your hands on a wall at shoulder height. Step back.
 2. Bend your elbows and bring your chest toward the wall.
 3. Breathe out and push back to straight arms.
 
-**10 push-ups. Rest 30 seconds. Do 4 sets.**
+**12 push-ups. Rest 20 seconds. Do 4 sets.**
 
 Easier: Stand closer to the wall.
 
@@ -1048,7 +1098,7 @@ Take care: Keep your body in one line. Wear shoes that grip.
 
 Illustration: `illustrations/svg/day17-*.svg`
 
-### Page 55: Day 17, Brain Break
+### Page 57: Day 17, Brain Break
 
 **Hot off the Press** (wordsearch)
 
@@ -1056,9 +1106,9 @@ Find all 16 words. They run in every direction, including backward.
 
 *The only headlines today that end.*
 
-Answer on page 97
+Answer on page 99
 
-### Page 56: Day 17, check-in
+### Page 58: Day 17, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -1072,9 +1122,9 @@ Informed, not flooded.
 
 Three suns, three moons in every row and column. Never three alike in a line.
 
-Answer on page 97
+Answer on page 99
 
-### Page 57: Day 18, rule and movement
+### Page 59: Day 18, rule and movement
 
 DAY 18 | WEEK 3: SWAP
 
@@ -1087,13 +1137,13 @@ DAY 18 | WEEK 3: SWAP
 
 **5-minute movement snack: Sit-to-Stand**
 
-Where: Anywhere. Level: Steady. Good for: legs and hips
+Where: Anywhere. Level: Hard. Good for: legs and hips
 
 1. Sit near the front of a sturdy chair. Feet flat, hip-width apart.
 2. Reach your arms forward, lean and push through your feet.
 3. Stand tall. Then sit back down slowly.
 
-**8 times. Rest 30 seconds. Do 4 sets.**
+**10 times. Rest 20 seconds. Do 4 sets.**
 
 Easier: Push off the seat with your hands.
 
@@ -1103,7 +1153,7 @@ Take care: Put the chair against a wall. Knees point the same way as your toes.
 
 Illustration: `illustrations/svg/day18-*.svg`
 
-### Page 58: Day 18, Brain Break
+### Page 60: Day 18, Brain Break
 
 **The Rabbit Hole** (maze)
 
@@ -1111,9 +1161,9 @@ Start at the top arrow and find the one path to the bottom arrow.
 
 *Like the internet, but with an exit.*
 
-Answer on page 97
+Answer on page 99
 
-### Page 59: Day 18, check-in
+### Page 61: Day 18, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -1127,9 +1177,9 @@ Ten fewer sighs a day.
 
 The vowels have wandered off. Put A, E, I, O and U back.
 
-Answer on page 97
+Answer on page 99
 
-### Page 60: Day 19, rule and movement
+### Page 62: Day 19, rule and movement
 
 DAY 19 | WEEK 3: SWAP
 
@@ -1142,13 +1192,13 @@ DAY 19 | WEEK 3: SWAP
 
 **5-minute movement snack: Dead Bug Heel Taps**
 
-Where: Living room. Level: Steady. Good for: stomach muscles
+Where: Living room. Level: Medium. Good for: stomach muscles
 
 1. Lie on your back. Arms up, knees over your hips.
 2. Slowly lower one heel until it taps the floor.
 3. Bring it back up. Switch legs.
 
-**6 taps on each side. Rest 30 seconds. Do 3 sets.**
+**8 taps on each side. Rest 20 seconds. Do 3 sets.**
 
 Easier: Keep one foot on the floor. No floor? Sit and lift one knee at a time.
 
@@ -1158,7 +1208,7 @@ Take care: Keep your lower back resting on the floor, and keep breathing.
 
 Illustration: `illustrations/svg/day19-*.svg`
 
-### Page 61: Day 19, Brain Break
+### Page 63: Day 19, Brain Break
 
 **Nine by Nine** (sudoku)
 
@@ -1166,9 +1216,9 @@ Fill the grid so that every row, column and box has the numbers 1 to 9 once.
 
 *The move is called a dead bug. The puzzle is not to blame.*
 
-Answer on page 97
+Answer on page 99
 
-### Page 62: Day 19, check-in
+### Page 64: Day 19, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -1182,9 +1232,9 @@ Dinner ran long. Good.
 
 Unscramble each word. Every one has a single answer.
 
-Answer on page 97
+Answer on page 99
 
-### Page 63: Day 20, rule and movement
+### Page 65: Day 20, rule and movement
 
 DAY 20 | WEEK 3: SWAP
 
@@ -1197,13 +1247,13 @@ DAY 20 | WEEK 3: SWAP
 
 **5-minute movement snack: Calf Raises and Ankle Circles**
 
-Where: Anywhere. Level: Gentle. Good for: calves and ankles
+Where: Anywhere. Level: Easy. Good for: calves and ankles
 
 1. Stand tall and hold a chair back.
 2. Rise onto your toes, then lower slowly.
 3. Lift one foot and draw slow circles with your toes.
 
-**10 raises, then 5 circles each way with each foot. Do 3 rounds.**
+**12 raises, then 6 circles each way with each foot. Do 3 rounds.**
 
 Easier: Sit down for both parts.
 
@@ -1213,7 +1263,7 @@ Take care: Hold on to the chair the whole time.
 
 Illustration: `illustrations/svg/day20-*.svg`
 
-### Page 64: Day 20, Brain Break
+### Page 66: Day 20, Brain Break
 
 **Old Friends** (cryptogram)
 
@@ -1221,9 +1271,9 @@ Each letter stands for another letter. Use the hints, then guess the short words
 
 *Works well with a call. Read it out loud.*
 
-Answer on page 97
+Answer on page 99
 
-### Page 65: Day 20, check-in
+### Page 67: Day 20, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -1237,9 +1287,9 @@ A voice beats a thumbs-up.
 
 Use 1 to 4 once in every row and column. The arrows point to the smaller number.
 
-Answer on page 97
+Answer on page 99
 
-### Page 66: Day 21, rule and movement
+### Page 68: Day 21, rule and movement
 
 DAY 21 | WEEK 3: SWAP
 
@@ -1250,9 +1300,9 @@ DAY 21 | WEEK 3: SWAP
 - Choose an hour that is not packed with work.
 - Decide what you will do before the hour begins.
 
-**5-minute movement snack: Steady Flow 3**
+**5-minute movement snack: Medium Flow 3**
 
-Where: Living room. Level: Steady. Good for: legs, chest and arms
+Where: Living room. Level: Medium. Good for: legs, chest and arms
 
 1. March and reach for 20 steps.
 2. Do 8 push-ups against a wall.
@@ -1268,7 +1318,7 @@ Take care: Keep the chair against the wall.
 
 Illustration: `illustrations/svg/day21-*.svg`
 
-### Page 67: Day 21, Brain Break
+### Page 69: Day 21, Brain Break
 
 **Three-Line Doodles** (doodle)
 
@@ -1278,7 +1328,7 @@ Each box has three lines. Add your own to turn them into anything. Give each one
 
 No wrong answers here
 
-### Page 68: Day 21, check-in
+### Page 70: Day 21, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -1294,9 +1344,9 @@ Three weeks. You outlasted most resolutions.
 
 Each brick is the sum of the two bricks below it. Fill in the gaps.
 
-Answer on page 98
+Answer on page 100
 
-### Page 69: Day 22, rule and movement
+### Page 71: Day 22, rule and movement
 
 DAY 22 | WEEK 4: KEEP
 
@@ -1311,13 +1361,13 @@ This week you find out which rules are worth keeping.
 
 **5-minute movement snack: Counter Plank**
 
-Where: Kitchen. Level: Steady. Good for: stomach, shoulders and back
+Where: Kitchen. Level: Hard. Good for: stomach, shoulders and back
 
 1. Put your hands on a kitchen counter, shoulder-width apart.
 2. Walk your feet back.
 3. Hold one straight line from head to heels. Breathe.
 
-**Hold 20 seconds. Rest 20 seconds. Do 6.**
+**Hold 30 seconds. Rest 15 seconds. Do 6.**
 
 Easier: Use a wall instead.
 
@@ -1327,7 +1377,7 @@ Take care: Use a counter that is fixed in place. Step in if your hips sag.
 
 Illustration: `illustrations/svg/day22-*.svg`
 
-### Page 70: Day 22, Brain Break
+### Page 72: Day 22, Brain Break
 
 **Picture Grid 3** (nonogram)
 
@@ -1335,9 +1385,9 @@ The numbers show how many squares to shade in a row, in order. Leave a gap betwe
 
 *Hint: go outside and look up.*
 
-Answer on page 98
+Answer on page 100
 
-### Page 71: Day 22, check-in
+### Page 73: Day 22, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -1351,9 +1401,9 @@ The couch has been reclaimed.
 
 The vowels have wandered off. Put A, E, I, O and U back.
 
-Answer on page 98
+Answer on page 100
 
-### Page 72: Day 23, rule and movement
+### Page 74: Day 23, rule and movement
 
 DAY 23 | WEEK 4: KEEP
 
@@ -1366,13 +1416,13 @@ DAY 23 | WEEK 4: KEEP
 
 **5-minute movement snack: Standing Cross-Crawl**
 
-Where: Anywhere. Level: Steady. Good for: waist, hips and coordination
+Where: Anywhere. Level: Medium. Good for: waist, hips and coordination
 
 1. Stand tall. Bend your elbows and hold your hands up.
 2. Bring one knee and the opposite elbow toward each other.
 3. Stand tall again, then switch sides.
 
-**Go for 40 seconds. Rest 20 seconds. Do 4 rounds.**
+**Go for 50 seconds. Rest 15 seconds. Do 4 rounds.**
 
 Easier: Do it sitting down, hand to knee.
 
@@ -1382,7 +1432,7 @@ Take care: Turn from your upper back. Stay near a wall if you wobble.
 
 Illustration: `illustrations/svg/day23-*.svg`
 
-### Page 73: Day 23, Brain Break
+### Page 75: Day 23, Brain Break
 
 **Going in Circles** (maze)
 
@@ -1390,9 +1440,9 @@ Start at the arrow and find the one path to the star in the middle.
 
 *It took you ten minutes. See what we did there?*
 
-Answer on page 98
+Answer on page 100
 
-### Page 74: Day 23, check-in
+### Page 76: Day 23, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -1406,9 +1456,9 @@ The urge left without you.
 
 Three suns, three moons in every row and column. Never three alike in a line.
 
-Answer on page 98
+Answer on page 100
 
-### Page 75: Day 24, rule and movement
+### Page 77: Day 24, rule and movement
 
 DAY 24 | WEEK 4: KEEP
 
@@ -1421,7 +1471,7 @@ DAY 24 | WEEK 4: KEEP
 
 **5-minute movement snack: Side Bend and Torso Twist**
 
-Where: Anywhere. Level: Gentle. Good for: sides and middle back
+Where: Anywhere. Level: Easy. Good for: sides and middle back
 
 1. Stand tall. Reach one arm up.
 2. Lean gently to the other side. Hold for 10 seconds.
@@ -1437,7 +1487,7 @@ Take care: Keep your hips facing forward and move slowly.
 
 Illustration: `illustrations/svg/day24-*.svg`
 
-### Page 76: Day 24, Brain Break
+### Page 78: Day 24, Brain Break
 
 **Share the Stage** (ladder)
 
@@ -1445,9 +1495,9 @@ Change one letter at a time to get from the top word to the bottom. The clues he
 
 *It begins with sharing, as these things do.*
 
-Answer on page 98
+Answer on page 100
 
-### Page 77: Day 24, check-in
+### Page 79: Day 24, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -1461,9 +1511,9 @@ One visit, then the door closed.
 
 Use 1 to 4 once in every row and column. The arrows point to the smaller number.
 
-Answer on page 98
+Answer on page 100
 
-### Page 78: Day 25, rule and movement
+### Page 80: Day 25, rule and movement
 
 DAY 25 | WEEK 4: KEEP
 
@@ -1476,13 +1526,13 @@ DAY 25 | WEEK 4: KEEP
 
 **5-minute movement snack: Supported Split Squat**
 
-Where: Living room. Level: Steady. Good for: thighs and hips
+Where: Living room. Level: Hard. Good for: thighs and hips
 
 1. Hold a chair back. Put one foot forward and one foot back.
 2. Bend both knees and lower straight down. Halfway is plenty.
 3. Push through your front foot to stand.
 
-**6 on each leg. Rest 30 seconds. Do 3 sets.**
+**8 on each leg. Rest 20 seconds. Do 3 sets.**
 
 Easier: Dip only a few inches.
 
@@ -1492,7 +1542,7 @@ Take care: If your knees hurt, stop and do slow sit-to-stands from a chair inste
 
 Illustration: `illustrations/svg/day25-*.svg`
 
-### Page 79: Day 25, Brain Break
+### Page 81: Day 25, Brain Break
 
 **Nine by Nine, Tougher** (sudoku)
 
@@ -1500,9 +1550,9 @@ Fill the grid so that every row, column and box has the numbers 1 to 9 once.
 
 *Eighty-one squares. Zero updates available.*
 
-Answer on page 98
+Answer on page 100
 
-### Page 80: Day 25, check-in
+### Page 82: Day 25, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -1516,9 +1566,9 @@ Your phone is lighter. So are you.
 
 Unscramble each word. Every one has a single answer.
 
-Answer on page 98
+Answer on page 100
 
-### Page 81: Day 26, rule and movement
+### Page 83: Day 26, rule and movement
 
 DAY 26 | WEEK 4: KEEP
 
@@ -1531,13 +1581,13 @@ DAY 26 | WEEK 4: KEEP
 
 **5-minute movement snack: Hip Circles and Seated Figure Four**
 
-Where: Living room. Level: Gentle. Good for: hips
+Where: Living room. Level: Easy. Good for: hips
 
 1. Hands on hips. Draw slow circles with your hips.
 2. Sit down. Rest one ankle on the opposite knee.
 3. Sit tall and lean forward a little. Hold for 30 seconds.
 
-**5 circles each way, then the stretch on each side. Do 3 rounds.**
+**6 circles each way, then the stretch on each side. Do 3 rounds.**
 
 Easier: Keep both feet on the floor and just lean forward.
 
@@ -1547,7 +1597,7 @@ Take care: You should feel this in the hip. If your knee hurts, stop.
 
 Illustration: `illustrations/svg/day26-*.svg`
 
-### Page 82: Day 26, Brain Break
+### Page 84: Day 26, Brain Break
 
 **Four Walkers** (logic)
 
@@ -1555,9 +1605,9 @@ Four people walked at four different times. Work out who went when, and what eac
 
 *Nobody took a photo, so you will have to work it out.*
 
-Answer on page 98
+Answer on page 100
 
-### Page 83: Day 26, check-in
+### Page 85: Day 26, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -1571,9 +1621,9 @@ Four hours, all on purpose.
 
 One line leads to the boat. Follow it with your eyes first, then your pencil.
 
-Answer on page 98
+Answer on page 100
 
-### Page 84: Day 27, rule and movement
+### Page 86: Day 27, rule and movement
 
 DAY 27 | WEEK 4: KEEP
 
@@ -1586,13 +1636,13 @@ DAY 27 | WEEK 4: KEEP
 
 **5-minute movement snack: Reach, Hinge and Rise**
 
-Where: Anywhere. Level: Steady. Good for: hips and backs of legs
+Where: Anywhere. Level: Medium. Good for: hips and backs of legs
 
 1. Stand tall and reach both arms up.
 2. Push your hips back. Slide your hands down your thighs, back flat.
 3. Push your feet down and rise to standing.
 
-**8 slow rounds. Rest 20 seconds. Do 4 sets.**
+**10 slow rounds. Rest 15 seconds. Do 4 sets.**
 
 Easier: Hinge only a few inches.
 
@@ -1602,7 +1652,7 @@ Take care: Bend at the hips, not the waist. Keep your knees soft.
 
 Illustration: `illustrations/svg/day27-*.svg`
 
-### Page 85: Day 27, Brain Break
+### Page 87: Day 27, Brain Break
 
 **The Other Wing** (symmetry)
 
@@ -1612,7 +1662,7 @@ Copy each line onto the empty side, as if the dashed line were a mirror. Count s
 
 No wrong answers here
 
-### Page 86: Day 27, check-in
+### Page 88: Day 27, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -1626,9 +1676,9 @@ The morning belonged to you.
 
 Each brick is the sum of the two bricks below it. Fill in the gaps.
 
-Answer on page 98
+Answer on page 100
 
-### Page 87: Day 28, rule and movement
+### Page 89: Day 28, rule and movement
 
 DAY 28 | WEEK 4: KEEP
 
@@ -1647,12 +1697,12 @@ DAY 28 | WEEK 4: KEEP
 - [ ] Ten-minute wait
 - [ ] One social slot a day
 
-**5-minute movement snack: Steady Flow 4**
+**5-minute movement snack: Medium Flow 4**
 
-Where: Living room. Level: Steady. Good for: legs, calves and sides
+Where: Living room. Level: Medium. Good for: legs, calves and sides
 
-1. Stand up from a chair and sit down again, 8 times.
-2. Hold the chair back. Rise onto your toes 10 times.
+1. Stand up from a chair and sit down again, 10 times.
+2. Hold the chair back. Rise onto your toes 12 times.
 3. Reach up and lean to each side for 10 seconds.
 
 **Go from 1 to 3 without hurrying. Do 3 rounds.**
@@ -1665,7 +1715,7 @@ Take care: Keep the chair against a wall for step 1.
 
 Illustration: `illustrations/svg/day28-*.svg`
 
-### Page 88: Day 28, Brain Break
+### Page 90: Day 28, Brain Break
 
 **What Stays** (wordsearch)
 
@@ -1673,9 +1723,9 @@ Find all 16 words, in every direction. Then read the unused letters from the top
 
 *The first 28 unused letters matter. The rest are just loafing.*
 
-Answer on page 98
+Answer on page 100
 
-### Page 89: Day 28, check-in
+### Page 91: Day 28, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -1691,9 +1741,9 @@ Three keepers. No clutter.
 
 Use 1 to 4 once in every row and column. The arrows point to the smaller number.
 
-Answer on page 98
+Answer on page 100
 
-### Page 90: Day 29, rule and movement
+### Page 92: Day 29, rule and movement
 
 DAY 29 | WEEK 4: KEEP
 
@@ -1706,7 +1756,7 @@ DAY 29 | WEEK 4: KEEP
 
 **5-minute movement snack: Your Three Favorite Moves**
 
-Where: Anywhere. Level: Steady. Good for: whatever you like best
+Where: Anywhere. Level: Medium. Good for: whatever you like best
 
 1. Loosen: shoulder rolls, a chest lift or a side bend.
 2. Strengthen: wall push-ups, sit-to-stands or calf raises.
@@ -1722,7 +1772,7 @@ Take care: Choose moves that felt good the first time. Skip any that hurt.
 
 Illustration: `illustrations/svg/day29-*.svg`
 
-### Page 91: Day 29, Brain Break
+### Page 93: Day 29, Brain Break
 
 **Found Time** (cryptogram)
 
@@ -1730,9 +1780,9 @@ Each letter stands for another letter. There are only two hints. Look for the sh
 
 *The hardest code in the book. Tea helps.*
 
-Answer on page 98
+Answer on page 100
 
-### Page 92: Day 29, check-in
+### Page 94: Day 29, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -1746,9 +1796,9 @@ Dress rehearsal went well.
 
 Three suns, three moons in every row and column. Never three alike in a line.
 
-Answer on page 98
+Answer on page 100
 
-### Page 93: Day 30, rule and movement
+### Page 95: Day 30, rule and movement
 
 DAY 30 | WEEK 4: KEEP
 
@@ -1757,17 +1807,17 @@ DAY 30 | WEEK 4: KEEP
 **Why it helps.** Nobody has printed a rule for Day 31. By now you have your own. That was the plan all along.
 
 - Take your victory walk first. Paperwork second.
-- Then turn to page 99 and tick what you are keeping.
+- Then turn to page 101 and tick what you are keeping.
 
 **5-minute movement snack: Five-Minute Victory Walk**
 
-Where: Outdoors. Level: Gentle. Good for: the whole body and the occasion
+Where: Outdoors. Level: Easy. Good for: the whole body and the occasion
 
 1. Leave the phone behind. Walk at a pace you enjoy.
 2. Halfway, stop and look up at something tall.
 3. At the end, raise both arms. You earned it.
 
-**5 minutes in all, including the part with the arms.**
+**Walk briskly for 5 minutes, including the part with the arms.**
 
 Easier: Walk indoors and celebrate in the kitchen.
 
@@ -1777,17 +1827,17 @@ Take care: Watch for traffic, even in triumph.
 
 Illustration: `illustrations/svg/day30-*.svg`
 
-### Page 94: Day 30, Brain Break
+### Page 96: Day 30, Brain Break
 
 **The View from Here** (dots)
 
-Join the dots in order. Lift your pencil where a line ends, then start again at the next ringed dot.
+Join the odd numbers in order. Then join the even numbers. Lift your pencil when a line ends.
 
 *Color it in if you like. You have time now.*
 
 No wrong answers here
 
-### Page 95: Day 30, check-in
+### Page 97: Day 30, check-in
 
 Rule kept / Movement done / Brain Break done / Phone-free window kept
 
@@ -1801,21 +1851,21 @@ Thirty stones. Look how far that is.
 
 The vowels have wandered off. Put A, E, I, O and U back.
 
-Answer on page 98
-
-### Page 96: Solutions
-
-Answers drawn from the puzzle data.
-
-### Page 97: Solutions
-
-Answers drawn from the puzzle data.
+Answer on page 100
 
 ### Page 98: Solutions
 
 Answers drawn from the puzzle data.
 
-### Page 99: Day 31 and After
+### Page 99: Solutions
+
+Answers drawn from the puzzle data.
+
+### Page 100: Solutions
+
+Answers drawn from the puzzle data.
+
+### Page 101: Day 31 and After
 
 The book ends here. Your three rules do not.
 
@@ -1852,7 +1902,7 @@ The book ends here. Your three rules do not.
 
 *Went up instead of down? Life does that. Pick any day in this book and start there.*
 
-### Page 100: One Last Thing
+### Page 102: One Last Thing
 
 You gave thirty days to a paper book. That is a rare thing now, and I am grateful you spent them here.
 

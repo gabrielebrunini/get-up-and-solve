@@ -294,7 +294,7 @@ def tangle(p, day, ans=False, goal="lamp"):
     n = p["n"]; lx, rx = 22, 34; k = (W - lx - rx) / p["w"]; ky = 1.15; b = ""
     for i, c in enumerate(p["curves"]):
         b += L("M" + "L".join(f"{lx + x * k:.2f} {y * ky:.2f}" for x, y in c), 2)
-        y = c[0][1] * ky; b += f'<circle cx="11" cy="{y:.1f}" r="9.5" fill="#000"/>' + T(11, y + 4.3, "ABCDE"[i], 12, bold=True, fill="#fff")
+        y = c[0][1] * ky; b += f'<circle cx="11" cy="{y:.1f}" r="9.5" fill="#000"/>' + T(11, y + 4.3, "ABCDEF"[i], 12, bold=True, fill="#fff")
     for e in range(n):
         y = (14 + e * (p["h"] - 28) / (n - 1)) * ky
         if e == p["goal"]: b += f'<g transform="translate({W - 31:.1f} {y - 16:.1f})">{L(GOAL[goal], 1.5)}</g>'
@@ -366,7 +366,7 @@ def answer(p, day):
     if t == "cryptogram": return txt(171, [html.escape(p["plain"])])
     if t == "ladder": return txt(171, [", ".join(p["words"])])
     if t in ("scramble", "vowels"): return txt(171, [", ".join(w for _, w in p["items"])])
-    if t == "tangle": return txt(60, [f"Line {'ABCDE'[p['start']]}"])
+    if t == "tangle": return txt(60, [f"Line {'ABCDEF'[p['start']]}"])
     if t == "logic": return txt(171, [f"<b>{q}</b>: " + ", ".join(a.values()) for q, a in p["answer"].items()])
     g = maze(p, day, True, 104, 124) if t == "maze" else FN[t](p, day, True)
     w, h = map(float, re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', g).groups()); return w, h, g

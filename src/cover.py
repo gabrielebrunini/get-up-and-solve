@@ -8,7 +8,7 @@ from book import FONTS
 from rig import _path, box
 from flatfig import side, INK, CORAL, CREAM, TEAL, WHITE
 
-HY, AY = 50.3, 3.3; B = 9.0; W, H = 432.0, 648.0; SPINE = .225 * 72; NS = "Nunito Sans"
+HY, AY = 50.3, 3.3; B = 9.0; W, H = 432.0, 648.0; SPINE = cfg.PAGES * 0.002252 * 72; NS = "Nunito Sans"
 FILES = {600: "SemiBold", 700: "Bold", 800: "ExtraBold", 900: "Black"}
 
 
@@ -128,7 +128,7 @@ BACK = dict(
             ("60 puzzles and doodles", "Mazes, word searches, sudoku, codes, logic and more."),
             ("30 one-minute check-ins", "Tick boxes. No journaling, no essays."),
             ("No dates, no apps, no codes to scan", "Start on any day. Miss one. Carry on.")],
-    inside=["Inside: 100 pages, 30 days, all the answers,", "and moves that need only a chair, a wall and", "a doorway. You bring the pencil."],
+    inside=["Inside: 102 pages, 30 days, all the answers,", "and moves that need only a chair, a wall and", "a doorway. You bring the pencil."],
     note=["For general information and entertainment. Not medical", "advice. Talk to a doctor before you start if you have an", "injury or a health condition."])
 BAR = (3.875 * 72, 7.675 * 72, 144.0, 86.4)  # KDP barcode box measured from the sheet corner
 

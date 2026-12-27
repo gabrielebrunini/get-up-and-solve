@@ -13,7 +13,7 @@ def ok(name, good, note=""): R.append(dict(check=name, result="PASS" if good els
 
 
 doc = pymupdf.open(f"{ROOT}/interior.pdf"); N = len(doc); pages = [p.get_text() for p in doc]; flat = [re.sub(r"\s+", " ", t).replace("\u2019", "'") for t in pages]
-ok("Interior has exactly 100 pages", N == 100, N)
+ok("Interior has exactly 102 pages", N == 102, N)
 ok("Every page is 6 x 9 in", all(abs(p.rect.width - 432) < .2 and abs(p.rect.height - 648) < .2 for p in doc), {tuple(round(v, 1) for v in (p.rect.width, p.rect.height)) for p in doc})
 
 # ink inside the margins, from pixels at 150 dpi
@@ -22,7 +22,7 @@ for i in range(1, N + 1):
     a = np.array(Image.open(f"{ROOT}/build/out/qa-{i:03d}.pgm")); y, x = np.where(a < 200); l, r = (.625, .5) if i % 2 else (.5, .625)
     m = [x.min() / 150 - l, 6 - (x.max() + 1) / 150 - r, y.min() / 150 - .6, 9 - (y.max() + 1) / 150 - .6]
     if min(m) < -.012: bad.append((i, [round(v, 3) for v in m]))
-ok("No ink outside the margins (150 dpi pixel scan, tolerance 0.012 in)", not bad, bad or "100 pages clean")
+ok("No ink outside the margins (150 dpi pixel scan, tolerance 0.012 in)", not bad, bad or "102 pages clean")
 
 fonts = {(f[3], f[2]) for p in doc for f in p.get_fonts()}; emb = all(doc.extract_font(f[0])[3] for p in doc for f in p.get_fonts())
 ok("All interior fonts embedded", emb, sorted({n.split("+")[-1] for n, _ in fonts}))
@@ -44,14 +44,14 @@ ok("Pure black and white, no gray fills", all(set(c) <= {0.0, 1.0} for c in colo
 # numbering and references
 bad = []
 for d in range(1, 31):
-    a, b, c = flat[3 * d + 2], flat[3 * d + 3], flat[3 * d + 4]
+    a, b, c = flat[3 * d + 4], flat[3 * d + 5], flat[3 * d + 6]
     if f"DAY {d:02d}" not in a or f"DAY {d:02d}" not in b or f"DAY {d:02d} OF 30" not in c: bad.append(d)
 ok("Day number matches on pages A, B and C", not bad, bad or "30 of 30")
-bad = [i + 1 for i in range(1, 100) if not re.search(rf"(^|\D){i + 1}(\D|$)", pages[i])]
-ok("Page numbers present on pages 2 to 100", not bad, bad or "99 of 99")
+bad = [i + 1 for i in range(1, N) if not re.search(rf"(^|\D){i + 1}(\D|$)", pages[i])]
+ok("Page numbers present on pages 2 to 102", not bad, bad or f"{N - 1} of {N - 1}")
 bad = []; count = 0
 for d in range(1, 31):
-    for slot, pg in (("main", 3 * d + 3), ("quick", 3 * d + 4)):
+    for slot, pg in (("main", 3 * d + 5), ("quick", 3 * d + 6)):
         art = P[slot][d]["type"] in ("dots", "symmetry", "doodle"); m = re.search(r"Answer on page (\d+)", flat[pg])
         if art != (m is None): bad.append((d, slot)); continue
         if m:
@@ -70,7 +70,7 @@ ok("Word limits: rule 20, why 25, step 15, puzzle note 25", all(w(x["rule"]) <= 
 # language
 prose = []
 for d, x in DAYS.items(): prose += [x["rule"], x["why"], *x["how"], *x["steps"], x["dose"], x["easier"], x["harder"], x["safety"], x["instr"], x["quip"], x["cheer"], x["qinstr"].format(goal=GOALS.get(d, ""))]
-front = SAFETY + WELCOME + [c for _, _, c in WELCOME_PARTS] + [b for _, b in WELCOME_RULES] + [WELCOME_CARE] + CLOSE + [KEEP_INTRO, KEEP_END]
+front = SAFETY + WELCOME + [c for _, _, c in WELCOME_PARTS] + [b for _, b in WELCOME_RULES] + [WELCOME_CARE, HOW_INTRO, HOW_END, DAY_INTRO, DAY_NOTE] + [s for _, _, s in HOW_STEPS] + [b for _, b in HOW_LEVELS] + [b for _, b in DAY_BLOCKS] + [b for _, b in DAY_WEEKS] + CLOSE + [KEEP_INTRO, KEEP_END]
 D = cmudict.dict()
 def syl(word):
     k = re.sub(r"[^a-z']", "", word.lower())
@@ -90,10 +90,11 @@ ok("No emoji and no exclamation marks in the interior", not any(re.search("[\U00
 
 # cover
 cv = pymupdf.open(f"{ROOT}/cover_fullwrap.pdf"); r = cv[0].rect; ct = re.sub(r"\s+", " ", cv[0].get_text())
-ok("Cover is 12.475 x 9.25 in, one page", len(cv) == 1 and abs(r.width - 898.2) < .1 and abs(r.height - 666) < .1, f"{r.width / 72:.3f} x {r.height / 72:.3f}")
+spine_in = cfg.PAGES * 0.002252; cover_w = (12.25 + spine_in) * 72
+ok("Cover matches KDP size for 102 pages, one page", len(cv) == 1 and abs(r.width - cover_w) < .2 and abs(r.height - 666) < .1, f"{r.width / 72:.3f} x {r.height / 72:.3f}")
 ok("Cover fonts embedded", all(cv.extract_font(f[0])[3] for f in cv[0].get_fonts()))
 ok("Cover claims clean", not scan(ct), scan(ct) or "clean")
-B, W, S = 9, 432, 16.2; safe = [(B + 18, B + W - 18), (B + W, B + W + S), (B + W + S + 18, B + 2 * W + S - 18)]; bad = []
+B, W, S = 9, 432, spine_in * 72; safe = [(B + 18, B + W - 18), (B + W, B + W + S), (B + W + S + 18, B + 2 * W + S - 18)]; bad = []
 bar = pymupdf.Rect(279, 552.6, 423, 639)
 for b in cv[0].get_text("dict")["blocks"]:
     for l in b.get("lines", []):
@@ -106,7 +107,7 @@ sp = [l["bbox"] for b in cv[0].get_text("dict")["blocks"] for l in b.get("lines"
 ok("Cover text at least 0.25 in inside trim, barcode box empty", not bad, bad or "all lines inside")
 im = np.array(Image.open(f"{ROOT}/build/out/wrap.png").convert("L")); 
 subprocess.run(["pdftoppm", "-r", "300", "-png", f"{ROOT}/cover_fullwrap.pdf", f"{ROOT}/build/out/w300"], check=True); im = np.array(Image.open(f"{ROOT}/build/out/w300-1.png").convert("RGB")).astype(int)
-sx = im[60:1900, int(441 / 72 * 300):int(457.2 / 72 * 300)]; dk = np.where(sx.sum(2) < 250)[1]; 
+sx = im[60:1900, int(441 / 72 * 300):int((441 + spine_in * 72) / 72 * 300)]; dk = np.where(sx.sum(2) < 250)[1]; 
 ok("Spine text stays inside the 0.1 in safe strip (within 0.01 in)", len(dk) and dk.min() / 300 >= .0525 and (sx.shape[1] - 1 - dk.max()) / 300 >= .0525, f"{dk.min() / 300:.3f} in from left fold, {(sx.shape[1] - 1 - dk.max()) / 300:.3f} in from right fold")
 b = im[int(7.70 * 300):int(8.85 * 300), int(3.90 * 300):int(5.85 * 300)]; ok("Barcode area is blank white", b.min() >= 250, b.min())
 edge = [im[2, :-1], im[-3, :-1], im[:, 2], im[:, -3]]; ok("Background reaches all four bleed edges", all((e.min(1) < 235).all() for e in edge))
