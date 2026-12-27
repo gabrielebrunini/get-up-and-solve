@@ -4,9 +4,10 @@ import html, json, math, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import config as cfg, moves, icons, rig
+from config import first_page
 from content import *
 from puzzles import STARS, MINUTES
-from render_puzzles import draw, answer, L, T
+from render_puzzles import draw, answer, grid_key, L, T
 
 P = {k: {int(d): v for d, v in x.items()} for k, x in json.load(open(f"{ROOT}/puzzles/puzzles.json")).items()}
 esc = lambda s: re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", html.escape(s, quote=False)).replace("'", "&rsquo;")
@@ -37,7 +38,7 @@ h1{text-indent:1pt;font-weight:900;font-size:25pt;line-height:27pt;letter-spacin
 .rl{font:800 15pt/18pt 'Nunito Sans';margin:1pt 0 4pt}
 ul.how{list-style:none;margin-top:4pt}ul.how li{padding-left:12pt;position:relative;margin-top:1.5pt}ul.how li:before{content:"";position:absolute;left:1pt;top:5.4pt;width:4.4pt;height:4.4pt;border-radius:50%;background:#000}
 .menu{display:grid;grid-template-columns:1fr 1fr;gap:3pt 8pt;margin-top:5pt;font:600 11pt/13pt 'Nunito Sans'}
-.bx{display:inline-block;width:10pt;height:10pt;border:1.5pt solid #000;border-radius:2pt;margin-right:6pt;vertical-align:-1.2pt;flex:none}
+.menu>div{padding-left:16pt;text-indent:-16pt}.bx{text-indent:0;display:inline-block;width:10pt;height:10pt;border:1.5pt solid #000;border-radius:2pt;margin-right:6pt;vertical-align:-1.2pt;flex:none}
 .hr{border-top:1.5pt solid #000;margin:9pt 0 7pt}
 .mv{font:900 16pt/18pt 'Nunito Sans';margin:1pt 0 2pt}
 .tags{font:600 10pt/13pt 'Nunito Sans'}.tags b{font-weight:800}
@@ -74,13 +75,14 @@ def stars(n):
 def page(n, body, folio=True): return f'<section class="page {"odd" if n % 2 else "even"}" data-n="{n}"><div class="live">{body}{f"<div class=fol>{n}</div>" if folio else ""}</div></section>'
 
 
-SPLIT = [(1, 11), (12, 20), (21, 30)]
+SPLIT = [(1, 7), (8, 14), (15, 22), (23, 30)]
 
 
-def solpage(d): return next(98 + i for i, (a, b) in enumerate(SPLIT) if a <= d <= b)
+def solpage(d): return next(cfg.SOLUTIONS + i for i, (a, b) in enumerate(SPLIT) if a <= d <= b)
 
 
-ILL = {}
+ILL = {}   # height given to the drawings, set after a first layout pass
+PAD = {}   # spare space on short pages, shared out around the drawings
 
 
 def page_a(d):
@@ -89,17 +91,18 @@ def page_a(d):
     how = f'<ul class="how">{"".join(f"<li>{q(h)}</li>" for h in x["how"])}</ul>' if x["how"] else f'<div class="menu">{"".join(f"<div><span class=bx></span>{esc(m)}</div>" for m in x["menu"])}</div>'
     maxh = ILL.get(d, 100)
     b = head + f'<div class="rule"><div class="t"><div class="lab">Today&rsquo;s screen rule</div><div class="rl">{q(x["rule"])}</div></div>{icons.icon(d, 54)}</div><p><b class="ns">Why it helps.</b> {q(x["why"])}</p>{how}'
-    b += f'<div class="hr"></div><div class="lab">5-minute movement snack</div><div class="mv">{esc(x["move"])}</div><div class="tags"><b>Where:</b> {x["where"]} &nbsp;&middot;&nbsp; <b>Level:</b> {x["level"]} &nbsp;&middot;&nbsp; <b>Good for:</b> {esc(x["good"])}</div>'
-    b += f'<div class="ill">{moves.panel_svg(d, 351, maxh)}</div><ol class="st">{"".join(f"<li><b>{i}</b>{esc(s)}</li>" for i, s in enumerate(x["steps"], 1))}</ol><div class="dose">{esc(x["dose"])}</div>'
+    b += f'<div class="hr"></div><div class="lab">5-minute movement break</div><div class="mv">{esc(x["move"])}</div><div class="tags"><b>Where:</b> {x["where"]} &nbsp;&middot;&nbsp; <b>Level:</b> {x["level"]} &nbsp;&middot;&nbsp; <b>Good for:</b> {esc(x["good"])}</div>'
+    b += f'<div class="ill" style="padding:{PAD.get(d, 0) * .5:.0f}pt 0 {PAD.get(d, 0) * .5:.0f}pt">{moves.panel_svg(d, 351, maxh)}</div><ol class="st">{"".join(f"<li><b>{i}</b>{esc(s)}</li>" for i, s in enumerate(x["steps"], 1))}</ol><div class="dose">{esc(x["dose"])}</div>'
     b += f'<div class="vr"><p><b>Easier:</b> {esc(x["easier"])}</p><p><b>Harder:</b> {esc(x["harder"])}</p><p><b>Take care:</b> {esc(x["safety"])}</p></div>'
-    return page(3 * d + 5, b)
+    return page(first_page(d), b)
 
 
 def page_b(d):
-    x = DAYS[d]; p = P["main"][d]; has = p["type"] not in ("dots", "symmetry", "doodle")
+    x = DAYS[d]; p = P["main"][d]; has = p["type"] not in ("symmetry", "doodle")
     b = f'<div class="band"><span>DAY {d:02d}</span><span>BRAIN BREAK</span></div><div class="pt"><span>{esc(x["title"])}</span><span class="meta">{stars(STARS[d])}{MINUTES[d]} min</span></div><p class="ins">{q(x["instr"])}</p>'
-    b += f'<div class="pz">{draw(p, d)}</div><div class="quip">{esc(x["quip"])}</div><div class="ft">{f"Answer on page {solpage(d)}" if has else "No wrong answers here"}</div>'
-    return page(3 * d + 6, b)
+    if p["type"] == "nonogram": b += f'<div style="display:flex;align-items:center;gap:7pt;margin-top:6pt;font:600 10pt/13pt Nunito Sans"><b style="font-weight:800">{GRID_KEY[0]}</b>{grid_key()}<span>{GRID_KEY[1]}</span></div>'
+    b += f'<div class="pz">{draw(p, d)}</div><div class="quip">{esc(x["quip"])}</div><div class="ft">{f"Answer on page {solpage(d)}" if has else "There are no wrong answers here."}</div>'
+    return page(first_page(d) + 1, b)
 
 
 def trail(d):
@@ -134,20 +137,19 @@ def batteries():
 
 def page_c(d):
     x = DAYS[d]; p = P["quick"][d]
-    b = f'<div class="band"><span>DAY {d:02d} OF 30</span><span>60-SECOND CHECK-IN</span></div><div class="ck">' + "".join(f'<div><span class="bx"></span>{t}</div>' for t in ("Rule kept", "Movement done", "Brain Break done", "Phone-free window kept")) + "</div>"
-    b += f'<div class="row"><div>Urge to scroll today<br>{bubbles(5)}<br><span style="font-size:9pt">1 = barely &nbsp;&nbsp; 5 = very strong</span></div><div>Energy (circle one)<br><span style="display:block;margin:0 0 1pt">{batteries()}</span><span style="font-size:9pt;display:flex;justify-content:space-between;width:122pt;padding:0 5pt 0 7pt"><i style="font-style:normal">low</i><i style="font-style:normal">okay</i><i style="font-style:normal">full</i></span></div></div>'
-    b += '<div class="row" style="margin-top:8pt"><div>Screen time (optional): ___h ___m</div><div>One word (optional): ____________</div></div>'
-    if d % 7 == 0: b += f'<div class="wk"><span><b>Week {d // 7} check.</b> Window kept: fill one per day</span>{bubbles(7, 7, 19, False)}</div>'
+    b = f'<div class="band"><span>DAY {d:02d} OF 30</span><span>ONE-MINUTE CHECK-IN</span></div><div class="ck">' + "".join(f'<div><span class="bx"></span>{t}</div>' for t in CHECKS) + "</div>"
+    b += f'<div class="row"><div>My urge to scroll today<br>{bubbles(5)}<br><span style="font-size:9pt">1 = very weak &nbsp;&nbsp; 5 = very strong</span></div><div>My energy today<br><span style="display:block;margin:0 0 1pt">{batteries()}</span><span style="font-size:9pt;display:flex;justify-content:space-between;width:122pt;padding:0 5pt 0 7pt"><i style="font-style:normal">low</i><i style="font-style:normal">okay</i><i style="font-style:normal">full</i></span></div></div>'
+    b += '<div class="row" style="margin-top:8pt"><div>Screen time: ____ h ____ m</div><div>Today in one word: ____________</div></div>'
+    if d % 7 == 0: b += f'<div class="wk"><span><b>Week {d // 7}.</b> Fill in a circle for each day you kept your window.</span>{bubbles(7, 7, 19, False)}</div>'
     b += trail(d) + f'<div class="cheer">{esc(x["cheer"])}</div>'
     ans = f"Answer on page {solpage(d)}"
     ins = x["qinstr"].format(goal=GOALS.get(d, ""))
     b += f'<div class="qb"><div class="h">Quick Break: {esc(x["qtitle"])}<span>{ans}</span></div><div class="in">{esc(ins)}</div><div class="pz">{draw(p, d, GOALS.get(d))}</div></div><div style="height:13pt;flex:none"></div>'
-    return page(3 * d + 7, b)
+    return page(first_page(d) + 2, b)
 
 
 def front():
-    s = rig.Scene(); rig.Side(hip=(0, 47.8), torso=87, leg=dict(to=(21, 4.4), end=14, bend=1), leg2=dict(to=(-22, 8), end=-34, bend=1), arm=(-128, -92), arm2=(-44, 4), hair="bun").draw(s)
-    fig = rig.to_svg_group(s, 2.0, 176, 226)
+    s = rig.Scene(); moves.walk(s, 0, 16, 87, 32, 50, "bun"); fig = rig.to_svg_group(s, 1.95, 176, 226)
     phone = f'<g transform="translate(24 163.5) rotate(-14)"><path d="M6 0H30Q36 0 36 6V58Q36 64 30 64H6Q0 64 0 58V6Q0 0 6 0Z" fill="none" stroke="#000" stroke-width="2.2"/><path d="M14 57H22" stroke="#000" stroke-width="2.2" stroke-linecap="round"/></g>'
     sub = "<br>".join(esc(t) for t in cfg.SUBTITLE.replace(": ", ":\n", 1).split("\n"))
     assert cfg.TITLE == "Get Up and Solve", "the title page and the cover lettering are drawn for this title"
@@ -155,7 +157,7 @@ def front():
     <svg style="margin:26pt auto 0" width="351pt" height="236pt" viewBox="0 0 351 236">{phone}{L("M8 227H343", 1.5)}{fig}{L("M262 227v-9M300 227v-14M322 227v-7", 1.25)}</svg><div class="ns" style="font-weight:700;font-size:13pt;text-align:center;margin-top:26pt">{esc(cfg.AUTHOR)}</div>'''
     p2 = "".join(f'<p style="font-size:10pt;line-height:13pt">{esc(t.format(year=cfg.YEAR, author=cfg.AUTHOR))}</p>' for t in COPYRIGHT) + f'<div class="hr" style="margin:16pt 0 12pt"></div><h1 style="margin-bottom:8pt">{SAFETY_TITLE}</h1>' + "".join(f"<p>{esc(t)}</p>" for t in SAFETY)
     parts = "".join(f'<div style="display:flex;gap:10pt;margin-top:6pt"><div class="ns" style="width:24pt;height:24pt;border-radius:50%;background:#000;color:#fff;font-weight:900;font-size:13pt;line-height:24pt;text-align:center;flex:none">{a}</div><div><b class="ns" style="font-weight:800">{esc(t)}.</b> {esc(s)}</div></div>' for a, t, s in WELCOME_PARTS)
-    p3 = f"<h1>{esc(WELCOME_TITLE)}</h1><p style='margin-top:6pt'>{esc(WELCOME[0])}</p><p>{esc(WELCOME[1])}</p><p>{esc(WELCOME[2])}</p>{parts}<div class='dose' style='margin-top:8pt'>{WELCOME_NEED[0]}: {esc(WELCOME_NEED[1][0].lower() + WELCOME_NEED[1][1:])}</div>" + "".join(f'<p style="margin-top:6pt"><b class="ns" style="font-weight:800">{esc(a)}</b> {esc(t)}</p>' for a, t in WELCOME_RULES) + f'<div class="hr" style="margin-top:8pt"></div><p>{esc(WELCOME_CARE)}</p>'
+    p3 = f"<h1>{esc(WELCOME_TITLE)}</h1><p style='margin-top:6pt'>{esc(WELCOME[0])}</p><p>{esc(WELCOME[1])}</p><p>{esc(WELCOME[2])}</p>{parts}<div class='dose' style='margin-top:8pt'>{WELCOME_NEED[0]} {esc(WELCOME_NEED[1][0].lower() + WELCOME_NEED[1][1:])}</div>" + "".join(f'<p style="margin-top:6pt"><b class="ns" style="font-weight:800">{esc(a)}</b> {esc(t)}</p>' for a, t in WELCOME_RULES) + f'<div class="hr" style="margin-top:8pt"></div><p>{esc(WELCOME_CARE)}</p>'
     def blk(t, s, o, cols=2): return f'<div style="margin-top:13pt"><div class="mv" style="font-size:14pt">{esc(t)}</div><div>{q(s)}</div><div class="menu" style="grid-template-columns:repeat({cols},1fr);gap:5pt 8pt;margin-top:6pt">' + "".join(f'<div><span class="bx"></span>{esc(i)}</div>' for i in o) + "</div></div>"
     p4 = f'<h1>{esc(START_TITLE)}</h1><p style="margin-top:5pt">{esc(START_INTRO)}</p>' + "".join(blk(*s) for s in START) + f'<div style="margin-top:14pt"><div class="mv" style="font-size:14pt">{START_BASE[0]}</div><div>{q(START_BASE[1])}</div><div class="dose" style="margin-top:8pt;padding:9pt;font-size:13pt">{START_BASE[2]}</div></div><p style="margin-top:14pt;text-align:center;font-style:italic">{START_END}</p>'
     p5 = f'<h1>{SWAP_TITLE}</h1><p style="margin:5pt 0 6pt">{esc(SWAP_INTRO)}</p>' + "".join(f'<div class="ns" style="display:flex;align-items:center;font-weight:600;font-size:12pt;line-height:14pt;height:24pt;border-bottom:1.5pt solid #000"><span class="bx" style="width:12pt;height:12pt"></span>{esc(s)}</div>' for s in SWAPS)
@@ -165,7 +167,20 @@ def front():
     blocks = "".join(f'<div class="dose" style="margin-top:8pt"><b>{esc(a)}.</b> {esc(b)}</div>' for a, b in DAY_BLOCKS)
     weeks = "".join(f'<div style="margin-top:6pt"><b class="ns" style="font-weight:800">{esc(a)}.</b> {esc(b)}</div>' for a, b in DAY_WEEKS)
     p_day = f'<h1>{esc(DAY_TITLE)}</h1><p style="margin-top:6pt">{esc(DAY_INTRO)}</p>{blocks}<div class="hr"></div><div class="lab">The four weeks</div>{weeks}<p style="margin-top:10pt"><b class="ns" style="font-weight:800">{esc(DAY_TRY[0])}.</b> {esc(DAY_TRY[1])}</p><p style="margin-top:8pt">{esc(DAY_NOTE)}</p>'
-    return [page(1, p1, False), page(2, p2), page(3, p3), page(4, p_how), page(5, p_day), page(6, p4), page(7, p5)]
+    return [page(1, p1, False), page(2, p2), *contents(), page(cfg.WELCOME, p3), page(cfg.HOW, p_how), page(cfg.ONE_DAY, p_day), page(cfg.START, p4), page(cfg.SWAPS, p5)]
+
+
+def contents():
+    """Two pages: every day with its rule and its movement."""
+    dot = '<span style="flex:1;border-bottom:1.5pt dotted #000;margin:0 5pt 3pt;min-width:12pt"></span>'
+    row = lambda t, n: f'<div class="ns" style="display:flex;align-items:flex-end;font-weight:600;font-size:11pt;line-height:14pt;margin-top:3pt"><span>{esc(t)}</span>{dot}<span style="font-weight:800">{n}</span></div>'
+    lab = lambda t: f'<div class="band" style="margin-top:11pt;padding:4.5pt 8pt;font-size:10pt">{t}</div>'
+    day = lambda d: f'<div class="ns" style="display:flex;align-items:baseline;font-size:10pt;line-height:13pt;padding:3.2pt 0 2.6pt;border-bottom:1pt solid #000;white-space:nowrap"><span style="width:20pt;font-weight:900;font-size:11.5pt;flex:none">{d}</span><span style="width:138pt;font-weight:800;flex:none">{esc(DAYS[d]["short"])}</span><span style="flex:1;font-weight:600">{esc(DAYS[d]["move"])}</span><span style="font-weight:800;font-size:11pt">{first_page(d)}</span></div>'
+    wk = lambda w, a, z: lab(f"<span>WEEK {w}: {WEEKS[w]}</span><span>DAYS {a} TO {z}</span>") + "".join(day(d) for d in range(a, z + 1))
+    start = "".join(row(t, n) for t, n in ((SAFETY_TITLE, 2), (WELCOME_TITLE, cfg.WELCOME), (HOW_TITLE, cfg.HOW), (DAY_TITLE, cfg.ONE_DAY), (START_TITLE, cfg.START), (SWAP_TITLE, cfg.SWAPS)))
+    end = "".join(row(t, n) for t, n in ((SOL_TITLE, cfg.SOLUTIONS), (KEEP_TITLE, cfg.KEEPERS), (TRACK_TITLE, cfg.TRACKER), (CLOSE_TITLE, cfg.CLOSING)))
+    a = f"<h1>{CONTENTS_TITLE}</h1>" + lab(CONTENTS_START.upper()) + start + wk(1, 1, 7) + wk(2, 8, 14) + f"<p style='margin-top:8pt;font-size:10pt;line-height:13pt;font-style:italic'>{esc(CONTENTS_NOTE)}</p>"
+    return [page(cfg.CONTENTS, a), page(cfg.CONTENTS + 1, wk(3, 15, 21) + wk(4, 22, 30) + lab(CONTENTS_END.upper()) + end)]
 
 
 def pack(items, order, lab=12, gx=8, gy=7):
@@ -185,7 +200,7 @@ import functools
 
 @functools.lru_cache
 def solutions():
-    """Skyline packing with a seeded search, so 54 answers stay legible on three pages."""
+    """Skyline packing with a seeded search, so every answer stays legible on four pages."""
     import random
     out = []
     for g, (lo, hi) in enumerate(SPLIT):
@@ -202,9 +217,9 @@ def solutions():
             n = cur[:]; i, j = rng.sample(range(len(n)), 2); n.insert(j, n.pop(i)); h, p = pack(items, n)
             if h <= ch + rng.random() * 2: cur, ch = n, h
             if h < best[0]: best = (h, p)
-        print("solutions page", 98 + g, "uses", round(top0 + best[0]), "of 548 pt"); assert top0 + best[0] <= 549, g
+        print("solutions page", cfg.SOLUTIONS + g, "uses", round(top0 + best[0]), "of 548 pt"); assert top0 + best[0] <= 549, g
         b = "".join(f'<div class="sol" style="left:{x}pt;top:{top0 + y:.1f}pt;width:{max(items[k][0], 58):.1f}pt"><div class="k">{items[k][3]}</div>{items[k][2]}</div>' for k, x, y in best[1])
-        out.append(page(98 + g, f'<div style="display:flex;justify-content:space-between;align-items:baseline"><h1 style="font-size:19pt;line-height:22pt">{SOL_TITLE}</h1><span class="ns" style="font-weight:700">Days {lo} to {hi}</span></div>' + b))
+        out.append(page(cfg.SOLUTIONS + g, f'<div style="display:flex;justify-content:space-between;align-items:baseline"><h1 style="font-size:19pt;line-height:22pt">{SOL_TITLE}</h1><span class="ns" style="font-weight:700">Days {lo} to {hi}</span></div>' + b))
     return out
 
 
@@ -212,15 +227,20 @@ def back():
     tick = lambda o, c=2: f'<div class="menu" style="grid-template-columns:repeat({c},1fr);gap:4.5pt 8pt;margin-top:5pt">' + "".join(f'<div><span class="bx"></span>{esc(i)}</div>' for i in o) + "</div>"
     h = lambda t, s="": f'<div style="margin-top:12pt"><span class="mv" style="font-size:14pt">{esc(t)}</span>' + (f"<div>{esc(s)}</div>" if s else "") + "</div>"
     ln = lambda t: f'<div class="dose" style="flex:1;font-size:12pt;padding:8pt">{t}<br><span style="font-weight:600">____ h ____ m</span></div>'
-    p99 = f"<h1>{KEEP_TITLE}</h1><p style='margin-top:5pt'>{KEEP_INTRO}</p>" + h(*KEEP_PICK) + tick(KEEP_MENU) + h(*KEEP_MOVE) + tick(KEEP_MOVES) + h(KEEP_LINE[0]) + f"<div>{KEEP_LINE[1]}</div><div style='display:flex;gap:9pt'>{ln(KEEP_LINE[2])}{ln(KEEP_LINE[3])}</div>" + h(KEEP_WORTH[0]) + tick(KEEP_WORTH[1]) + f"<p style='margin-top:14pt;font-style:italic'>{esc(KEEP_END)}</p>"
-    s = rig.Scene(); rig.Front(arms=((120, 98), (120, 98)), hair="bun").draw(s) if False else None
-    p100 = f"<div style='height:44pt'></div><h1>{CLOSE_TITLE}</h1><div style='height:8pt'></div>" + "".join(f"<p style='font-size:12pt;line-height:17pt;margin-top:9pt'>{esc(t)}</p>" for t in CLOSE) + f"<p class='ns' style='font-weight:900;font-size:19pt;line-height:24pt;margin-top:20pt'>{CLOSE_SIGN}</p><p style='margin-top:8pt;font-size:12pt'>{esc(cfg.AUTHOR)}</p><div style='flex:1'></div><div style='padding-bottom:20pt;line-height:0;text-align:center'>{closing_art()}</div>"
-    return [page(101, p99), page(102, p100)]
+    p99 = f"<h1>{KEEP_TITLE}</h1><p style='margin-top:5pt'>{KEEP_INTRO}</p>" + h(*KEEP_PICK) + tick(KEEP_MENU) + h(*KEEP_MOVE) + tick(KEEP_MOVES) + h(KEEP_LINE[0]) + f"<div>{esc(KEEP_LINE[1])}</div><div style='display:flex;gap:9pt'>{ln(KEEP_LINE[2])}{ln(KEEP_LINE[3])}</div>" + h(KEEP_WORTH[0]) + tick(KEEP_WORTH[1]) + f"<p style='margin-top:14pt;font-style:italic'>{esc(KEEP_END)}</p>"
+    r1 = "".join(f'<div class="ns" style="display:flex;align-items:flex-end;margin-top:13pt;font-weight:800;font-size:12pt;line-height:14pt"><span style="width:44pt">{esc(t)}</span><span style="flex:1;border-bottom:1.5pt solid #000"></span></div>' for t in TRACK_RULES)
+    cell = lambda n: f'<div style="border:1.5pt solid #000;border-radius:4pt;padding:4pt 0 5pt;text-align:center"><div class="ns" style="font-weight:900;font-size:13pt;line-height:15pt">{n}</div><div style="display:flex;justify-content:center;gap:4pt;margin-top:5pt;font:700 9pt/9pt Nunito Sans">' + "".join(f'<div>{i}<span class="bx" style="display:block;margin:2.5pt 0 0;width:12pt;height:12pt"></span></div>' for i in (1, 2, 3)) + "</div></div>"
+    p_tr = f"<h1>{TRACK_TITLE}</h1><p style='margin-top:5pt'>{esc(TRACK_INTRO)}</p>{r1}<div style='display:grid;grid-template-columns:repeat(5,1fr);gap:5.5pt;margin-top:14pt'>" + "".join(map(cell, range(1, 31))) + f"</div><div class='ns' style='display:flex;align-items:flex-end;margin-top:11pt;width:312pt;font-weight:700;font-size:11pt;line-height:14pt'><span>{esc(TRACK_END)}</span><span style='flex:1;border-bottom:1.5pt solid #000'></span></div>"
+    p_end = f"<h1 style='font-size:30pt;line-height:34pt;margin-top:4pt'>{CLOSE_TITLE}</h1><div style='height:4pt'></div>" + "".join(f"<p style='font-size:12pt;line-height:16.5pt;margin-top:8pt'>{esc(t)}</p>" for t in CLOSE) + f"<p class='ns' style='font-weight:800;font-size:13pt;line-height:17pt;margin-top:15pt'>{esc(CLOSE_SIGN)}</p><p class='ns' style='margin-top:3pt;font-weight:700;font-size:12pt'>{esc(cfg.AUTHOR)}</p><div style='flex:1'></div><div style='padding-bottom:18pt;line-height:0'>{closing_art()}</div>"
+    return [page(cfg.KEEPERS, p99), page(cfg.TRACKER, p_tr), page(cfg.CLOSING, p_end)]
 
 
 def closing_art():
-    b = L("M6 96Q60 40 104 74Q150 22 206 66Q262 34 345 96", 1.5) + L("M150 96C176 84 150 76 176 66", 1.25) + L("M196 96C206 84 180 76 188 58", 1.25) + f'<circle cx="262" cy="24" r="14" fill="none" stroke="#000" stroke-width="1.5"/>' + L(icons.rays(262, 24, 19, 26, 0, 360, 10), 1.25)
-    return f'<svg width="351pt" height="100pt" viewBox="0 0 351 100">{b}</svg>'
+    """The walker from page 1, out in the open: hills, a low sun, a tree and a path."""
+    H = 168; g = H - 20; s = rig.Scene(); rig.tree(s, 70, 132, 1.0); rig.bush(s, 108, 9); rig.bush(s, -128, 8); moves.walk(s, -30, 16, 88, 28, 40, "bun"); rig.cloud(s, -96, 96, 6); rig.cloud(s, 8, 118, 5); moves.bird(s, -58, 116); moves.bird(s, -44, 108)
+    k = 1.08; hill = L(f"M4 {g - 22}Q52 {g - 74} 106 {g - 34}Q168 {g - 88} 226 {g - 30}Q290 {g - 70} 347 {g - 26}", 1.25)
+    sun = f'<circle cx="321" cy="{g - 104}" r="13" fill="#fff" stroke="#000" stroke-width="1.5"/>' + L(icons.rays(321, g - 104, 18, 25, 0, 360, 12), 1.25)
+    return f'<svg width="351pt" height="{H}pt" viewBox="0 0 351 {H}">{hill}{sun}{L(f"M2 {g}H349", 1.5)}{L(f"M40 {g + 9}H72M96 {g + 13}H150M190 {g + 8}H214M246 {g + 13}H300", 1.25)}{rig.to_svg_group(s, k, 166, g)}</svg>'
 
 
 def build_html():
@@ -246,8 +266,11 @@ def main():
     with sync_playwright() as p:
         br = p.chromium.launch(executable_path=os.environ.get("CHROME", "/usr/local/bin/google-chrome")); g = br.new_page(viewport=dict(width=576, height=864)); g.goto("file://" + h); g.evaluate("document.fonts.ready")
         _, fill = g.evaluate(CHECK)
-        for d in range(1, 31): ILL[d] = max(80, min(186, 100 + fill[str(3 * d + 5)] - 16))
-        open(h, "w").write(build_html()); g.goto("file://" + h); g.evaluate("document.fonts.ready")
+        for d in range(1, 31): ILL[d] = max(80, min(186, 100 + fill[str(first_page(d))] - 16))
+        for _ in range(2):
+            open(h, "w").write(build_html()); g.goto("file://" + h); g.evaluate("document.fonts.ready"); g.evaluate("window._fill={}"); fill = g.evaluate(CHECK)[1]
+            for d in range(1, 31):
+                if not PAD.get(d) and fill[str(first_page(d))] > 34: PAD[d] = min(44, fill[str(first_page(d))] - 22)
         bad, fill = g.evaluate(CHECK); json.dump(dict(problems=bad, spare_points=fill), open(f"{ROOT}/build/out/layout.json", "w"), indent=0)
         for x in bad: print("LAYOUT", x)
         g.pdf(path=f"{ROOT}/build/out/raw.pdf", width="6in", height="9in", print_background=True, prefer_css_page_size=True); br.close()

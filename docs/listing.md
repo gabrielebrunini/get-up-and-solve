@@ -6,7 +6,7 @@
 |---|---|
 | Title | Get Up and Solve |
 | Subtitle | The 30-Day Screen-Free Activity Book for Adults: 5-Minute Movement Breaks & Brain Puzzles |
-| Author | [AUTHOR NAME] |
+| Author | Dr. Eugene Garcia |
 | Series, edition | Leave blank |
 
 Type both exactly as shown. The cover and page 1 carry the same words, which KDP requires. Together they are 105 characters, under KDP's limit of 200.
@@ -47,16 +47,16 @@ Avoid Compulsive Behavior and other mental-health categories, where several riva
 <li><b>One phone rule.</b> It lasts one day. Day 1: eat one meal with your phone out of reach.</li>
 <li><b>One five-minute move.</b> Three drawings, three steps, and an easier and a harder way to do it.</li>
 <li><b>One Brain Break.</b> A puzzle or drawing for the time you would have spent scrolling.</li>
-<li><b>One minute to check in.</b> Tick four boxes. Then try a bonus mini puzzle if you want more.</li>
+<li><b>One minute to check in.</b> Check four boxes. Then try a bonus mini puzzle if you want more.</li>
 </ul>
-<p>Most days take 10 to 20 minutes. Nothing is dated, so you can start on a Wednesday and skip a Friday.</p>
+<p>Most days take 15 to 25 minutes. Nothing is dated, so you can start on a Wednesday and skip a Friday.</p>
 <p><b>What is inside</b></p>
 <ul>
 <li>30 phone rules you can finish in a day</li>
 <li>30 beginner-friendly moves: desk stretches, short walks, wall push-ups, balance and more</li>
-<li>60 puzzles and doodles: mazes, word searches, sudoku, codes, word ladders, logic grids, picture grids, dot to dots and others</li>
+<li>60 puzzles and doodles: mazes, word searches, sudoku, codes, word ladders, logic grids, picture grids, hidden pictures and others</li>
 <li>Answers in the back, and every puzzle checked for one correct solution</li>
-<li>102 pages, 6 x 9 inches, black and white, with 11-point text</li>
+<li>106 pages, 6 x 9 inches, black and white, with 11-point text</li>
 </ul>
 <p><b>What you need:</b> a pencil, a sturdy chair, a wall and a doorway. Three moves use the floor, and each has a version that does not.</p>
 <p><b>What this book is not:</b> it is not a journal, a workout plan or a medical program. It has no app and nothing to scan. A few rules ask you to change a setting on your phone, and then you put it down again.</p>
@@ -66,7 +66,7 @@ Avoid Compulsive Behavior and other mental-health categories, where several riva
 
 ## Author bio
 
-[AUTHOR NAME] [One true sentence about who you are and why you made this book.] [One sentence about what you do when you are not looking at your phone.]
+Dr. Eugene Garcia [One true sentence about who you are and why you made this book.] [One sentence about what you do when you are not looking at your phone.]
 
 Do not claim a fitness or health qualification you do not hold.
 

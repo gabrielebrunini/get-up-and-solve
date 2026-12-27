@@ -1,6 +1,6 @@
 # Get Up and Solve
 
-Source and print files for a 102-page, 6 x 9 in, black-and-white activity book for US adults: 30 phone rules, 30 five-minute moves, 60 puzzles and doodles. Made for Amazon KDP paperback.
+Source and print files for a 106-page, 6 x 9 in, black-and-white activity book for US adults: 30 phone rules, 30 five-minute moves, 60 puzzles and doodles. Made for Amazon KDP paperback.
 
 **Start with `docs/MARKET_AUDIT.md`.** It covers what threatens the project.
 
@@ -8,12 +8,12 @@ Source and print files for a 102-page, 6 x 9 in, black-and-white activity book f
 
 | File | Use |
 |---|---|
-| `interior.pdf` | KDP manuscript. 102 pages, 6 x 9 in, no bleed, fonts embedded |
-| `cover_fullwrap.pdf` | KDP cover. 12.480 x 9.25 in, CMYK, barcode area clear |
+| `interior.pdf` | KDP manuscript. 106 pages, 6 x 9 in, no bleed, fonts embedded |
+| `cover_fullwrap.pdf` | KDP cover. 12.489 x 9.25 in, CMYK, barcode area clear |
 | `docs/listing.md` | Title, keywords, categories, description, price |
 | `docs/KDP_DISCLOSURE_NOTES.md` | Answers to KDP's AI questions |
 
-**Not ready to upload until the author name is set.** It is a placeholder in `src/config.py`. It prints on pages 1, 2 and 100. The cover leaves it out until it is real, then adds it to the spine.
+The author name is set in `src/config.py`. It prints on the front cover, the spine and pages 1, 2 and 106.
 
 ## Everything else
 

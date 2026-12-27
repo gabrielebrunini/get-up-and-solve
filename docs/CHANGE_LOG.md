@@ -84,4 +84,22 @@ Hands that were meant to rest on a chair now reach the chair back. Days 5, 8, 14
 
 Text fixes: Day 1 "you decide"; Day 2 "Fewer buzzes mean"; Day 4 no longer names January; Day 6 "nothing there"; Day 7 "did not work"; Day 10 and Day 14 now say the lean is backward, matching the drawing; Day 25 "If your knees hurt."
 
-The book stays at 100 pages. The author allowed 100 to 120, and nothing in this pass needed another page.
+The book stayed at 100 pages in this pass.
+
+## Author review, December 27, 2026: 106 pages
+
+Page numbers in older entries refer to the 100- and 102-page versions.
+
+| Area | Now |
+|---|---|
+| Author | "Dr. Eugene Garcia" on the front cover, the spine and pages 1, 2 and 106 |
+| Contents | New, pages 3 and 4. Lists the rule, movement and page for each day |
+| Ending | Three pages: rules to keep, a 30-day tracker, a closing letter with a new drawing. "Now go outside" is gone |
+| Figures | All 90 movement drawings redrawn on one body model. Chairs, counter and trees are scaled to the person. Shoes rest on the floor line |
+| Icons | Hourglass, plant, paper roll and no-phone sign redrawn |
+| Line puzzles | All five replaced with harder ones |
+| Dot puzzles | All three replaced. The reader works out which dot comes next, and extra numbers are mixed in. Each now has an answer |
+| Picture grids | Redrawn so no clue is zero. Each page explains what two or more numbers mean and shows an example |
+| Scrambles | Letters and boxes are sized to the longest word, so they cannot overlap |
+| Words | Every sentence reread. Jokes that needed explaining are gone |
+| Checks | New: joints, hands and shoes in every drawing, contents page numbers, author name |

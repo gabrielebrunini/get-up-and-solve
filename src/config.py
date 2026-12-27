@@ -1,7 +1,19 @@
 """The only file to edit for names, title and price. Rebuild with ./build.sh"""
 TITLE = "Get Up and Solve"
 SUBTITLE = "The 30-Day Screen-Free Activity Book for Adults: 5-Minute Movement Breaks & Brain Puzzles"
-AUTHOR = "[AUTHOR NAME]"
+AUTHOR = "Dr. Eugene Garcia"
 YEAR = "2027"
-PAGES = 102
+PAGES = 106
 PRICE = 11.99
+
+# Page plan. Everything that prints a page number reads it from here.
+CONTENTS, WELCOME, HOW, ONE_DAY, START, SWAPS = 3, 5, 6, 7, 8, 9
+DAY1 = 10                      # an even page, so the rule and the puzzle face each other
+SOLUTIONS = DAY1 + 90          # four pages
+KEEPERS, TRACKER, CLOSING = SOLUTIONS + 4, SOLUTIONS + 5, SOLUTIONS + 6
+assert DAY1 % 2 == 0 and CLOSING == PAGES and PAGES % 2 == 0
+
+
+def first_page(day):
+    """Page of the rule and movement. The puzzle is on the next page and the check-in on the one after."""
+    return DAY1 + 3 * (day - 1)

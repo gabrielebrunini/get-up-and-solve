@@ -1,8 +1,8 @@
 [
  {
-  "check": "Interior has exactly 102 pages",
+  "check": "Interior has exactly 106 pages",
   "result": "PASS",
-  "detail": "102"
+  "detail": "106"
  },
  {
   "check": "Every page is 6 x 9 in",
@@ -12,7 +12,7 @@
  {
   "check": "No ink outside the margins (150 dpi pixel scan, tolerance 0.012 in)",
   "result": "PASS",
-  "detail": "102 pages clean"
+  "detail": "106 pages clean"
  },
  {
   "check": "All interior fonts embedded",
@@ -45,14 +45,34 @@
   "detail": "30 of 30"
  },
  {
-  "check": "Page numbers present on pages 2 to 102",
+  "check": "Page numbers present on pages 2 to 106",
   "result": "PASS",
-  "detail": "101 of 101"
+  "detail": "105 of 105"
  },
  {
   "check": "Every answer reference points to the page that holds the answer",
   "result": "PASS",
-  "detail": "54 references"
+  "detail": "57 references"
+ },
+ {
+  "check": "Contents lists all 30 days with the right page",
+  "result": "PASS",
+  "detail": "30 of 30"
+ },
+ {
+  "check": "Contents lists the other sections with the right page",
+  "result": "PASS",
+  "detail": "10 of 10"
+ },
+ {
+  "check": "Author name on the title, copyright and closing pages",
+  "result": "PASS",
+  "detail": "Dr. Eugene Garcia"
+ },
+ {
+  "check": "Figures: joints bend the right way, hands reach, shoes rest on the floor",
+  "result": "PASS",
+  "detail": "90 drawings"
  },
  {
   "check": "All 60 puzzle and drawing pages passed their independent check",
@@ -65,14 +85,14 @@
   "detail": "249 to 300 seconds"
  },
  {
-  "check": "Word limits: rule 20, why 25, step 15, puzzle note 25",
+  "check": "Word limits: rule 20, why 25, step 15, puzzle note 25 (45 for picture grids and dots)",
   "result": "PASS",
   "detail": ""
  },
  {
   "check": "Reading level is Grade 8 or below (Flesch-Kincaid)",
   "result": "PASS",
-  "detail": "days 1.3, front and back matter 2.5, hardest day page 3.6 (Day 2)"
+  "detail": "days 1.7, front and back matter 2.9, hardest day page 4.6 (Day 2)"
  },
  {
   "check": "No banned words, brands, URLs or statistics in the interior",
@@ -85,9 +105,9 @@
   "detail": "0 exclamation marks"
  },
  {
-  "check": "Cover matches KDP size for 102 pages, one page",
+  "check": "Cover matches KDP size for 106 pages, one page",
   "result": "PASS",
-  "detail": "12.480 x 9.250"
+  "detail": "12.489 x 9.250"
  },
  {
   "check": "Cover fonts embedded",
@@ -107,7 +127,7 @@
  {
   "check": "Spine text stays inside the 0.1 in safe strip (within 0.01 in)",
   "result": "PASS",
-  "detail": "0.080 in from left fold, 0.063 in from right fold"
+  "detail": "0.087 in from left fold, 0.067 in from right fold"
  },
  {
   "check": "Barcode area is blank white",
@@ -125,6 +145,11 @@
   "detail": ""
  },
  {
+  "check": "Author name on the front cover and the spine",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
   "check": "Title page carries the same title and subtitle",
   "result": "PASS",
   "detail": ""
@@ -137,7 +162,7 @@
  {
   "check": "Description under 4,000 characters with tags",
   "result": "PASS",
-  "detail": "1957"
+  "detail": "1962"
  },
  {
   "check": "Description claims clean",

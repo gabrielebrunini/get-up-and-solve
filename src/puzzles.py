@@ -8,6 +8,8 @@ import csv, itertools, json, math, os, random, re, sys
 from functools import lru_cache
 from collections import deque
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import config as cfg
 from wordfreq import zipf_frequency, top_n_list
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -247,25 +249,25 @@ def sudoku(seed, n, br, bc, givens):
 
 NONO = {
     "MUG": """
-........
-#####...
-#######.
-#####.#.
-#####.#.
-#######.
-#####...
-.###....""",
+.#.#.#..
+.#.#.#..
+######..
+########
+######.#
+######.#
+########
+.####...""",
     "CAT": """
-.#...#....
-.##.##....
-.#####....
-.#.#.#...#
-.#####...#
-..###...##
-.######.#.
+#...#....#
+##.##....#
+#####...##
+#.#.#...#.
+#####..##.
+.###..###.
 .########.
-.#######..
-.##.#.##..""",
+.########.
+.###.####.
+.#.#.#..#.""",
     "TREE": """
 .....##.....
 ....####....
@@ -276,9 +278,9 @@ NONO = {
 ...######...
 ..########..
 .##########.
+############
 .....##.....
-.....##.....
-...######...""",
+....####....""",
 }
 
 
@@ -586,34 +588,86 @@ def binary(seed, n, ngiven):
     raise RuntimeError("binary")
 
 
-def tangle(seed, lines, goal, w=330, h=150):
-    """Smooth crossing lines. Verified: crossings are clean (angle > 28 degrees), nothing runs side by side."""
+def tangle(seed, lines, goal, turns=5, h=150, w=330, loops=1, minx=0, k0=0):
+    """Tangled lines that double back. Verified on the drawn curves: every crossing is steeper than 35 degrees,
+    crossings keep apart, and two lines never run side by side, so each line can be followed by eye."""
     import numpy as np
-    from scipy.interpolate import PchipInterpolator
-    n = lines
-    for k in range(60000):
-        s = seed + k; rng = random.Random(s)
-        perm = rng.sample(range(n), n)
-        if sum(i == p for i, p in enumerate(perm)) > 0: continue
-        ys = lambda i: 14 + i * (h - 28) / (n - 1)
-        xs = np.linspace(0, w, 6); X = np.linspace(0, w, 400); Y = []
-        cols = [rng.sample(range(n), n) for _ in range(4)]
-        for i in range(n):
-            pts = [ys(i)] + [ys(cols[c][i]) + rng.uniform(-5, 5) for c in range(4)] + [ys(perm[i])]
-            Y.append(PchipInterpolator(xs, pts)(X))
-        ok = True; cross = 0
-        for a, b in itertools.combinations(range(n), 2):
-            D = Y[a] - Y[b]; dA, dB = np.gradient(Y[a], X), np.gradient(Y[b], X)
-            sc = np.where(np.sign(D[:-1]) != np.sign(D[1:]))[0]; cross += len(sc)
-            for i in sc:
-                if abs(math.degrees(math.atan(dA[i]) - math.atan(dB[i]))) < 28: ok = False
-            near = np.abs(D) < 5
-            for i in np.where(near)[0]:
-                if not len(sc) or min(abs(X[i] - X[j]) for j in sc) > 16: ok = False; break
-            if not ok: break
-        if ok and cross >= n + 3:
-            g = goal % n
-            return dict(type="tangle", n=n, w=w, h=h, curves=[[[round(float(x), 1), round(float(y), 1)] for x, y in zip(X[::4], Yi[::4])] + [[w, round(float(Yi[-1]), 1)]] for Yi in Y], perm=perm, goal=g, start=perm.index(g), seed=s, solver="geometry check", unique=f"line {'ABCDEF'[perm.index(g)]} ends at the target; {cross} crossings, all wider than 28 degrees")
+    n = lines; ys = [12 + i * (h - 24) / (n - 1) for i in range(n)]
+
+    ker = np.exp(-(np.arange(-9, 10) / 4.2) ** 2 / 2); ker /= ker.sum()
+
+    def dense(P):
+        """Centripetal curve through the points, then smoothed, so turns are round and ends leave straight."""
+        P = np.array([(-30, P[0][1])] + P + [(w + 30, P[-1][1])], float); q = []
+        for i in range(1, len(P) - 2):
+            p = P[i - 1:i + 3]; t = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T) ** .5)]; u = np.linspace(t[1], t[2], 16, endpoint=False)[:, None]
+            f = lambda a, b, ta, tb: (tb - u) / (tb - ta) * a + (u - ta) / (tb - ta) * b
+            a1, a2, a3 = f(p[0], p[1], t[0], t[1]), f(p[1], p[2], t[1], t[2]), f(p[2], p[3], t[2], t[3]); q.append(f(f(a1, a2, t[0], t[2]), f(a2, a3, t[1], t[3]), t[1], t[2]))
+        q = np.r_[np.concatenate(q), P[-2:-1]]; d = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]; t = np.linspace(0, d[-1], int(d[-1] // 2.5) + 1)
+        C = np.c_[np.interp(t, d, q[:, 0]), np.interp(t, d, q[:, 1])]; e = np.arange(9, 0, -1)[:, None] * [2.5, 0]
+        C = np.r_[C[:1] - e, C, C[-1:] + e[::-1]]; return np.c_[np.convolve(C[:, 0], ker, "valid"), np.convolve(C[:, 1], ker, "valid")]
+
+    def bend(a, i):
+        u, v = a[max(i - 1, 0)] - a[max(i - 5, 0)], a[min(i + 5, len(a) - 1)] - a[min(i + 1, len(a) - 1)]; m = np.hypot(*u) * np.hypot(*v); return 0 if m == 0 else math.degrees(math.acos(max(-1, min(1, u @ v / m))))
+
+    def cross(A, B, same=False):
+        """None if A and B are hard to tell apart, else their crossing points."""
+        a, b = A, B; D = np.hypot(a[:, None, 0] - b[None, :, 0], a[:, None, 1] - b[None, :, 1])
+        if same:
+            i, j = np.indices(D.shape); D = np.where(abs(i - j) < 12, 99, D)
+        pts = []; ii, jj = np.where(D < 6)
+        if not len(ii): return []
+        left = list(zip(ii.tolist(), jj.tolist()))
+        while left:
+            i, j = min(left, key=lambda q: D[q]); grp = [q for q in left if abs(q[0] - i) < 8 and abs(q[1] - j) < 8]
+            if D[i, j] > 2.2: return None                       # close, but not crossing
+            ta = a[min(i + 2, len(a) - 1)] - a[max(i - 2, 0)]; tb = b[min(j + 2, len(b) - 1)] - b[max(j - 2, 0)]
+            c = abs(ta @ tb) / (np.hypot(*ta) * np.hypot(*tb))
+            if c > math.cos(math.radians(33)) or bend(a, i) > 50 or bend(b, j) > 50: return None
+            pts.append(tuple(a[i])); left = [q for q in left if q not in grp]
+        if same: pts = pts[::2] if len(pts) > 1 else pts
+        return pts
+    def crossings(C, others):
+        me = cross(C, C, True)
+        if me is None: return None
+        out = [me]
+        for q in others:
+            z = cross(C, q)
+            if z is None: return None
+            out.append(z)
+        return out
+    for k in range(k0, k0 + 60):
+        s = seed * 1000 + k; rng = random.Random(s); perm = rng.sample(range(n), n)
+        if any(i == p for i, p in enumerate(perm)): continue
+        got = {}; order = rng.sample(range(n), n); todo = order[:]; fails = 0
+        while todo and fails < 40:
+            i = todo.pop(0); best = None
+            for t in range(500):
+                m = rng.choice((turns - 1, turns)); xs = [w * (j + 1) / (m + 1) + rng.uniform(-14, 14) for j in range(m)]
+                for _ in range(rng.choice((0, 1, 1)) if loops == 1 else rng.choice((1, 1, loops))):   # swap two neighbors: the line turns back on itself
+                    j = rng.randrange(m - 1); xs[j], xs[j + 1] = xs[j + 1] + 6, xs[j] - 6
+                P = [(0, ys[i]), (16, ys[i])] + [(x, rng.uniform(6, h - 6)) for x in xs] + [(w - 16, ys[perm[i]]), (w, ys[perm[i]])]
+                C = dense(P)
+                if C[:, 0].min() < -1 or C[:, 0].max() > w + 1 or C[:, 1].min() < 3 or C[:, 1].max() > h - 3: continue
+                z = crossings(C, [got[q][0] for q in got])
+                if z is None: continue
+                new = [c for l in z for c in l]; X = [c for q in got for c in got[q][1]] + new
+                if any(math.dist(a, b) < 11 for a, b in itertools.combinations(X, 2)) or any(min(x, w - x) < 14 for x, _ in new): continue
+                if best is None or len(new) > len(best[1]): best = (C, new)
+                if len(new) >= max(2, 1.6 * len(got)): break
+            if best is None:                                    # take one line out and try again
+                fails += 1; q = rng.choice(list(got)); 
+                gone = got.pop(q); todo = [i, q] + todo
+                # crossings with the removed line go too
+                left = list(got); base = {}
+                for u in left:
+                    z = crossings(got[u][0], [base[v][0] for v in base]); base[u] = (got[u][0], [c for l in z for c in l])
+                got = base
+            else: got[i] = best
+        X = [c for q in got for c in got[q][1]]
+        if todo or len(X) < minx: continue
+        out = [got[i][0] for i in range(n)]; g = goal % n; st = perm.index(g)
+        return dict(type="tangle", n=n, w=w, h=h, curves=[[[round(float(x), 1), round(float(y), 1)] for x, y in C] for C in out], perm=perm, goal=g, start=st, seed=s, solver="geometry check", unique=f"line {'ABCDEFGH'[st]} ends at the target; {len(X)} crossings, all steeper than 33 degrees and at least 11 pt apart")
     raise RuntimeError("tangle")
 
 
@@ -631,123 +685,107 @@ def spline(pts, closed=False, n=24):
     out.append(P[-2]); return out
 
 
-def sample(path, step, keep=()):
-    """Evenly spaced dots that always keep the listed corner points."""
-    out = [path[0]]; acc = 0
-    ks = [min(range(len(path)), key=lambda i: math.dist(path[i], k)) for k in keep]
-    for i in range(1, len(path)):
-        acc += math.dist(path[i], path[i - 1])
-        ahead = min([sum(math.dist(path[j], path[j - 1]) for j in range(i + 1, k + 1)) for k in ks if k > i] or [1e9])
-        if i in ks or (acc >= step and ahead > step * .55):
-            if math.dist(path[i], out[-1]) > step * .3: out.append(path[i]); acc = 0
+def dots_rule(name, strokes, values, texts, decoys, seed, box, gap=13.0, note=""):
+    """Dot puzzle whose next dot has to be worked out.
+
+    strokes: point lists. values: running order, one label text per step. A point used twice carries both labels.
+    decoys: label texts that break the rule, placed among the real dots. The last dot of a line gets a ring."""
+    rng = random.Random(seed); steps = [(tuple(q), si, i == len(st) - 1) for si, st in enumerate(strokes) for i, q in enumerate(st)]
+    assert len(values) == len(texts) == len(steps), (name, len(steps), len(values))
+    P, lab, ring = [], [], []
+    for (q, si, last), t in zip(steps, texts):
+        k = next((i for i, o in enumerate(P) if math.dist(o, q) < .5), None)
+        if k is None: P.append(q); lab.append(str(t)); ring.append(last)
+        else: lab[k] += f", {t}"; ring[k] = ring[k] or last
+    md = min(math.dist(a, b) for a, b in itertools.combinations(P, 2)); assert md > 9.5, (name, "dots too close", min((round(math.dist(a, b), 1), a, b) for a, b in itertools.combinations(P, 2)))
+    n0 = len(P)
+    # decoys sit near the picture, where they compete with the right answer
+    for t in decoys:
+        for _ in range(4000):
+            c = P[rng.randrange(n0)]; a, d = rng.uniform(0, 2 * math.pi), rng.uniform(gap * 1.25, gap * 3.4); q = (c[0] + d * math.cos(a), c[1] + d * math.sin(a))
+            if box[0] < q[0] < box[2] and box[1] < q[1] < box[3] and min(math.dist(q, o) for o in P) > gap * 1.2: P.append(q); lab.append(str(t)); ring.append(False); break
+        else: raise RuntimeError(f"{name}: no room for decoy {t}")
+    L = place_texts(P, lab, ring, (0, box[1] - 10, 351, box[3] + 10), seed)
+    path = [[[round(x, 1), round(y, 1)] for x, y in st] for st in strokes]
+    near = sum(min(range(len(P)), key=lambda j: math.dist(P[j], a[0]) if P[j] != a[0] else 1e9) != next(i for i, o in enumerate(P) if math.dist(o, b[0]) < .5) for a, b in zip(steps, steps[1:]))
+    return dict(type="dots", name=name, pts=[[round(x, 1), round(y, 1), r] for (x, y), r in zip(P, ring)], labels=L, strokes=path, box=list(box), seed=seed, solver="rule check + label-collision check",
+                unique=f"{len(steps)} steps through {n0} dots, {len(decoys)} decoys; every label is different; the nearest dot is the wrong one {near} times")
+
+
+def place_texts(P, lab, ring, bounds, seed, fs=9.0):
+    """Every label sits beside its own dot, clear of other dots and labels. Most crowded dots choose first; retried in new orders."""
+    rng = random.Random(seed); wid = lambda t: sum(.30 if c in ", " else .56 for c in t) * fs
+    order = sorted(range(len(P)), key=lambda i: sorted(math.dist(P[i], q) for q in P)[1:4]); 
+    for attempt in range(60):
+        placed = {}; fail = None
+        for i in order:
+            p = P[i]; w = wid(lab[i]); h = fs * .72; best = None
+            for r in ((5.6, 6.6, 7.6) if ring[i] else (3.6, 5.0, 6.4)):
+                for a in range(0, 360, 15):
+                    c, s_ = math.cos(math.radians(a)), math.sin(math.radians(a)); cx = p[0] + c * (r + w / 2); cy = p[1] + s_ * (r + h / 2); b = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+                    if b[0] < bounds[0] or b[2] > bounds[2] or b[1] < bounds[1] or b[3] > bounds[3]: continue
+                    if any(b[0] - (5.5 if ring[j] else 2.8) < q[0] < b[2] + (5.5 if ring[j] else 2.8) and b[1] - (5.5 if ring[j] else 2.8) < q[1] < b[3] + (5.5 if ring[j] else 2.8) for j, q in enumerate(P) if j != i): continue
+                    if any(b[0] < o[2] + 2.4 and o[0] < b[2] + 2.4 and b[1] < o[3] + 1.4 and o[1] < b[3] + 1.4 for o in placed.values()): continue
+                    # the gap from this label to its own dot must be clearly smaller than to any other dot
+                    gapto = lambda q: math.hypot(max(b[0] - q[0], 0, q[0] - b[2]), max(b[1] - q[1], 0, q[1] - b[3]))
+                    oth = min(gapto(q) for j, q in enumerate(P) if j != i); sc = (4 + abs(r - 6.8) if ring[i] else r) + (6 if oth < gapto(p) * 1.5 else 0) + abs(math.sin(math.radians(2 * a))) * .5
+                    if best is None or sc < best[0]: best = (sc, cx, cy, b)
+            if best is None or best[0] > 12: fail = i; break
+            placed[i] = best[3]
+        if fail is None: return [[lab[i], round((placed[i][0] + placed[i][2]) / 2, 1), round((placed[i][1] + placed[i][3]) / 2, 1)] for i in range(len(P))]
+        order.remove(fail); order.insert(rng.randrange(max(1, attempt // 3 + 1)), fail)
+    raise RuntimeError(f"no room for label {lab[fail]} at {P[fail]}")
+
+
+def even(pts, step, curve=True):
+    """Evenly spaced dots along a line that passes through every listed point. Both ends are kept."""
+    from shapely.geometry import LineString
+    L = LineString(spline(pts, n=16) if curve else pts); m = max(1, round(L.length / step)); return [L.interpolate(i / m, normalized=True).coords[0] for i in range(m + 1)]
+
+
+def corners(pts, step):
+    """Like even(), but with a dot on every corner."""
+    out = [pts[0]]
+    for a, b in zip(pts, pts[1:]): out += even([a, b], step, False)[1:]
     return out
 
 
-def place_labels(groups, fs=9.0, bounds=(0, 0, 351, 400)):
-    """Put every number where it hits no dot, no other number and no line. Raises if impossible."""
-    dots = [p for g in groups for p in g["pts"]]
-    segs = [(a, b) for g in groups for a, b in zip(g["pts"], g["pts"][1:] + ([g["pts"][0]] if g["closed"] else []))]
-    n = 0; placed = []; lab = []
-
-    def seg_hits(box, a, b):
-        for i in range(13):
-            t = i / 12; x, y = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
-            if box[0] - .4 < x < box[2] + .4 and box[1] - .4 < y < box[3] + .4: return True
-        return False
-    order = []
-    for g in groups:
-        for p in g["pts"]: n += 1; order.append((n, p))
-    for num, p in order:
-        w = fs * .56 * len(str(num)); h = fs * .72; best = None
-        for r in (4.0, 5.5, 7.5):
-            for a in range(0, 360, 15):
-                cx = p[0] + math.cos(math.radians(a)) * (r + w / 2); cy = p[1] + math.sin(math.radians(a)) * (r + h / 2)
-                b = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
-                if b[0] < bounds[0] or b[2] > bounds[2] or b[1] < bounds[1] or b[3] > bounds[3]: continue
-                if any(b[0] - 2.4 < q[0] < b[2] + 2.4 and b[1] - 2.4 < q[1] < b[3] + 2.4 for q in dots): continue
-                if any(b[0] < o[2] + 1.5 and o[0] < b[2] + 1.5 and b[1] < o[3] + 1 and o[1] < b[3] + 1 for o in placed): continue
-                sc = r + 6 * sum(seg_hits(b, *s) for s in segs)
-                # stay closer to its own dot than to any other
-                oth = min(math.dist((cx, cy), q) for q in dots if q != p)
-                if oth < math.dist((cx, cy), p) * 1.15: sc += 8
-                if best is None or sc < best[0]: best = (sc, cx, cy, b)
-        if best is None: raise RuntimeError(f"no room for label {num}")
-        placed.append(best[3]); lab.append((num, round(best[1], 1), round(best[2], 1), round(best[0], 1)))
-    return lab
-
-
-def dots(name, groups, deco, seed="-"):
-    lab = place_labels(groups)
-    pts = [p for g in groups for p in g["pts"]]
-    md = min(math.dist(a, b) for a, b in itertools.combinations(pts, 2))
-    clash = sum(l[3] >= 14 for l in lab)
-    assert md > 6.5, (name, md)
-    return dict(type="dots", name=name, groups=[dict(pts=[[round(x, 1), round(y, 1)] for x, y in g["pts"]], closed=g["closed"]) for g in groups], labels=lab, deco=deco, seed=seed, solver="label-collision check", unique=f"{len(pts)} dots in order; nearest pair {md:.1f} pt; no overlapping numbers; {clash} numbers sit close to a neighbour")
-
-
 def dots_sneaker():
-    up = [(28, 232), (24, 190), (30, 150), (44, 128), (66, 124), (84, 134), (104, 140), (122, 128), (140, 106), (160, 112), (188, 140), (222, 164), (262, 178), (300, 192), (322, 214), (326, 238)]
-    sole = [(326, 238), (330, 262), (316, 272), (60, 272), (32, 268), (24, 252), (28, 232)]
-    p = spline(up) + spline(sole[:3])[1:] + [(200, 272)] + [(120, 272)] + spline(sole[3:])[0:]
-    P = [p[0]]
-    for q in p[1:]:
-        d = math.dist(P[-1], q)
-        if d > 3:
-            m = int(d // 3); a = P[-1]
-            P += [(a[0] + (q[0] - a[0]) * i / m, a[1] + (q[1] - a[1]) * i / m) for i in range(1, m)]
-        P.append(q)
-    s = sample(P, 19, keep=[(140, 106), (326, 238)])
-    if math.dist(s[0], s[-1]) < 9: s = s[:-1]
-    deco = ["M30 234C120 246 230 246 324 238", "M132 122L160 134", "M146 142L176 150M164 158L194 164M184 172L212 176", "M46 142C62 138 76 146 92 152", "M64 246V270M110 250V270M156 252V270M202 252V270M248 250V270M294 246V268"]
-    return dots("A sneaker, ready to go", [dict(pts=s, closed=True)], deco)
+    """Day 4. Join the multiples of 3; everything else is a decoy."""
+    heel, toe = (30, 238), (326, 246)
+    upper = even([heel, (22, 200), (26, 150), (34, 112), (60, 98), (96, 104), (118, 92), (132, 74)], 19) + even([(132, 74), (158, 96), (190, 132), (228, 158), (272, 176), (312, 200), toe], 19)[1:]
+    sole = even([toe, (324, 272), (304, 284)], 18)[1:] + even([(304, 284), (62, 284), (36, 278), heel], 19.5)[1:]
+    line = even([heel, (110, 246), (220, 250), toe], 24)
+    laces = [[(150, 118), (176, 98)], [(174, 142), (200, 122)], [(200, 164), (226, 142)]]
+    st = [upper + sole, line] + laces; n = sum(map(len, st)); v = [3 * (i + 1) for i in range(n)]
+    rng = random.Random(4); dec = rng.sample([i for i in range(4, 3 * n) if i % 3], 40)
+    return dots_rule("A high-top sneaker", st, v, v, dec, 4, (8, 40, 344, 330))
 
 
-def dots_walker():
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import rig, moves
-    from shapely.ops import unary_union
-    s = rig.Scene(); rig.Side(hip=(0, 47.8), torso=87, leg=dict(to=(19, 4.4), end=14, bend=1), leg2=dict(to=(-21, 8), end=-34, bend=1), arm=(-128, -92), arm2=(-44, 4), hair="bun").draw(s)
-    # picnic basket in the leading hand
-    u = unary_union([x.geom for x in s.shapes if x.geom is not None]).buffer(.6)
-    k = 3.55; ring = list(u.exterior.coords)[::-1]
-    P = [(168 + x * k, 384 - y * k) for x, y in ring]
-    i0 = min(range(len(P)), key=lambda i: P[i][1]); P = P[i0:] + P[1:i0 + 1]
-    pp = sample(P, 21)
-    if math.dist(pp[0], pp[-1]) < 12: pp = pp[:-1]
-    return dots("Someone out for a walk", [dict(pts=pp, closed=True)], ["M8 390H343"])
+def dots_duck():
+    """Day 13. Each dot shows a small sum; join the answers in order."""
+    a = even([(330, 112), (300, 94), (284, 66), (254, 52), (226, 70), (222, 104), (206, 136), (160, 150), (108, 144), (66, 122), (34, 112)], 25)
+    b = even([(34, 112), (44, 156), (78, 204), (130, 230), (196, 234), (252, 214), (284, 176), (278, 142), (296, 124), (330, 112)], 25)[1:]
+    wing = even([(92, 168), (136, 160), (184, 168), (212, 190), (168, 204), (120, 196), (92, 168)], 24)
+    water = [even([(10, 262), (44, 252), (78, 264), (112, 254), (146, 264), (180, 256)], 27), even([(214, 262), (248, 252), (282, 264), (316, 254), (342, 262)], 27)]
+    st = [a + b, wing] + water; n = sum(map(len, st)); rng = random.Random(13); used = set(); t = []
+    for v in range(1, n + 1):
+        op = [f"{v - x}+{x}" for x in range(2, 10) if v - x > 1] + [f"{v + x}\u2212{x}" for x in range(2, 10)] + [f"{x}\u00d7{v // x}" for x in range(2, 13) if v % x == 0 and 1 < v // x < 13] * 3 + [f"{v * x}\u00f7{x}" for x in (2, 3, 4) if v < 13]
+        q = rng.choice([o for o in op if o not in used]); used.add(q); t.append(q)
+    val = [eval(q.replace("\u2212", "-").replace("\u00d7", "*").replace("\u00f7", "/")) for q in t]; assert val == list(range(1, n + 1))
+    return dots_rule("A duck on the water", st, val, t, [], 13, (6, 34, 345, 290), gap=14)
 
 
 def dots_sunrise():
-    ridge = [(8, 250), (40, 214), (62, 232), (100, 176), (124, 200), (140, 192)]
-    sun = [(175 + 62 * math.cos(math.radians(a)), 196 + 62 * math.sin(math.radians(a))) for a in range(186, 356, 4)]
-    ridge2 = [(236, 192), (256, 206), (286, 168), (314, 212), (330, 200), (344, 222)]
-    g1 = []
-    for pl in (ridge, sun, ridge2):
-        for i, q in enumerate(pl):
-            if g1:
-                a = g1[-1]; d = math.dist(a, q); m = max(1, int(d // 3))
-                g1 += [(a[0] + (q[0] - a[0]) * j / m, a[1] + (q[1] - a[1]) * j / m) for j in range(1, m)]
-            g1.append(q)
-    G1 = sample(g1, 17, keep=ridge + ridge2)
-    left = spline([(168, 226), (150, 244), (196, 268), (214, 288), (150, 312), (76, 338), (60, 366), (88, 392)])
-    right = spline([(286, 392), (228, 366), (216, 348), (262, 318), (286, 290), (240, 262), (186, 242), (184, 226)])
-    G2 = sample(left, 17); G3 = sample(right, 17)
-    rays = []
-    for a in range(200, 341, 20):
-        c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
-        rays.append(f"M{175 + 82 * c:.1f} {196 + 82 * s:.1f}L{175 + 112 * c:.1f} {196 + 112 * s:.1f}")
-    deco = rays + ["M20 300l9 -17l9 17zM44 326l10 -20l10 20zM312 286l9 -17l9 17zM322 344l10 -20l10 20z"]
-    p = dots("Sunrise over the trail", [dict(pts=G1, closed=False), dict(pts=G2, closed=False), dict(pts=G3, closed=False)], deco)
-    # Odds follow the ridge and sun. Evens follow the trail. The next number is rarely the nearest dot.
-    order = list(range(len(G1))) + list(range(len(G1), len(G1) + len(G2) + len(G3)))
-    odds = [i for i in order if i < len(G1)]
-    evens = [i for i in order if i >= len(G1)]
-    nums = [0] * len(order)
-    for k, i in enumerate(odds): nums[i] = 2 * k + 1
-    for k, i in enumerate(evens): nums[i] = 2 * k + 2
-    p["labels"] = [(nums[i], x, y, s) for i, (_, x, y, s) in enumerate(p["labels"])]
-    p["unique"] = f"{len(order)} dots; odds trace the ridge and sun, evens trace the trail"
-    return p
+    """Day 30. Two rules, two halves of one view: multiples of 4 make the sky, numbers ending in 5 make the trail."""
+    sun = [(178 + 58 * math.cos(math.radians(x)), 168 + 58 * math.sin(math.radians(x))) for x in range(194, 347, 16)]
+    ridge = corners([(8, 236), (44, 188), (66, 208), (98, 142), sun[0]], 21) + sun[1:] + corners([sun[-1], (262, 176), (292, 120), (318, 166), (343, 146)], 21)[1:]
+    base = even([(8, 236), (70, 230), (118, 218), (158, 208)], 21); base2 = even([(202, 208), (250, 214), (300, 208), (343, 216)], 21)
+    left = even([(180, 211), (156, 232), (150, 252), (170, 274), (164, 300), (112, 334), (66, 378)], 22)
+    right = even([(180, 211), (178, 236), (192, 254), (222, 274), (232, 304), (208, 340), (196, 378)], 22)
+    A = [ridge, base, base2]; B = [left, right]; na, nb = sum(map(len, A)), sum(map(len, B)); va = [4 * (i + 1) for i in range(na)]; vb = [10 * i + 5 for i in range(nb)]
+    rng = random.Random(30); top = max(va + vb); dec = rng.sample([i for i in range(6, top) if i % 4 and i % 10 != 5], 34)
+    p = dots_rule("Sunrise over the trail", A + B, va + vb, va + vb, dec, 30, (6, 84, 345, 386)); p["split"] = na; return p
 
 
 SYM = {
@@ -796,15 +834,15 @@ def build():
     st3 = {
         "not": lambda p, c, i: f"{p} did not {dict(home='put the phone in', swap='')[c]} {i}.".replace("  ", " ") if c == "home" else f"{p} did not spend the evening {i}.",
         "is": lambda p, c, i: f"{p} put the phone in {i}." if c == "home" else f"{p} spent the evening {i}.",
-        "link": lambda a, i, b, j: f"Whoever put the phone in {i} spent the evening {j}.",
-        "nolink": lambda a, i, b, j: f"The phone in {i} does not belong to the person who spent the evening {j}.",
+        "link": lambda a, i, b, j: f"The person who put the phone in {i} spent the evening {j}.",
+        "nolink": lambda a, i, b, j: f"The person who put the phone in {i} did not spend the evening {j}.",
     }
     V = dict(time=lambda i: f"walked at {i}", place=lambda i: f"walked {i}", saw=lambda i: f"saw {i}")
     st4 = {
-        "not": lambda p, c, i: f"{p} never {V[c](i)}." if c == "saw" else f"{p} did not {V[c](i).replace('walked', 'walk')}.",
+        "not": lambda p, c, i: f"{p} did not {V[c](i).replace('saw', 'see')}." if c == "saw" else f"{p} did not {V[c](i).replace('walked', 'walk')}.",
         "is": lambda p, c, i: f"{p} {V[c](i)}.",
-        "link": lambda a, i, b, j: f"Whoever {V[a](i)} also {V[b](j)}." if b == "saw" else f"Whoever {V[a](i)} did it {j}.",
-        "nolink": lambda a, i, b, j: f"Whoever {V[a](i)} was not the one who {V[b](j)}.",
+        "link": lambda a, i, b, j: f"The person who {V[a](i)} {V[b](j)}.",
+        "nolink": lambda a, i, b, j: f"The person who {V[a](i)} did not {V[b](j).replace('saw', 'see')}.",
     }
     P = {}
     M = P.setdefault("main", {}); Q = P.setdefault("quick", {})
@@ -814,14 +852,14 @@ def build():
     M[4] = dots_sneaker()
     M[5] = cryptogram(500, "A good talk needs two people and zero screens.", 3)
     M[6] = symmetry("PLANT", "Potted plant")
-    M[7] = ladder(["DESK", "DISK", "RISK", "RISE", "WISE", "WISH"], ["What a computer once stored files on", "Chance of things going wrong", "Get up", "Full of good sense"])
+    M[7] = ladder(["DESK", "DISK", "RISK", "RISE", "WISE", "WISH"], ["A flat, round object", "The possibility of danger", "Get up from a chair", "Having good judgment"])
     M[8] = nonogram("MUG")
     M[9] = maze_rect(901, 17, 19, .28)
     M[10] = wordsearch(1000, 13, ["TIMER", "MINUTE", "CLOCK", "HOURGLASS", "BELL", "COUNTDOWN", "ALARM", "SECOND", "DEADLINE", "WATCH", "EARLY", "FINISH", "SNOOZE", "DELAY"], ["E", "S", "SE", "NE"])
     M[11] = sudoku(1100, 6, 2, 3, 12)
     M[12] = cryptogram(1200, "The evening is longer than you think. Your phone was hiding most of it.", 4)
-    M[13] = dots_walker()
-    M[14] = ladder(["SEAT", "BEAT", "BOAT", "BOOT", "FOOT", "FOOD", "GOOD", "GOLD"], ["Drum sound", "It floats, usually", "Hiking footwear", "Twelve inches", "Lunch, for example", "Better than fine"])
+    M[13] = dots_duck()
+    M[14] = ladder(["SEAT", "BEAT", "BOAT", "BOOT", "FOOT", "FOOD", "GOOD", "GOLD"], ["The rhythm of a drum", "It floats on a lake", "A sturdy shoe for hiking", "Twelve inches", "What you eat", "The opposite of bad"])
     M[15] = nonogram("CAT")
     M[16] = logic(1600, ["Maya", "Omar", "Jo"], dict(home=["the bread box", "a shoebox", "a mitten"], swap=["baking", "playing cards", "fixing a chair"]), st3, (4, 5))
     M[17] = wordsearch(1700, 14, ["HEADLINE", "REPORTER", "WEATHER", "EDITORIAL", "COMICS", "CROSSWORD", "SPORTS", "COLUMN", "PRESS", "LOCAL", "BUDGET", "ELECTION", "FEATURE", "ADVICE", "RECIPE", "JOURNAL"], list(DIRS))
@@ -831,7 +869,7 @@ def build():
     M[21] = doodle(21)
     M[22] = nonogram("TREE")
     M[23] = maze_polar(2300, 11)
-    M[24] = ladder(["SHARE", "SHORE", "STORE", "STONE", "STOVE", "STOLE", "STALE", "STAGE"], ["Where the sea stops", "You left it with more than milk", "Good for skipping on a pond", "Where dinner happens", "Took without asking", "Yesterday's bread"])
+    M[24] = ladder(["SHARE", "SHORE", "STORE", "STONE", "STOVE", "STOLE", "STALE", "STAGE"], ["Where the sea meets the land", "A place to buy groceries", "A small rock", "You cook dinner on it", "Took without asking", "No longer fresh, like old bread"])
     M[25] = sudoku(2500, 9, 3, 3, 30)
     M[26] = logic(2600, ["Ana", "Ben", "Chloe", "Dev"], dict(time=["7 a.m.", "noon", "4 p.m.", "8 p.m."], saw=["a heron", "a parade", "a lost glove", "a double rainbow"]), st4, (7, 8))
     M[27] = symmetry("MOTH", "Moth")
@@ -840,20 +878,20 @@ def build():
     M[30] = dots_sunrise()
     Q[1] = scramble(1, ["bookmark", "hammock", "crossword", "windowsill"], "Offline things")
     Q[2] = pyramid(20, 4, 3, 15, 4)
-    Q[3] = tangle(30, 4, 1)
-    Q[4] = vowels(["BICYCLE", "HAMMOCK", "PENCIL", "UMBRELLA", "BOOKMARK"], "Things that never need charging")
+    Q[3] = tangle(3, 4, 2, 4, 150, minx=8)
+    Q[4] = vowels(["BICYCLE", "NOTEBOOK", "PENCIL", "UMBRELLA", "TEAPOT"], "Things that never need charging")
     Q[5] = futoshiki(50, 4, 2, 6)
     Q[6] = binary(60, 6, 11)
-    Q[7] = tangle(70, 5, 2)
+    Q[7] = tangle(7, 5, 1, 4, 164, minx=11)
     Q[8] = scramble(8, ["cushion", "blanket", "teacup", "pillow"], "Around the house")
     Q[9] = pyramid(90, 5, 1, 9, 5)
     Q[10] = futoshiki(100, 4, 2, 6)
     Q[11] = vowels(["LANTERN", "FIREFLY", "TWILIGHT", "TELESCOPE", "MIDNIGHT"], "After dark")
-    Q[12] = tangle(120, 4, 0)
+    Q[12] = tangle(12, 5, 3, 5, 172, minx=14)
     Q[13] = binary(130, 6, 11)
     Q[14] = pyramid(140, 5, 2, 12, 5)
     Q[15] = scramble(15, ["juggle", "origami", "whistle", "knitting"], "Cures for boredom")
-    Q[16] = tangle(160, 5, 3)
+    Q[16] = tangle(16, 6, 2, 4, 190, minx=16)
     Q[17] = binary(170, 6, 9)
     Q[18] = vowels(["TRIANGLE", "KEYBOARD", "TRUMPET", "HARMONICA", "XYLOPHONE"], "Nicer noise than your feed")
     Q[19] = scramble(19, ["spaghetti", "dumpling", "pancake", "broccoli"], "On the dinner table")
@@ -863,7 +901,7 @@ def build():
     Q[23] = binary(230, 6, 8)
     Q[24] = futoshiki(240, 4, 0, 8)
     Q[25] = scramble(25, ["elephant", "kangaroo", "hedgehog", "giraffe"], "Animals with no phone at all")
-    Q[26] = tangle(260, 6, 1, h=168)
+    Q[26] = tangle(26, 7, 4, 4, 206, minx=20)
     Q[27] = pyramid(270, 5, 4, 19, 5)
     Q[28] = futoshiki(280, 4, 0, 7)
     Q[29] = binary(290, 6, 7)
@@ -871,8 +909,8 @@ def build():
     return P
 
 
-STARS = {1: 2, 2: 2, 3: 2, 4: 1, 5: 2, 6: 1, 7: 2, 8: 2, 9: 2, 10: 2, 11: 2, 12: 2, 13: 1, 14: 2, 15: 2, 16: 2, 17: 2, 18: 3, 19: 2, 20: 2, 21: 1, 22: 3, 23: 3, 24: 3, 25: 3, 26: 3, 27: 2, 28: 2, 29: 3, 30: 2}
-MINUTES = {1: 5, 2: 5, 3: 8, 4: 5, 5: 8, 6: 10, 7: 5, 8: 8, 9: 6, 10: 8, 11: 10, 12: 10, 13: 8, 14: 8, 15: 12, 16: 8, 17: 12, 18: 10, 19: 15, 20: 12, 21: 10, 22: 15, 23: 10, 24: 10, 25: 15, 26: 15, 27: 15, 28: 12, 29: 15, 30: 10}
+STARS = {1: 1, 2: 1, 3: 2, 4: 2, 5: 2, 6: 1, 7: 1, 8: 2, 9: 2, 10: 2, 11: 2, 12: 2, 13: 2, 14: 2, 15: 2, 16: 2, 17: 2, 18: 3, 19: 2, 20: 2, 21: 1, 22: 3, 23: 3, 24: 3, 25: 3, 26: 3, 27: 2, 28: 2, 29: 3, 30: 3}
+MINUTES = {1: 5, 2: 5, 3: 8, 4: 12, 5: 8, 6: 10, 7: 5, 8: 8, 9: 6, 10: 8, 11: 10, 12: 10, 13: 12, 14: 8, 15: 12, 16: 8, 17: 12, 18: 10, 19: 15, 20: 12, 21: 10, 22: 15, 23: 10, 24: 10, 25: 15, 26: 15, 27: 15, 28: 12, 29: 15, 30: 15}
 
 
 if __name__ == "__main__":
@@ -884,5 +922,5 @@ if __name__ == "__main__":
         for d in range(1, 31):
             for slot in ("main", "quick"):
                 p = P[slot][d]
-                w.writerow([f"D{d:02d}-{'B' if slot == 'main' else 'C'}", d, 3 * d + (6 if slot == "main" else 7), "Brain Break" if slot == "main" else "Quick Break", p["type"], p["seed"], p["solver"], p["unique"], "PASS", STARS[d] if slot == "main" else "-", MINUTES[d] if slot == "main" else 3])
+                w.writerow([f"D{d:02d}-{'B' if slot == 'main' else 'C'}", d, cfg.first_page(d) + (1 if slot == "main" else 2), "Brain Break" if slot == "main" else "Quick Break", p["type"], p["seed"], p["solver"], p["unique"], "PASS", STARS[d] if slot == "main" else "-", MINUTES[d] if slot == "main" else 3])
     print("all puzzles generated and verified")

@@ -6,9 +6,9 @@ import config as cfg
 from content import BLURB_TITLE
 from book import FONTS
 from rig import _path, box
-from flatfig import side, INK, CORAL, CREAM, TEAL, WHITE
+from flatfig import paint, scrolling, rising, reaching, walking, INK, CORAL, CREAM, TEAL, WHITE
 
-HY, AY = 50.3, 3.3; B = 9.0; W, H = 432.0, 648.0; SPINE = cfg.PAGES * 0.002252 * 72; NS = "Nunito Sans"
+B = 9.0; W, H = 432.0, 648.0; SPINE = cfg.PAGES * 0.002252 * 72; NS = "Nunito Sans"
 FILES = {600: "SemiBold", 700: "Bold", 800: "ExtraBold", 900: "Black"}
 
 
@@ -26,13 +26,7 @@ def fit(s, w, wt=900): return w / width(s, 1, wt)
 def R(x, y, w, h, fill, r=0, extra=""): return f'<rect x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" height="{h:.2f}" rx="{r}" fill="{fill}" {extra}/>'
 
 
-def fig(x, floor, k, **a):
-    flip = a.pop("flip", False)
-    return f'<g transform="translate({x:.2f} {floor:.2f}) scale({-k if flip else k:.4f} {k:.4f})">{side(**a)}</g>'
-
-
-def walk(stride=21, lean=86, swing=36, bend=52, lift=6, **k):
-    return dict(hip=(0, HY - stride * .13 - .8), torso=lean, leg=dict(to=(stride * .98, AY + 1.6), end=16, bend=1), leg2=dict(to=(-stride * 1.1, AY + lift), end=-38, bend=1), arm=(-90 - swing, -90 - swing + bend), arm2=(-90 + swing, -90 + swing + bend + 6), **k)
+def fig(x, floor, k, scene, **colors): return f'<g transform="translate({x:.2f} {floor:.2f}) scale({k:.4f})">{paint(scene, k=k, **colors)}</g>'
 
 
 SKIN = [("#c98a63", "#a96c48"), ("#7d4a2f", "#613722"), ("#edbf9b", "#cf9b75"), ("#a5673f", "#84502f")]
@@ -89,17 +83,12 @@ def front(warm=True):
     o += squeezed("S", m, y2, f, sq) + squeezed("LVE", W - m - em("LVE") * sq, y2, f, sq) + maze_o(m + em("S") * sq + gap + r, y2 - cap / 2, r, 5.6, pop, bg)
     y = y2 + 8
     for t in subtitle_lines(): fs = min(fit(t, w, 800), 19.5); y += fs * 1.0 + 5; o += T(m, y, t, fs, INK, 800)
-    fl = 580; o += R(-B, fl, W + 3 * B, H + B - fl, band); k = 1.82; S = SKIN
-    line = lambda d, c=INK, q=5: f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{q}" stroke-linecap="round" stroke-linejoin="round"/>'
-    chair = lambda x: line(f"M{x} {fl - 3}L{x + 4} {fl - 40}H{x + 36}L{x + 40} {fl - 3}M{x + 4} {fl - 40}L{x - 2} {fl - 84}")
-    who = dict(hair="bun", skin=S[0][0], dark=S[0][1], shirt=red, shirt2=red2)
-    o += chair(34) + fig(56, fl, k, hip=(0, 27.8), torso=84, curve=3.5, neck=66, head=58, leg=(-1, -90, 0), leg2=(-4, -86, 0), arm=(-62, 34), arm2=(-56, 38), **who)
-    o += f'<g transform="translate(98 {fl - 86}) rotate(24)">' + R(-5, -13, 10, 26, INK, 2.5) + "</g>"
-    o += chair(143) + fig(180, fl, k, hip=(-6, 31), torso=62, neck=70, head=80, leg=dict(to=(9, AY), bend=1), leg2=dict(to=(6, AY), bend=1), arm=(2, 6), hair="bob", skin=S[2][0], dark=S[2][1], shirt=TEAL, shirt2="#0a3f3f", shorts=INK, shorts2="#000")
-    o += fig(278, fl, k, hip=(0, HY), torso=90, leg=(-89, -90, 0), leg2=(-93, -91, 0), arm=(80, 88), arm2=(72, 84), hair="short", skin=S[3][0], dark=S[3][1], shirt="#f4b740", shirt2="#d99a1f")
-    o += fig(360, fl, k, **walk(20, 86, 36, 58, 6, hair="curly", skin=S[1][0], dark=S[1][1], shirt=red, shirt2=red2))
+    fl = 580; o += R(-B, fl, W + 3 * B, H + B - fl, band); k = 1.76; S = SKIN
+    sk = lambda i: dict(skin=S[i][0], dark=S[i][1]); wood = dict(prop="#8a5a34")
+    o += fig(49, fl, k, scrolling(), shirt=red, shirt2=red2, **sk(0), **wood) + fig(150, fl, k, rising(), shirt=TEAL, shirt2="#0a3f3f", shorts=INK, shorts2="#000", **sk(2), **wood)
+    o += fig(268, fl, k, reaching(), shirt="#f4b740", shirt2="#d99a1f", **sk(3)) + fig(348, fl, k, walking(), shirt=red, shirt2=red2, **sk(1))
     t = [q.strip() for q in BLURB_TITLE.rstrip(".").split(".")]
-    return o + T(W / 2, fl + 38, "  \u00b7  ".join(t), 12.6, INK, 800, "middle")
+    return o + T(W / 2, fl + 24, "  \u00b7  ".join(t), 12.6, INK, 800, "middle") + T(W / 2, fl + 46, cfg.AUTHOR, 15, INK, 900, "middle")
 
 
 C = dict(coral=front, cream=lambda: front(False))
@@ -122,13 +111,13 @@ def front_svg(k): return f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}pt"
 
 BACK = dict(
     hook=["Your thumb has done", "enough today."], sub="Give the rest of you a turn.",
-    lead=["One small phone rule. One five-minute move. One puzzle.", "That is the whole day. Then you do it 29 more times."],
-    points=[("30 phone rules", "Each one lasts a single day. No quitting your phone."),
+    lead=["One small phone rule. One five-minute move. One puzzle.", "That is a whole day, and there are 30 of them."],
+    points=[("30 phone rules", "Each one lasts a single day. You keep your phone."),
             ("30 five-minute moves", "Three drawings each, with an easier and a harder way."),
             ("60 puzzles and doodles", "Mazes, word searches, sudoku, codes, logic and more."),
-            ("30 one-minute check-ins", "Tick boxes. No journaling, no essays."),
-            ("No dates, no apps, no codes to scan", "Start on any day. Miss one. Carry on.")],
-    inside=["Inside: 102 pages, 30 days, all the answers,", "and moves that need only a chair, a wall and", "a doorway. You bring the pencil."],
+            ("30 one-minute check-ins", "Just check the boxes. There is no journaling."),
+            ("No dates, no apps, no codes to scan", "Start on any day. If you miss one, keep going.")],
+    inside=[f"Inside: {cfg.PAGES} pages, 30 days, all the answers,", "and moves that need only a chair, a wall and", "a doorway. You bring the pencil."],
     note=["For general information and entertainment. Not medical", "advice. Talk to a doctor before you start if you have an", "injury or a health condition."])
 BAR = (3.875 * 72, 7.675 * 72, 144.0, 86.4)  # KDP barcode box measured from the sheet corner
 
@@ -144,7 +133,7 @@ def back_svg():
     y += 17
     st = f'fill="none" stroke="{INK}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"'
     pic = [f'<rect x="10" y="4" width="15" height="27" rx="3.5" {st}/><path d="M15.5 26.5h4" {st}/>',
-           fig(17, 32, .29, **walk(21, 86, 36, 58, 6, hair="bun", shirt=CORAL, shirt2="#cf4a2c")), tile("sudoku", 0, 0, 35, INK, WHITE),
+           fig(17, 32.5, .29, walking("bun"), shirt=CORAL, shirt2="#cf4a2c", line=.7), tile("sudoku", 0, 0, 35, INK, WHITE),
            f'<rect x="6" y="6" width="23" height="23" rx="4" {st}/><path d="M11.5 18l5 5L24 12" {st.replace(INK, CORAL).replace("2.4", "3.6")}/>',
            f'<rect x="5" y="7" width="25" height="22" rx="3.5" {st}/><path d="M5 13.5h25M12 4v5M23 4v5" {st}/><path d="M13 18l9 7M22 18l-9 7" {st.replace(INK, CORAL).replace("2.4", "3")}/>']
     for i, (h, d) in enumerate(BACK["points"]):

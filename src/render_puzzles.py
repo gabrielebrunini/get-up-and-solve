@@ -145,12 +145,19 @@ def nonogram(p, day, ans=False):
                 if pic[r][k] == "#": b += f'<rect x="{1.25 + k * c:.2f}" y="{1.25 + r * c:.2f}" width="{c}" height="{c}" fill="#000"/>'
         return svg(n * c + 2.5, n * c + 2.5, b)
     mr = max(map(len, p["rows"])); mc = max(map(len, p["cols"])); fs = 15 if n < 12 else 14
-    lw, th = mr * 15 + 8, mc * 17 + 6; c = min((W - lw - 2.5) / n, (392 - th - 2.5) / n, 34); b = grid(n, c, (n, n) if n == 8 else (5, 5) if n == 10 else (4, 4), lw, th, 2.2)
+    wide = max(max(q) for q in p["rows"]) > 9; lw, th = mr * 15 + (13 if wide else 8), mc * 17 + 6; c = min((W - lw - 2.5) / n, (376 - th - 2.5) / n, 34); b = grid(n, c, (n, n) if n == 8 else (5, 5) if n == 10 else (4, 4), lw, th, 2.2)
     for r, cl in enumerate(p["rows"]):
-        for i, v in enumerate(reversed(cl)): b += T(lw - 11 - i * 15, th + (r + .5) * c + mid(fs), v, fs)
+        for i, v in enumerate(reversed(cl)): b += T(lw - (14 if wide else 11) - i * 15, th + (r + .5) * c + mid(fs), v, fs)
     for k, cl in enumerate(p["cols"]):
         for i, v in enumerate(reversed(cl)): b += T(lw + (k + .5) * c, th - 8 - i * 17, v, fs)
     return svg(lw + n * c + 1.5, th + n * c + 1.5, b)
+
+
+def grid_key(clue="2 1", row="##.#."):
+    """The small worked example above each picture grid."""
+    c = 15; x0 = 30; b = "".join(T(9 + i * 13, 13, v, 13) for i, v in enumerate(clue.split()))
+    b += "".join(f'<rect x="{x0 + i * c}" y="1" width="{c}" height="{c}" fill="{"#000" if ch == "#" else "#fff"}" stroke="#000" stroke-width="1"/>' for i, ch in enumerate(row))
+    return svg(x0 + 5 * c + 1.5, 17.5, b).replace("<svg", '<svg style="flex:none"', 1)
 
 
 def crypto(p, day, ans=False):
@@ -190,6 +197,7 @@ def ladder(p, day, ans=False):
         for j, ch in enumerate(w):
             b += f'<rect x="{ox + j * c + 1:.1f}" y="{y:.1f}" width="{c - 2:.1f}" height="{bh:.1f}" rx="3" fill="none" stroke="#000" stroke-width="1.25"/>'
             if end: b += T(ox + (j + .5) * c, y + bh / 2 + mid(18), ch, 18, bold=True)
+        if not end: assert _font().getlength(p["clues"][i - 1]) * 12.5 / 95 < W - ox - n * c - 16, p["clues"][i - 1]
         if not end: b += T(ox + n * c + 16, y + bh / 2 + 4, p["clues"][i - 1], 12.5, "start")
     return svg(W, len(ws) * rh, b)
 
@@ -216,13 +224,14 @@ def logic(p, day, ans=False):
 # ------------------------------------------------------------------ drawing pages
 
 def dots(p, day, ans=False):
-    b = L("".join(p["deco"]), 1.25); ys = [q[1] for g in p["groups"] for q in g["pts"]] + [l[2] + 4 for l in p["labels"]]; xs = []
-    for gi, g in enumerate(p["groups"]):
-        for i, (x, y) in enumerate(g["pts"]):
-            b += f'<circle cx="{x}" cy="{y}" r="1.7" fill="#000"/>'
-            if i == 0: b += f'<circle cx="{x}" cy="{y}" r="3.9" fill="none" stroke="#000" stroke-width="1"/>'
-    for n, x, y, _ in p["labels"]: b += T(x, y + 3.1, n, 9)
-    top = min(ys) - 26 if day != 30 else 74; bot = max(ys) + (14 if day != 4 else 10)
+    if ans:
+        q = [c for l in p["strokes"] for c in l]; x0, y0 = min(c[0] for c in q), min(c[1] for c in q); k = 104 / (max(c[0] for c in q) - x0); h = (max(c[1] for c in q) - y0) * k
+        return svg(107, h + 3, L("".join("M" + "L".join(f"{1.5 + (x - x0) * k:.2f} {1.5 + (y - y0) * k:.2f}" for x, y in l) for l in p["strokes"]), 1.3))
+    b = ""; ys = [q[1] for q in p["pts"]] + [l[2] for l in p["labels"]]; top, bot = min(ys) - 9, max(ys) + 9
+    for x, y, r in p["pts"]:
+        b += f'<circle cx="{x}" cy="{y}" r="1.8" fill="#000"/>'
+        if r: b += f'<circle cx="{x}" cy="{y}" r="4.3" fill="none" stroke="#000" stroke-width="1.1"/>'
+    for t, x, y in p["labels"]: b += T(x, y + 3.1, t, 9)
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {top:.1f} 351 {bot - top:.1f}" width="351pt" height="{bot - top:.1f}pt">{b}</svg>'
 
 
@@ -248,12 +257,14 @@ def doodle(p, day, ans=False):
 # ------------------------------------------------------------------ quick breaks (351 x about 200)
 
 def scramble(p, day, ans=False):
+    """Letter pitch and box size come from the longest word, so the letters can never reach the boxes."""
     if ans: return None
-    b = ""; rh = 43
+    b = ""; rh = 43; n = max(len(w) for _, w in p["items"]); gap = 20
+    lp = min(17.5, (W - gap) / n * .44); c = min(21.5, (W - gap) / n - lp); fs = min(16, lp * .98)
     for i, (s, w) in enumerate(p["items"]):
-        y = i * rh; b += T(0, y + 26, " ".join(s), 16, "start", True)
-        c = 21; x0 = W - len(w) * c
-        for j in range(len(w)): b += f'<rect x="{x0 + j * c + 1:.1f}" y="{y + 7}" width="{c - 2.5}" height="26" rx="3" fill="none" stroke="#000" stroke-width="1.2"/>'
+        y = i * rh; x0 = n * lp + gap; assert len(s) * lp < x0 - 8
+        for j, ch in enumerate(s): b += T((j + .5) * lp, y + 26, ch, round(fs, 1), bold=True)
+        for j in range(len(w)): b += f'<rect x="{x0 + j * c + 1:.1f}" y="{y + 7}" width="{c - 2.5:.1f}" height="26" rx="3" fill="none" stroke="#000" stroke-width="1.2"/>'
     return svg(W, len(p["items"]) * rh, b)
 
 
@@ -291,15 +302,15 @@ GOAL = {
 
 def tangle(p, day, ans=False, goal="lamp"):
     if ans: return None
-    n = p["n"]; lx, rx = 22, 34; k = (W - lx - rx) / p["w"]; ky = 1.15; b = ""
+    n = p["n"]; lx, rx = 22, 34; k = (W - lx - rx) / p["w"]; b = ""
     for i, c in enumerate(p["curves"]):
-        b += L("M" + "L".join(f"{lx + x * k:.2f} {y * ky:.2f}" for x, y in c), 2)
-        y = c[0][1] * ky; b += f'<circle cx="11" cy="{y:.1f}" r="9.5" fill="#000"/>' + T(11, y + 4.3, "ABCDEF"[i], 12, bold=True, fill="#fff")
+        b += L("M" + "L".join(f"{lx + x * k:.2f} {y:.2f}" for x, y in c), 1.7)
+        y = c[0][1]; b += f'<circle cx="11" cy="{y:.1f}" r="9" fill="#000"/>' + T(11, y + 4.1, "ABCDEFGH"[i], 11.5, bold=True, fill="#fff")
     for e in range(n):
-        y = (14 + e * (p["h"] - 28) / (n - 1)) * ky
-        if e == p["goal"]: b += f'<g transform="translate({W - 31:.1f} {y - 16:.1f})">{L(GOAL[goal], 1.5)}</g>'
-        else: b += L(f"M{W - rx + 1:.1f} {y - 5:.1f}V{y + 5:.1f}", 2)
-    return svg(W, p["h"] * ky, b)
+        y = 12 + e * (p["h"] - 24) / (n - 1)
+        if e == p["goal"]: g = min(max(y - 16, 0), p["h"] - 34); b += f'<g transform="translate({W - 31:.1f} {g:.1f})">{L(GOAL[goal], 1.5)}</g>'
+        else: b += L(f"M{W - rx + 1:.1f} {y - 4.5:.1f}V{y + 4.5:.1f}", 2)
+    return svg(W, p["h"], b)
 
 
 def futoshiki(p, day, ans=False):
@@ -358,7 +369,7 @@ def wrap_lines(s, w):
 def answer(p, day):
     """(width, height, html) of the answer, or None for drawing pages."""
     t = p["type"]
-    if t in ("symmetry", "doodle", "dots"): return None
+    if t in ("symmetry", "doodle"): return None
 
     def txt(w, lines):
         n = sum(wrap_lines(re.sub("<.*?>", "", l), w) for l in lines)
@@ -366,7 +377,7 @@ def answer(p, day):
     if t == "cryptogram": return txt(171, [html.escape(p["plain"])])
     if t == "ladder": return txt(171, [", ".join(p["words"])])
     if t in ("scramble", "vowels"): return txt(171, [", ".join(w for _, w in p["items"])])
-    if t == "tangle": return txt(60, [f"Line {'ABCDEF'[p['start']]}"])
+    if t == "tangle": return txt(60, [f"Line {'ABCDEFGH'[p['start']]}"])
     if t == "logic": return txt(171, [f"<b>{q}</b>: " + ", ".join(a.values()) for q, a in p["answer"].items()])
     g = maze(p, day, True, 104, 124) if t == "maze" else FN[t](p, day, True)
     w, h = map(float, re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', g).groups()); return w, h, g
