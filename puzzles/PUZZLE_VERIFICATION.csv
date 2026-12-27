@@ -1,0 +1,61 @@
+puzzle_id,day,page,slot,type,seed,solver,uniqueness_check,result,difficulty_stars,est_minutes
+D01-B,1,7,Brain Break,maze,103,path search,"1 path; spanning tree (164 links, 165 cells)",PASS,1,5
+D01-C,1,8,Quick Break,scramble,1,anagram search (ENABLE),each scramble has exactly one dictionary answer,PASS,-,3
+D02-B,2,10,Brain Break,wordsearch,201,8-direction scan,each of 12 words found exactly once; profanity scan clean,PASS,1,5
+D02-C,2,11,Quick Break,pyramid,21,matrix rank + step solver,"full rank, 1 solution; 6 single steps",PASS,-,3
+D03-B,3,13,Brain Break,sudoku,300,"backtracking, limit 2",1 solution; needs singles only (0 hidden),PASS,1,8
+D03-C,3,14,Quick Break,tangle,33,geometry check,"line C ends at the target; 6 crossings, all wider than 28 degrees",PASS,-,3
+D04-B,4,16,Brain Break,dots,-,label-collision check,41 dots in order; nearest pair 12.3 pt; no overlapping numbers; 0 numbers sit close to a neighbour,PASS,1,5
+D04-C,4,17,Quick Break,vowels,-,"pattern match, 40,000 commonest words",each pattern fits exactly one word,PASS,-,3
+D05-B,5,19,Brain Break,cryptogram,500,"pattern search, 9,000 commonest words",1 reading with the 5 printed hints,PASS,1,8
+D05-C,5,20,Quick Break,futoshiki,53,"exhaustive, limit 2",1 solution,PASS,-,3
+D06-B,6,22,Brain Break,symmetry,-,mirrored by code,drawing prompt; the answer is the exact mirror image,PASS,1,10
+D06-C,6,23,Quick Break,binary,60,"exhaustive, limit 2",1 solution (rows may repeat; not needed),PASS,-,3
+D07-B,7,25,Brain Break,ladder,-,dictionary (ENABLE) + BFS,"5 one-letter steps, all valid; shortest possible is 3; clues fix the route",PASS,1,5
+D07-C,7,26,Quick Break,tangle,71,geometry check,"line A ends at the target; 10 crossings, all wider than 28 degrees",PASS,-,3
+D08-B,8,28,Brain Break,nonogram,-,exhaustive + line solver,1 solution; no guessing (3 line passes),PASS,2,8
+D08-C,8,29,Quick Break,scramble,8,anagram search (ENABLE),each scramble has exactly one dictionary answer,PASS,-,3
+D09-B,9,31,Brain Break,maze,902,path search,"1 path; spanning tree (322 links, 323 cells)",PASS,2,6
+D09-C,9,32,Quick Break,pyramid,90,matrix rank + step solver,"full rank, 1 solution; 10 single steps",PASS,-,3
+D10-B,10,34,Brain Break,wordsearch,1001,8-direction scan,each of 14 words found exactly once; profanity scan clean,PASS,2,8
+D10-C,10,35,Quick Break,futoshiki,101,"exhaustive, limit 2",1 solution,PASS,-,3
+D11-B,11,37,Brain Break,sudoku,1100,"backtracking, limit 2",1 solution; needs singles only (3 hidden),PASS,2,10
+D11-C,11,38,Quick Break,vowels,-,"pattern match, 40,000 commonest words",each pattern fits exactly one word,PASS,-,3
+D12-B,12,40,Brain Break,cryptogram,1200,"pattern search, 9,000 commonest words",1 reading with the 4 printed hints,PASS,2,10
+D12-C,12,41,Quick Break,tangle,120,geometry check,"line B ends at the target; 10 crossings, all wider than 28 degrees",PASS,-,3
+D13-B,13,43,Brain Break,dots,-,label-collision check,38 dots in order; nearest pair 12.4 pt; no overlapping numbers; 0 numbers sit close to a neighbour,PASS,1,8
+D13-C,13,44,Quick Break,binary,130,"exhaustive, limit 2",1 solution (rows may repeat; not needed),PASS,-,3
+D14-B,14,46,Brain Break,ladder,-,dictionary (ENABLE) + BFS,"7 one-letter steps, all valid; shortest possible is 5; clues fix the route",PASS,2,8
+D14-C,14,47,Quick Break,pyramid,144,matrix rank + step solver,"full rank, 1 solution; 10 single steps",PASS,-,3
+D15-B,15,49,Brain Break,nonogram,-,exhaustive + line solver,1 solution; no guessing (4 line passes),PASS,2,12
+D15-C,15,50,Quick Break,scramble,15,anagram search (ENABLE),each scramble has exactly one dictionary answer,PASS,-,3
+D16-B,16,52,Brain Break,logic,1600,exhaustive over 36 worlds,1 solution; every clue is needed,PASS,2,8
+D16-C,16,53,Quick Break,tangle,166,geometry check,"line B ends at the target; 17 crossings, all wider than 28 degrees",PASS,-,3
+D17-B,17,55,Brain Break,wordsearch,1700,8-direction scan,each of 16 words found exactly once; profanity scan clean,PASS,2,12
+D17-C,17,56,Quick Break,binary,170,"exhaustive, limit 2",1 solution (rows may repeat; not needed),PASS,-,3
+D18-B,18,58,Brain Break,maze,1803,path search,"1 path; spanning tree (647 links, 648 cells)",PASS,3,10
+D18-C,18,59,Quick Break,vowels,-,"pattern match, 40,000 commonest words",each pattern fits exactly one word,PASS,-,3
+D19-B,19,61,Brain Break,sudoku,1900,"backtracking, limit 2",1 solution; needs singles only (0 hidden),PASS,2,15
+D19-C,19,62,Quick Break,scramble,19,anagram search (ENABLE),each scramble has exactly one dictionary answer,PASS,-,3
+D20-B,20,64,Brain Break,cryptogram,2000,"pattern search, 9,000 commonest words",1 reading with the 3 printed hints,PASS,2,12
+D20-C,20,65,Quick Break,futoshiki,200,"exhaustive, limit 2",1 solution,PASS,-,3
+D21-B,21,67,Brain Break,doodle,21,spacing check,open-ended drawing prompt; no answer,PASS,1,10
+D21-C,21,68,Quick Break,pyramid,214,matrix rank + step solver,"full rank, 1 solution; 10 single steps",PASS,-,3
+D22-B,22,70,Brain Break,nonogram,-,exhaustive + line solver,1 solution; no guessing (4 line passes),PASS,3,15
+D22-C,22,71,Quick Break,vowels,-,"pattern match, 40,000 commonest words",each pattern fits exactly one word,PASS,-,3
+D23-B,23,73,Brain Break,maze,2300,path search,"1 path; spanning tree (360 links, 361 cells)",PASS,3,10
+D23-C,23,74,Quick Break,binary,234,"exhaustive, limit 2",1 solution (rows may repeat; not needed),PASS,-,3
+D24-B,24,76,Brain Break,ladder,-,dictionary (ENABLE) + BFS,"7 one-letter steps, all valid; shortest possible is 2; clues fix the route",PASS,3,10
+D24-C,24,77,Quick Break,futoshiki,243,"exhaustive, limit 2",1 solution,PASS,-,3
+D25-B,25,79,Brain Break,sudoku,2500,"backtracking, limit 2",1 solution; needs singles only (4 hidden),PASS,3,15
+D25-C,25,80,Quick Break,scramble,25,anagram search (ENABLE),each scramble has exactly one dictionary answer,PASS,-,3
+D26-B,26,82,Brain Break,logic,2623,exhaustive over 576 worlds,1 solution; every clue is needed,PASS,3,15
+D26-C,26,83,Quick Break,tangle,265,geometry check,"line C ends at the target; 28 crossings, all wider than 28 degrees",PASS,-,3
+D27-B,27,85,Brain Break,symmetry,-,mirrored by code,drawing prompt; the answer is the exact mirror image,PASS,2,15
+D27-C,27,86,Quick Break,pyramid,271,matrix rank + step solver,"full rank, 1 solution; 10 single steps",PASS,-,3
+D28-B,28,88,Brain Break,wordsearch,2804,8-direction scan,each of 16 words found exactly once; profanity scan clean,PASS,2,12
+D28-C,28,89,Quick Break,futoshiki,301,"exhaustive, limit 2",1 solution,PASS,-,3
+D29-B,29,91,Brain Break,cryptogram,2900,"pattern search, 9,000 commonest words",1 reading with the 2 printed hints,PASS,3,15
+D29-C,29,92,Quick Break,binary,300,"exhaustive, limit 2",1 solution (rows may repeat; not needed),PASS,-,3
+D30-B,30,94,Brain Break,dots,-,label-collision check,71 dots in order; nearest pair 7.0 pt; no overlapping numbers; 0 numbers sit close to a neighbour,PASS,2,10
+D30-C,30,95,Quick Break,vowels,-,"pattern match, 40,000 commonest words",each pattern fits exactly one word,PASS,-,3
