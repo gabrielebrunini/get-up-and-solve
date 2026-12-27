@@ -1,0 +1,64 @@
+# Change log
+
+Every departure from the brief, and why. "Evidence" points to `MARKET_AUDIT.md` (MA) or `REVIEW_LEDGER.md` (RL).
+
+## Locked items
+
+| Item | Status |
+|---|---|
+| Title and subtitle | Kept. Challenged in MA, "LOCKED-ITEM CHALLENGE 1" |
+| 100 pages | Kept. Challenged in MA, "LOCKED-ITEM CHALLENGE 2" |
+| US market, 6x9, black and white, white paper, screen-free, no journaling, beginner-safe | Kept, no challenge |
+
+## Changed because of evidence
+
+| # | Brief | Now | Why |
+|---|---|---|---|
+| 1 | Page C is a full tracker page | Top half is the 60-second check-in, bottom half is a Quick Break mini puzzle | Trackers are the most flooded layer (MA 0.1) and half-empty pages read as filler (RL 10) |
+| 2 | 30 puzzles | 60 puzzles and drawing pages, no extra pages | Rivals lead with puzzle counts (MA, brain stacking) |
+| 3 | 4x4 sudoku, 5x5 and 7x7 nonograms | 6x6 and 9x9 sudoku; 8x8, 10x10 and 12x12 picture nonograms | A 4x4 grid is a children's puzzle. Adults finish it in under a minute |
+| 4 | Solutions on two pages, 15 each | Three pages | 60 puzzles, and tiny answers are a common complaint (RL 11) |
+| 5 | Day 31 menu and finish line on two pages | One page | Pays for the third solution page |
+| 6 | Deep teal as a lead cover color | Teal is an accent. Coral and off-white lead | At least four direct rivals are dark green or teal (MA 0.6) |
+| 7 | Badge: "5-Minute Movement Breaks · Brain Puzzles · No Journaling" | "30 five-minute moves · 60 puzzles & doodles · No journaling" | Numbers sell in this category and ours are true |
+| 8 | Keywords | Brain stacking added; tracker, self-care and addiction phrases dropped | MA 0.5 |
+| 9 | Price range $11.99 to $14.99 | Launch at $11.99 | Books of about our length sit at $9.99 to $11.99 |
+
+## Changed for safety or clarity
+
+| # | Brief | Now | Why |
+|---|---|---|---|
+| 10 | Day 5: Standing Forward Fold | Chair-Back Long Stretch | A forward fold loads a rounded back and can make people dizzy. The chair version stretches the same areas |
+| 11 | Day 12: 20-20-20 and palming | Far Look and Slow Head Turns | The 20-20-20 rule is a statistic-style health claim. Palming has no good support |
+| 12 | Day 22: plank on wall or counter | Counter or sturdy desk, wall as the easier version | One clear picture |
+| 13 | Floor moves on Days 9, 11 and 19 | Kept, each with a chair or standing version | Not everyone can get to the floor, and nobody does it at work |
+| 14 | Day 7: choose a phone-free window | Keep it, move it or shrink it | The window is already chosen on page 4 |
+| 15 | Day 15: swap from the Scroll-Swap Menu | Three swaps printed on the day | Pages must stand alone |
+| 16 | Day 26: half a day of essential use | One four-hour block | "Half a day" is vague |
+| 17 | Day 25: delete 10 unused apps | Delete up to 10 | Some people do not have ten |
+| 18 | Days 28 to 30: three days of choosing rules | 28 picks, 29 rehearses, 30 confirms | The brief repeated one task three times |
+
+## Changed for layout
+
+| # | Brief | Now | Why |
+|---|---|---|---|
+| 19 | Puzzle about 5.0 x 5.5 in | At most 4.875 in wide | 6 in minus the 0.625 and 0.5 in margins leaves 4.875 in |
+| 20 | Day 23: complex maze | Circular maze | Four rectangular mazes would repeat |
+| 21 | Day 1: plain maze | Maze inside a phone outline | Day 1 is in the Look Inside preview |
+| 22 | Day 28: "Keepers" word search | Unused letters spell a message | A small reward near the end |
+| 23 | Energy: three icons | Three batteries: low, half, full | Reads at a glance |
+
+## Refused
+
+- Any statistic or study in the book, including friendly ones.
+- "Large print". The body text is 11 points. That is not large print.
+- Claims that the book reduces screen time, stress or pain. It says what to do, not what will happen.
+- Hand-drawn or "no AI" claims. They would be false.
+- Asking for a five-star review, or offering anything for one.
+
+## Mistakes the checks caught
+
+- The word GOSSIP was dropped from a word search because it spells a rude word backward.
+- Scrambles for KITCHEN, GARDEN, CANDLE and TORTOISE were replaced. Each had a second valid answer.
+- MOUNTAIN was dropped from the missing-vowels puzzle because MAINTAIN also fits.
+- The first version of the cryptograms had several valid readings. Hint letters are now chosen to leave exactly one.
