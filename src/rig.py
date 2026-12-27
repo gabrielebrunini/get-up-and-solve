@@ -492,7 +492,7 @@ def strip_svg(scenes, width=351.0, height=150.0, gap=6.0, frame=None, labels=Non
     pw = (width - gap * (n - 1)) / n
     top = 17.0
     fw = frames[0][2] - frames[0][0]; fh = frames[0][3] - frames[0][1]
-    k = min((pw - 4) / fw, (height - top - 4) / fh, 1.75)
+    k = min((pw - 4) / fw, (height - top - 4) / fh, 2.3)
     height = min(height, max(top + fh * k + 5, 62))
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width:g} {height:g}" width="{width:g}pt" height="{height:g}pt">']
     for i, (s, f) in enumerate(zip(scenes, frames)):
