@@ -33,7 +33,7 @@ You choose what to do and how far to go. The author and publisher are not respon
 
 ### Page 3: Welcome. Put It Down.
 
-You already know you scroll too much. This book will not explain it to you again. It gives you something else to do.
+Maybe you bought this book. Maybe someone handed it to you with a look. Either way, nobody here will lecture you about your phone. You get something else to do instead.
 
 Each day has three short parts:
 
@@ -43,9 +43,11 @@ Each day has three short parts:
 
 **C. One minute to check in.** Tick four boxes, then try a Quick Break puzzle if you want more.
 
-**You need:** A pencil, a sturdy chair, a wall and something that tells time.
+**You need:** A pencil, a sturdy chair, a wall and something that tells time. Counting in your head works too.
 
-**Any order works.** Move in the morning and puzzle at night, or do it all at once.
+**Before Day 1,** pick a 30-minute phone-free window on page 4. You tick it off every day.
+
+**Short on time?** A full day takes about 10 to 20 minutes, in any order. In a rush, do the move and the Quick Break.
 
 **Missed a day?** Resume at today, not at the start. There are no dates in this book, so nobody can prove anything.
 
@@ -956,7 +958,7 @@ Screen time (optional): ___h ___m. One word (optional): ____
 
 Halfway. The view is good from here.
 
-**Quick Break: Cures for Boredom** (scramble)
+**Quick Break: Better Than Bored** (scramble)
 
 Unscramble each word. Every one has a single answer.
 
@@ -1309,7 +1311,7 @@ This week you find out which rules are worth keeping.
 
 **5-minute movement snack: Counter Plank**
 
-Where: Living room. Level: Steady. Good for: stomach, shoulders and back
+Where: Kitchen. Level: Steady. Good for: stomach, shoulders and back
 
 1. Put your hands on a kitchen counter, shoulder-width apart.
 2. Walk your feet back.
