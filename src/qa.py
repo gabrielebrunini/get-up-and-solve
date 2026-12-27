@@ -59,7 +59,7 @@ for d in range(1, 31):
             if int(m[1]) != solpage(d) or not re.search(rf"{lab}(?! ?Quick)(?!\d)", flat[int(m[1]) - 1]): bad.append((d, slot, m[1]))
 ok("Every answer reference points to the page that holds the answer", not bad, bad or f"{count} references")
 xs = [l for l in open(f"{ROOT}/puzzles/PUZZLE_VERIFICATION.csv")][1:]
-ok("Every puzzle verified by a second solver", len(xs) == 60 and all("PASS" in l for l in xs), f"{sum('PASS' in l for l in xs)} of {len(xs)}")
+ok("All 60 puzzle and drawing pages passed their independent check", len(xs) == 60 and all("PASS" in l for l in xs), f"{sum('PASS' in l for l in xs)} of {len(xs)}")
 
 # curriculum
 t = {d: eval(DAYS[d]["secs"]) for d in DAYS}

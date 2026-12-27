@@ -55,7 +55,7 @@
   "detail": "54 references"
  },
  {
-  "check": "Every puzzle verified by a second solver",
+  "check": "All 60 puzzle and drawing pages passed their independent check",
   "result": "PASS",
   "detail": "60 of 60"
  },
@@ -123,5 +123,25 @@
   "check": "Cover title and subtitle match the KDP fields",
   "result": "PASS",
   "detail": ""
+ },
+ {
+  "check": "Description under 4,000 characters with tags",
+  "result": "PASS",
+  "detail": "1963"
+ },
+ {
+  "check": "Description claims clean",
+  "result": "PASS",
+  "detail": "[]"
+ },
+ {
+  "check": "Seven keyword slots, 50 characters or fewer, no title words",
+  "result": "PASS",
+  "detail": "[38, 40, 42, 44, 40, 46, 40]"
+ },
+ {
+  "check": "No word repeated across keyword slots",
+  "result": "PASS",
+  "detail": "[]"
  }
 ]

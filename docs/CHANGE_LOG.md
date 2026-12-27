@@ -46,7 +46,19 @@ Every departure from the brief, and why. "Evidence" points to `MARKET_AUDIT.md` 
 | 20 | Day 23: complex maze | Circular maze | Four rectangular mazes would repeat |
 | 21 | Day 1: plain maze | Maze inside a phone outline | Day 1 is in the Look Inside preview |
 | 22 | Day 28: "Keepers" word search | Unused letters spell a message | A small reward near the end |
+| 22a | Day 15 Quick Break title "Cures for Boredom" | "Better Than Bored" | The word "cure" is banned, even in a joke |
 | 23 | Energy: three icons | Three batteries: low, half, full | Reads at a glance |
+
+## Changed after the review loops
+
+| # | Before | Now | Why |
+|---|---|---|---|
+| 24 | Page 3 opened with "You already know you scroll too much" | "Maybe someone handed it to you with a look" | A gift recipient would read the first line as an accusation |
+| 25 | Page 3 did not mention the phone-free window | "Before Day 1, pick a 30-minute phone-free window on page 4" | Anyone who skipped page 4 met an unexplained tick box on Day 1 |
+| 26 | No time estimate | "A full day takes about 10 to 20 minutes" plus a short route | The busy parent has 10 minutes. The longest puzzles take 15 |
+| 27 | Cream cover background | Coral | Cream melted into Amazon's white page in the shelf test |
+| 28 | Reading level Grade 7 to 8 | About Grade 1 to 4 by formula | Short instructions score low. Making them harder would help nobody. Adults do not notice, they just follow them |
+| 29 | Deep teal, coral, off-white, near-black | One yellow shirt added | Separates the third figure from the coral background |
 
 ## Refused
 

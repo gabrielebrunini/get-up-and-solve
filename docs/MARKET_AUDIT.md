@@ -8,7 +8,7 @@ All data retrieved December 27, 2026 unless a line says otherwise. Labels: **FAC
 2. **The locked title sits on a crowded phrase.** A search for `scroll less move more` returns a page of "Scroll Less, Live More" books. See the title section.
 3. **"30-day phone detox" is flooded.** 16 of the top 20 results are under a year old, 11 are under 90 days old, 18 have zero ratings. FACT. A plain habit-and-tracker book would be the next one in that pile.
 4. **100 pages looks thin next to the books that sell.** The brain-stacking books run 136 to 264 pages at $9.99 to $17.95. FACT. See the page-count challenge.
-5. **The January window is nearly gone.** Today is December 27. KDP review can take up to 72 hours, and a proof copy has to ship before anyone should press publish. INFERENCE: treat this as an evergreen launch, not a New Year launch.
+5. **The January window is gone.** Today is December 27. KDP says review of activity and puzzle books "might take 3-4 weeks" ([KDP low-content page](https://kdp.amazon.com/en_US/help/topic/GGE5T76TWKA85DJM)). FACT. A proof copy has to ship first. INFERENCE: the book would go live in late January or February at the earliest. Treat it as an evergreen launch, not a New Year launch.
 
 **Verdict: GO-WITH-CHANGES.** The three biggest risks are the rival in point 1, the title in point 2, and ad costs that puzzle publishers report as higher than our break-even (below). The puzzle and movement layers have real demand. The tracker layer does not.
 
