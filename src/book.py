@@ -28,7 +28,7 @@ body{font:11pt/14.3pt 'Source Serif 4';color:#000;background:#fff;font-kerning:n
 .odd .live{left:.625in}.even .live{left:.5in}
 .fol{position:absolute;bottom:0;font:600 9pt/9pt 'Nunito Sans'}.odd .fol{right:0}.even .fol{left:0}
 h1,h2,h3,.ns{font-family:'Nunito Sans'}
-h1{font-weight:900;font-size:25pt;line-height:27pt;letter-spacing:-.3pt}
+h1{text-indent:1pt;font-weight:900;font-size:25pt;line-height:27pt;letter-spacing:-.3pt}
 .band{background:#000;color:#fff;font:800 11pt/11pt 'Nunito Sans';letter-spacing:.7pt;padding:6.5pt 9pt;display:flex;justify-content:space-between;border-radius:4pt;flex:none}
 .band.big{padding:10pt 11pt 11pt;display:block}.band.big .l{display:flex;justify-content:space-between;align-items:baseline}
 .band.big .l b{font-size:19pt;line-height:20pt;font-weight:900;letter-spacing:.4pt}.band.big p{font:600 11pt/14pt 'Nunito Sans';letter-spacing:0;margin-top:3pt}
@@ -37,7 +37,7 @@ h1{font-weight:900;font-size:25pt;line-height:27pt;letter-spacing:-.3pt}
 .rl{font:800 15pt/18pt 'Nunito Sans';margin:1pt 0 4pt}
 ul.how{list-style:none;margin-top:4pt}ul.how li{padding-left:12pt;position:relative;margin-top:1.5pt}ul.how li:before{content:"";position:absolute;left:1pt;top:5.4pt;width:4.4pt;height:4.4pt;border-radius:50%;background:#000}
 .menu{display:grid;grid-template-columns:1fr 1fr;gap:3pt 8pt;margin-top:5pt;font:600 11pt/13pt 'Nunito Sans'}
-.bx{display:inline-block;width:10pt;height:10pt;border:1.25pt solid #000;border-radius:2pt;margin-right:6pt;vertical-align:-1.2pt;flex:none}
+.bx{display:inline-block;width:10pt;height:10pt;border:1.5pt solid #000;border-radius:2pt;margin-right:6pt;vertical-align:-1.2pt;flex:none}
 .hr{border-top:1.5pt solid #000;margin:9pt 0 7pt}
 .mv{font:900 16pt/18pt 'Nunito Sans';margin:1pt 0 2pt}
 .tags{font:600 10pt/13pt 'Nunito Sans'}.tags b{font-weight:800}
@@ -52,7 +52,7 @@ ol.st{list-style:none}ol.st li{padding-left:18pt;position:relative;margin-top:2p
 .quip{font-style:italic;text-align:center;margin-bottom:3pt}
 .ft{font:700 9.5pt/12pt 'Nunito Sans';text-align:center;height:12pt;padding:0 24pt}
 ol.clues{align-self:stretch;margin:6pt 0 0 15pt}ol.clues li{padding-left:3pt;font-size:11pt;line-height:14.6pt}
-table.ans{border-collapse:collapse;align-self:stretch;margin-top:9pt;font:400 11pt/14pt 'Nunito Sans'}table.ans td,table.ans th{border:1pt solid #000;height:18pt;padding:0 6pt;text-align:left}table.ans tr>*:first-child{width:60pt}
+table.ans{border-collapse:collapse;align-self:stretch;margin-top:9pt;font:400 11pt/14pt 'Nunito Sans'}table.ans td,table.ans th{border:1.5pt solid #000;height:18pt;padding:0 6pt;text-align:left}table.ans tr>*:first-child{width:60pt}
 .ck{display:grid;grid-template-columns:1fr 1fr;gap:7pt 8pt;margin-top:10pt;font:700 12pt/18pt 'Nunito Sans'}.ck div{display:flex;align-items:center}.ck .bx{width:18pt;height:18pt;border-width:1.75pt;border-radius:3pt;margin-right:7pt}
 .row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:9pt;font:600 10.5pt/13pt 'Nunito Sans'}
 .cheer{font:900 14pt/17pt 'Nunito Sans';text-align:center;margin:5pt 0 0}
@@ -157,7 +157,7 @@ def front():
     p3 = f"<h1>{esc(WELCOME_TITLE)}</h1><p style='margin-top:8pt'>{esc(WELCOME[0])}</p><p>{esc(WELCOME[1])}</p>{parts}<div class='dose' style='margin-top:12pt'>{WELCOME_NEED[0]}: {esc(WELCOME_NEED[1][0].lower() + WELCOME_NEED[1][1:])}</div>" + "".join(f'<p style="margin-top:9pt"><b class="ns" style="font-weight:800">{esc(a)}</b> {esc(t)}</p>' for a, t in WELCOME_RULES) + f'<div class="hr" style="margin-top:14pt"></div><p>{esc(WELCOME_CARE)}</p>'
     def blk(t, s, o, cols=2): return f'<div style="margin-top:13pt"><div class="mv" style="font-size:14pt">{esc(t)}</div><div>{q(s)}</div><div class="menu" style="grid-template-columns:repeat({cols},1fr);gap:5pt 8pt;margin-top:6pt">' + "".join(f'<div><span class="bx"></span>{esc(i)}</div>' for i in o) + "</div></div>"
     p4 = f'<h1>{esc(START_TITLE)}</h1><p style="margin-top:5pt">{esc(START_INTRO)}</p>' + "".join(blk(*s) for s in START) + f'<div style="margin-top:14pt"><div class="mv" style="font-size:14pt">{START_BASE[0]}</div><div>{q(START_BASE[1])}</div><div class="dose" style="margin-top:8pt;padding:9pt;font-size:13pt">{START_BASE[2]}</div></div><p style="margin-top:14pt;text-align:center;font-style:italic">{START_END}</p>'
-    p5 = f'<h1>{SWAP_TITLE}</h1><p style="margin:5pt 0 6pt">{esc(SWAP_INTRO)}</p>' + "".join(f'<div class="ns" style="display:flex;align-items:center;font-weight:600;font-size:12pt;line-height:14pt;height:24pt;border-bottom:1pt solid #000"><span class="bx" style="width:12pt;height:12pt"></span>{esc(s)}</div>' for s in SWAPS)
+    p5 = f'<h1>{SWAP_TITLE}</h1><p style="margin:5pt 0 6pt">{esc(SWAP_INTRO)}</p>' + "".join(f'<div class="ns" style="display:flex;align-items:center;font-weight:600;font-size:12pt;line-height:14pt;height:24pt;border-bottom:1.5pt solid #000"><span class="bx" style="width:12pt;height:12pt"></span>{esc(s)}</div>' for s in SWAPS)
     return [page(1, p1, False), page(2, p2), page(3, p3), page(4, p4), page(5, p5)]
 
 

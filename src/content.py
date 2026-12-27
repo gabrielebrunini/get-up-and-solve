@@ -188,7 +188,7 @@ DAYS = {
      "Stand next to a wall if your balance is shaky.",
      "Picture Grid 2", "The numbers show how many squares to shade in a row, in order. Leave a gap between groups.",
      "Hint: it ignores you on purpose.", "Halfway. The view is good from here.",
-     "Cures for Boredom", Q_SCR),
+     "Better Than Bored", Q_SCR),
 16: D("Your phone does not go into the bathroom today.",
      "You know why this rule is here. We do not need to discuss it.",
      ["Leave the phone in its home before you go.", "Put a paper book or a puzzle in there instead."],
@@ -258,7 +258,7 @@ DAYS = {
 22: D("Choose one place at home where phones no longer go.",
      "A rule you must remember is work. A place with no phones just becomes how the house is.",
      ["Pick one: the table, the bed, the couch or the bath.", "Tell the people you live with. Pets may be exempt."],
-     "Counter Plank", "Living room", "Steady", "stomach, shoulders and back",
+     "Counter Plank", "Kitchen", "Steady", "stomach, shoulders and back",
      ["Put your hands on a kitchen counter, shoulder-width apart.", "Walk your feet back.", "Hold one straight line from head to heels. Breathe."],
      "Hold 20 seconds. Rest 20 seconds. Do 6.", "6*(20+20)",
      "Use a wall instead.", "Hold for 30 seconds and rest for 15.",
@@ -344,7 +344,7 @@ DAYS = {
      "The hardest code in the book. Tea helps.", "Dress rehearsal went well.",
      "Suns and Moons", Q_BIN),
 30: D("Finish the book, then put your three rules into tomorrow.",
-     "Day 31 has no page of its own rules, because by now you have yours. That was the plan all along.",
+     "Nobody has printed a rule for Day 31. By now you have your own. That was the plan all along.",
      ["Take your victory walk first. Paperwork second.", "Then turn to page 99 and tick what you are keeping."],
      "Five-Minute Victory Walk", "Outdoors", "Gentle", "the whole body and the occasion",
      ["Leave the phone behind. Walk at a pace you enjoy.", "Halfway, stop and look up at something tall.", "At the end, raise both arms. You earned it."],
@@ -374,7 +374,7 @@ SAFETY = [
 
 WELCOME_TITLE = "Welcome. Put It Down."
 WELCOME = [
-    "You already know you scroll too much. This book will not explain it to you again. It gives you something else to do.",
+    "Maybe you bought this book. Maybe someone handed it to you with a look. Either way, nobody here will lecture you about your phone. You get something else to do instead.",
     "Each day has three short parts:",
 ]
 WELCOME_PARTS = [
@@ -382,9 +382,10 @@ WELCOME_PARTS = [
     ("B", "One Brain Break", "A puzzle or drawing for the hour when you would normally scroll."),
     ("C", "One minute to check in", "Tick four boxes, then try a Quick Break puzzle if you want more."),
 ]
-WELCOME_NEED = ("You need", "A pencil, a sturdy chair, a wall and something that tells time.")
+WELCOME_NEED = ("You need", "A pencil, a sturdy chair, a wall and something that tells time. Counting in your head works too.")
 WELCOME_RULES = [
-    ("Any order works.", "Move in the morning and puzzle at night, or do it all at once."),
+    ("Before Day 1,", "pick a 30-minute phone-free window on page 4. You tick it off every day."),
+    ("Short on time?", "A full day takes about 10 to 20 minutes, in any order. In a rush, do the move and the Quick Break."),
     ("Missed a day?", "Resume at today, not at the start. There are no dates in this book, so nobody can prove anything."),
     ("Stuck?", "Answers start on page 96. Looking is not cheating. It is research."),
     ("Too easy or too hard?", "Every move has an easier and a harder version. More stars mean a tougher puzzle."),
