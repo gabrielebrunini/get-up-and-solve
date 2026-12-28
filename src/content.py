@@ -93,7 +93,7 @@ DAYS = {
 6: D("Look up while you wait",
      "The next time you have to wait, keep your phone in your pocket.",
      "Many quick checks start in a line, in an elevator or beside the kettle. Most of them are habit, not need.",
-     ["Choose one wait: the bus, the coffee line or the microwave.", "Look around and find three things you had not noticed before."],
+     ["Choose one wait: the bus, the Starbucks line or the microwave.", "Look around and find three things you had not noticed before."],
      "Five-Minute Phone-Free Walk", "Outdoors", "Easy", "legs, lungs and mood",
      ["Leave your phone at home, or keep it in a closed pocket.", "Walk at a brisk pace and let your arms swing.", "Look up and find one thing you have never noticed before."],
      "Walk for 2 to 3 minutes, then turn around and walk back. 5 minutes in total.", "300",

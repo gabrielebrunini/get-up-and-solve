@@ -501,7 +501,7 @@ DAY 06 | WEEK 1: NOTICE
 
 **Why it helps.** Many quick checks start in a line, in an elevator or beside the kettle. Most of them are habit, not need.
 
-- Choose one wait: the bus, the coffee line or the microwave.
+- Choose one wait: the bus, the Starbucks line or the microwave.
 - Look around and find three things you had not noticed before.
 
 **5-minute movement break: Five-Minute Phone-Free Walk**

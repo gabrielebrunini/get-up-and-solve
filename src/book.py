@@ -150,7 +150,7 @@ def page_c(d):
 
 def title_art():
     """The cover scene, drawn in black and white: a person puts the phone down and gets up."""
-    ink = dict(skin="#fff", dark="#fff", shirt="#fff", shirt2="#fff", shorts="#fff", shorts2="#fff", shoe="#000", hairc="#000", prop="#000", line=1.2, ink="#000")
+    ink = dict(skin="#fff", dark="#fff", shirt="#fff", shirt2="#fff", shorts="#fff", shorts2="#fff", shoe="#000", hairc="#000", prop="#fff", phone="#000", screen="#fff", line=1.2, ink="#000")
     k = 1.28; fl = 168
     figs = [(28, flatfig.scrolling()), (108, flatfig.rising()), (196, flatfig.reaching()), (268, flatfig.walking())]
     body = "".join(f'<g transform="translate({x:.1f} {fl:.1f}) scale({k:.3f})">{flatfig.paint(sc, k=k, **ink)}</g>' for x, sc in figs)
