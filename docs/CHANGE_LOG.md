@@ -116,7 +116,7 @@ Page numbers in older entries refer to the 100- and 102-page versions.
 | Page 55 | The ponytail is gathered at the back of the head and falls in a taper |
 | Page 73 | Table plank, on a sturdy table |
 | Page 10 | The plate is centered and full size, with the fork on the left and the knife on the right |
-| Page 13 | Figure 3 uses the same doorway and arm position as figure 2. The right foot steps forward, and an arrow shows that step |
+| Page 13 | Figure 3 keeps the same doorway and arms as figure 2. The right leg and foot step forward onto the nearer floor, and an arrow shows that step |
 | Page 34 | The bed is drawn at full size, and the phone charges across the room on its cable |
 | Page 58 | The figure has short hair |
 | Page 64 | The plate is centered and full size, with the fork on the left and the knife on the right |

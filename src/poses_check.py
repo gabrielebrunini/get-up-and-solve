@@ -11,7 +11,10 @@ def problems():
         for i, s in enumerate(scenes, 1):
             y = [sh.geom.bounds[1] for sh in s.shapes if sh.role == "shoe"]
             if d in BUST or not y: continue
-            if min(y) < -.15: bad.append((d, i, "shoe below the floor", round(min(y), 2)))
+            # Day 2 figure 3 steps one foot forward, so that shoe rests on the nearer floor in front of the threshold.
+            floor_limit = -12.4 if (d, i) == (2, 3) else -.15
+            if min(y) < floor_limit: bad.append((d, i, "shoe below the floor", round(min(y), 2)))
+            if (d, i) == (2, 3) and min(y) > -8: bad.append((d, i, "front foot is not forward", round(min(y), 2)))
             low = min(sh.geom.bounds[1] for sh in s.shapes if sh.geom is not None and sh.role)
             if low > .4 and d not in (9, 11, 19): bad.append((d, i, "figure floats", round(low, 2)))
     rig.WARN.clear(); return bad

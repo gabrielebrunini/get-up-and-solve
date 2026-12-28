@@ -50,14 +50,22 @@ def d2_():
     hair = "bun"; out = []
     s = new(); door(s); Front(hip=(0, HY), hair=hair).draw(s); floor(s, -40, 40); out.append(s)
     s = new(); door(s); Front(hip=(0, HY), hair=hair, hand="flat", armR=(-4, 84, 88), armL=(184, 96, 92)).draw(s); floor(s, -40, 40); out.append(s)
-    # same doorway and arm position as figure 2; the right foot steps forward
-    s = new(); door(s)
-    Front(hip=(0, HY), hair=hair, hand="flat", armR=(-4, 84, 88), armL=(184, 96, 92), legR=dict(to=(8.6, AY), bend=1), legL=(-92, -90)).draw(s)
+    # same doorway and arms as figure 2; the right leg and foot step forward onto the nearer floor
+    drop = 12.0; foot_x = 7.4; hp = (4.4, HY)
+    ankle = (foot_x, AY - drop)
+    scale = (dist(hp, ankle) + 0.35) / (L["thigh"] + L["shin"])
+    a1, a2 = ik(hp, ankle, L["thigh"] * scale, L["shin"] * scale, bend=1)
+    s = new(); door(s); floor(s, -40, 40)
+    Front(hip=(0, HY), hair=hair, hand="flat", armR=(-4, 84, 88), armL=(184, 96, 92), legR=(a1, a2, 1.5, scale, scale), legL=(-92, -90)).draw(s)
     s.shapes = [sh for sh in s.shapes if not (sh.role == "shoe" and sh.geom.bounds[0] > 0)]
-    shoe = affinity.scale(shoe_front((8.6, AY), 1.4), 1.28, 1.23, origin=(8.6, 0.0))
-    s.poly(affinity.translate(shoe, 0, -shoe.bounds[1]), fill="#000", w=.7, role="shoe")
-    floor(s, -40, 40); arrow(s, [(17.6, 16.5), (17.6, 6.2)]); out.append(s)
-    return out, (-34, -2, 36, 122)
+    kn = add(hp, d2(a1, L["thigh"] * scale)); an = add(kn, d2(a2, L["shin"] * scale))
+    shoe = affinity.scale(shoe_front(an, 1.5), 1.30, 1.30, origin=an)
+    shoe = affinity.translate(shoe, 0, -drop - shoe.bounds[1])
+    s.poly(shoe, fill="#000", w=.7, role="shoe")
+    near = shoe.bounds[1]
+    s.line([(-31, 0), (-33.5, near)], w=1.0); s.line([(31, 0), (33.5, near)], w=1.0); floor(s, -33.5, 34, near)
+    arrow(s, [(17.4, 8.0), (17.4, near + 4.2)]); out.append(s)
+    return out, (-34, near - 3.2, 36, 122)
 
 
 def d3():
