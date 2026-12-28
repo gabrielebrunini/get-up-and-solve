@@ -3,6 +3,7 @@
 Contact rules: shoes rest on y=0 through flat(), heel_up() and heel_strike(); hands are aimed at the chair,
 wall or counter they hold; lying figures keep shoulders and head on the mat. poses_check.py tests all of it.
 """
+from puzzles import spline
 from rig import *
 
 HY = AY + 46.9   # hip height, standing, legs just short of locked
@@ -77,38 +78,55 @@ def d3():
     return out, (-25, -2, 43, 86)
 
 
-def fist(s, wr, a):
-    """Closed hand seen from the back of the hand, thumb on top."""
-    P = lambda x, y: add(wr, add(d2(a, x), d2(a + 90, y)))
-    s.poly(smooth(unary_union([capsule(wr, P(2.4, 0), 1.9, 2.7), Polygon([P(1.8, -2.6), P(6.4, -2.5), P(6.4, 2.1), P(1.8, 2.4)]).buffer(.9)]), .5), role="skin")
-    for y in (-1.6, -.35, .9): s.line([P(5.0, y), P(7.2, y)], w=.8)
-    s.poly(smooth(unary_union([capsule(P(1.4, 2.2), P(3.6, 3.6), 1.1, 1.15), capsule(P(3.6, 3.6), P(6.4, 3.1), 1.15, .95)]), .2), w=.9, role="skin")
+def hand_frame(wr, a, k):
+    """Point x along the hand and y toward the thumb, k times life size."""
+    return lambda x, y: add(wr, add(d2(a, x * k), d2(a + 90, y * k)))
 
 
-def hand_open(s, wr, a):
-    """Open hand seen from the back, fingers spread, thumb on top."""
-    P = lambda x, y: add(wr, add(d2(a, x), d2(a + 90, y))); g = [capsule(wr, P(1.6, 0), 1.9, 2.5), Polygon([P(1.2, -2.3), P(5.6, -3.0), P(6.2, 2.7), P(1.8, 2.5)]).buffer(.6)]
-    for y, off, ln in ((2.5, 20, 5.6), (.85, 6, 6.4), (-.9, -8, 6.0), (-2.6, -24, 4.7)):
-        b = P(5.4, y); g.append(capsule(b, add(b, d2(a + off, ln)), 1.05, .9))
-    b = P(1.8, 1.9); g.append(capsule(b, add(b, d2(a + 62, 5.6)), 1.3, .95)); s.poly(fillet(unary_union(g), .35), role="skin")
+def arm_with_hand(s, body, sh, a1, a2, hand, r=.8):
+    """Arm and hand as one outline, so no line crosses the wrist. r rounds the inside corners."""
+    g, *_ = arm_geom(sh, a1, a2, kind="none")
+    sleeved_arm(s, fillet(unary_union([g, hand]), r), sh, add(sh, d2(a1, L["upper"])), .5, 4.1, body.tee)
 
 
 def d4():
     hair = "bob"; out = []
-    b = dict(hip=(0, HY), leg="none", hair=hair, neck=88, head=90)
-    s = new(); f = Side(arm=(-24, 4), arm2="none", hand="none", **b).draw(s); fist(s, f.wr, 4); out.append(s)
-    s = new(); f = Side(arm=(-24, 4), arm2="none", hand="none", **b).draw(s); hand_open(s, f.wr, 4); arrow(s, [add(f.wr, (13, 9)), add(f.wr, (20, 15))]); arrow(s, [add(f.wr, (13, -7)), add(f.wr, (20, -13))]); out.append(s)
-    # near arm straight with the fingers up; the far hand comes from behind and folds over the fingertips
-    s = new(); sh = Side(**b).sh; el = add(sh, d2(-12, 17.5)); wr = add(el, d2(-4, 15)); tip = add(wr, d2(102, 8.6))
-    far = Side(arm=dict(to=add(tip, (-6.5, 3.4)), bend=-1, end=-6, hand="none"), arm2="none", **b); g, e2, w2, _ = far._arm(far.p["arm"], "none"); s.poly(g, role="skin", far=True)
-    s.poly(smooth(unary_union([capsule(w2, add(w2, (3.4, .5)), 1.9, 2.4), capsule(add(w2, (3.4, .5)), add(w2, (8.0, .4)), 2.4, 1.7)]), .3), role="skin", far=True)
-    near = Side(arm="none", arm2="none", **b).draw(s)
-    g, *_ = arm_geom(sh, -12, -4, 102, kind="none"); hand = unary_union([capsule(wr, add(wr, d2(96, 3.6)), 2.1, 2.0), capsule(add(wr, d2(96, 3.6)), tip, 1.95, 1.25)])
-    sleeved_arm(s, fillet(unary_union([g, hand]), .8), sh, el, .5, 4.1, near.tee)
-    # fingers of the far hand wrap to the palm side
-    q = add(w2, (8.0, .4)); s.poly(smooth(unary_union([capsule(q, add(q, (1.6, -.6)), 1.7, 1.5), capsule(add(q, (1.6, -.6)), add(q, (1.5, -4.4)), 1.5, 1.15)]), .3), role="skin")
-    arc_arrow(s, add(wr, (-2, 0)), 20, 42, 74); out.append(s)
-    return out, (-12, 47, 58, 107)
+    b = dict(hip=(0, HY), leg="none", hair=hair, neck=88, head=90, arm="none", arm2="none")
+    sh = Side(**b).sh; wr = arm_geom(sh, -24, 4, kind="none")[2]; P = hand_frame(wr, 4, 1.5)
+    line = lambda F, pts, w=.8: s.line([F(*q) for q in pts], w=w)
+
+    # soft fist seen from the thumb side: thumb resting over the curled fingers
+    s = new(); body = Side(**b).draw(s)
+    arm_with_hand(s, body, sh, -24, 4, soft([P(*q) for q in [(-1.0, 1.25), (.8, 1.7), (2.6, 2.8), (4.8, 3.2), (6.8, 2.8), (8.0, 1.6), (8.3, .2), (7.8, -.6), (8.2, -1.5), (7.3, -2.1), (7.3, -2.9), (6.0, -3.4), (3.6, -3.2), (1.4, -2.2), (-1.0, -1.25)]], tight=.35), r=.3)
+    s.line(spline([P(*q) for q in [(1.8, 1.1), (3.6, .1), (5.4, -.2), (6.6, .2), (7.1, 1.1), (6.8, 2.0)]]), w=.8)
+    line(P, [(7.8, -.6), (5.6, -.9)]); line(P, [(7.3, -2.1), (5.5, -2.1)])
+    out.append(s)
+
+    # open hand, fingers spread
+    s = new(); body = Side(**b).draw(s)
+    g = [soft([P(*q) for q in [(-1.0, 1.25), (1.6, 2.0), (3.8, 2.2), (4.4, .2), (3.7, -2.1), (1.6, -2.2), (-1.0, -1.25)]], tight=.3)]
+    for base, tilt, length in (((3.8, 1.5), 33, 6.8), ((4.2, .5), 10, 7.8), ((4.1, -.6), -13, 7.4), ((3.4, -1.5), -37, 6.2)):
+        q = P(*base); g.append(capsule(q, add(q, d2(4 + tilt, length)), 1.15, .9))
+    q = P(1.0, 1.1); m = add(q, d2(66, 4.6)); g += [capsule(q, m, 2.0, 1.3), capsule(m, add(m, d2(54, 3.8)), 1.3, 1.0)]
+    arm_with_hand(s, body, sh, -24, 4, unary_union(g), r=.3)
+    for p, q in (((14.5, 9.5), (20, 14.5)), ((14.5, -8.5), (20, -13.5))):
+        arrow(s, [add(wr, p), add(wr, q)])
+    out.append(s)
+
+    # fingers up, pulled back: the stretched arm is on the far side here, so the helping hand is seen whole
+    s = new(); wr = add(add(sh, d2(-6, L["upper"])), d2(-2, L["fore"])); H = hand_frame(wr, 104, 1.4)
+    palm = soft([H(*q) for q in [(.2, 1.1), (2.4, 1.6), (6.0, 1.6), (8.2, 1.4), (8.4, -.4), (8.2, -2.4), (4.0, -2.4), (1.4, -2.3), (-.2, -1.4)]], tight=.25)
+    palm = unary_union([palm] + [capsule(H(7.0, y), H(tip, y), 1.15, 1.05) for y, tip in ((.8, 10.8), (-.55, 12.0), (-1.9, 11.4))])
+    g, *_ = arm_geom(sh, -6, -2, 104, kind="none")
+    sleeved_arm(s, fillet(unary_union([g, palm]), .35), sh, add(sh, d2(-6, L["upper"])), .5, 4.1, Polygon(), behind=True)
+    line(H, [(10.9, .12), (7.6, .12)]); line(H, [(11.6, -1.22), (7.6, -1.22)])
+    body = Side(**b).draw(s)
+    a1, a2 = ik(sh, add(H(4.6, 0), (-7.4, -1.6)), L["upper"], L["fore"], -1)
+    G = hand_frame(arm_geom(sh, a1, a2, kind="none")[2], 8, 1.2)
+    arm_with_hand(s, body, sh, a1, a2, soft([G(*q) for q in [(-1.0, 1.4), (1.6, 2.2), (4.0, 2.7), (7.6, 2.8), (8.8, 2.0), (8.6, 1.0), (7.9, .6), (9.3, .1), (9.4, -.9), (8.2, -1.4), (8.9, -1.9), (8.6, -3.0), (7.2, -3.2), (4.0, -2.9), (1.6, -2.2), (-1.0, -1.4)]], tight=.3), r=.3)
+    line(G, [(7.9, .6), (4.8, .7)]); line(G, [(8.2, -1.4), (5.0, -1.3)])
+    arc_arrow(s, add(wr, (-2, 0)), 23, 48, 76); out.append(s)
+    return out, (-10, 49, 54, 105)
 
 
 def long_stretch(s, x, hair):
@@ -121,7 +139,7 @@ def long_stretch(s, x, hair):
 def d5():
     hair = "pony"; out = []
     s = new(); chair(s, 17); Side(hip=(0, HY), arm=hold(17), hair=hair, **stand()).draw(s); floor(s, -16, 44); out.append(s)
-    s = new(); chair(s, 33); Side(hip=(-12, 49.8), torso=52, neck=48, head=48, arm=hold(33), leg=flat(-13), leg2=flat(-9), hair=hair).draw(s); floor(s, -28, 58); arrow(s, [(-22, 5), (-35, 5)]); out.append(s)
+    s = new(); chair(s, 33); Side(hip=(-12, 49.8), torso=52, neck=48, head=48, arm=hold(33), leg=flat(-13), leg2=flat(-12.2), hair=hair).draw(s); floor(s, -28, 58); arrow(s, [(-22, 5), (-35, 5)]); out.append(s)
     s = new(); hx = long_stretch(s, 24, hair); out.append(s)
     return out, [(-38, -2, 66, 107), (-37, -2, 67, 107), (hx - 14, -2, hx + 90, 107)]
 

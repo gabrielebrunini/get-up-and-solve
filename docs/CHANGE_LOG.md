@@ -137,3 +137,5 @@ Page numbers in older entries refer to the 100- and 102-page versions.
 | Page 67 | In figure 3, the head of the ankle circle arrow follows the line and points right |
 | Page 53 | Redrew the Day 15 picture grid: a sitting cat with pointed ears, eyes, a nose and a curled tail. Still one solution with no guessing; clues and answer page updated |
 | Page 79 | In figure 3, the visible hand now sits inside the other arm, so its outline is complete |
+| Pages 22, 34 and 37 | Removed the small piece of the far leg that stuck out above the shoe. The same fix clears it from two figures on the cover |
+| Page 19 | Redrew all three hands: a soft fist with the thumb over the fingers, a spread hand with five separate fingers, and raised fingers held by the other hand |

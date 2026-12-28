@@ -362,7 +362,9 @@ class Side:
         arm2 = p["arm2"] if p["arm2"] is not None else p["arm"]
         first = len(s.shapes)
         if arm2 != "none": self.el2, self.wr2, self.tip2 = self._draw_arm(s, arm2, True, p["hand2"] or p["hand"])
+        legs = len(s.shapes)
         if p["leg2"] not in (None, "none"): self.kn2, self.an2 = self._draw_leg(s, p["leg2"], True)
+        legs = range(legs, len(s.shapes))
         s.poly(capsule(add(top, d2(self.torso, -3)), add(self.neck_top, d2(self.head, 2.5)), *self.neck_w), role="skin")
         if p["leg"] != "none":
             n0 = len(s.shapes); self.kn, self.an = self._draw_leg(s, p["leg"], False)
@@ -373,7 +375,7 @@ class Side:
         head_side(s, self.neck_top, self.head, self.hair)
         head = unary_union([q.geom for q in s.shapes[n0:] if q.role in ("skin", "hair")])
         if p["arm"] != "none": self.el, self.wr, self.tip = self._draw_arm(s, p["arm"], False, p["hand"], head)
-        trim_slivers(s, first)
+        trim_slivers(s, first, legs)
         return self
 
 
@@ -388,7 +390,7 @@ def _edge_lines(geom):
     return out
 
 
-def trim_slivers(s, start=0):
+def trim_slivers(s, start=0, legs=range(0)):
     """Cut away slivers and buds of a far limb that would print as black blobs beside the body."""
     for i in range(start, len(s.shapes)):
         sh = s.shapes[i]
@@ -400,6 +402,20 @@ def trim_slivers(s, start=0):
         thin = seen.difference(seen.buffer(-d, 16).buffer(d * 1.05, 16))
         if thin.area > .05:
             sh.geom = sh.geom.difference(thin.buffer(.03))
+    drop_stray_pieces(s, legs)
+
+
+def drop_stray_pieces(s, legs, half_width=1.6):
+    """Remove each visible piece of the far leg that is too narrow to read as a leg behind the near one."""
+    limb = [s.shapes[i] for i in legs if s.shapes[i].role != "shoe"]
+    if not limb:
+        return
+    cover = [q.geom for q in s.shapes[legs.start:] if q.geom is not None and (not q.far or q.role == "shoe")]
+    seen = unary_union([q.geom for q in limb]).difference(unary_union(cover))
+    for part in getattr(seen, "geoms", [seen]):
+        if part.buffer(-half_width).is_empty:
+            for q in limb:
+                q.geom = q.geom.difference(part.buffer(.03))
 
 
 def sleeved_arm(s, skin, sh, el, t, r, torso, far=False, behind=False, profile=True, head=None, in_front=None):
