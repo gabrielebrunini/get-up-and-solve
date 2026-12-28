@@ -183,7 +183,7 @@ DAYS = {
      "Walk 1 minute easy, then 60 steps brisk. Do 3 rounds, then finish with 30 easy seconds.", "3*(60+30)+30",
      "Keep the whole walk easy.", "Walk briskly for 90 steps instead of 60.",
      "Wear shoes that fit well, and slow down at crossings.",
-     "Who Goes There?", "Each dot shows a small math problem. Solve them, then join the answers in order from 1 to 61. At a dot with a ring, lift your pencil and continue from the next answer. Some dots have two problems.",
+     "Who Goes There?", "Join the dots in order from 1 to 61. At a dot with a ring, lift your pencil and continue from the next number. Some dots have two numbers.",
      "When you are done, give it an eye.", "You took a real lunch break.",
      "Suns and Moons", Q_BIN),
 14: D("Stand up to scroll",
@@ -286,11 +286,11 @@ DAYS = {
      "Choose one place at home where you will no longer use your phone.",
      "A rule is easy to forget. A place reminds you of it every time you sit down there.",
      ["Pick one: the table, the bed, the couch or the bathtub.", "Tell the people you live with, and ask them to join you."],
-     "Counter Plank", "Kitchen", "Hard", "stomach, shoulders and back",
-     ["Put your hands on a kitchen counter, shoulder-width apart.", "Walk your feet back and rise onto your toes.", "Hold your body in one straight line, from head to heels. Breathe."],
+     "Table Plank", "Living room", "Hard", "stomach, shoulders and back",
+     ["Put your hands on a sturdy table, shoulder-width apart.", "Walk your feet back and rise onto your toes.", "Hold your body in one straight line, from head to heels. Breathe."],
      "Hold for 30 seconds. Rest 15 seconds. Do 6.", "6*(30+15)",
      "Put your hands on a wall instead.", "Halfway through each hold, lift one foot an inch.",
-     "Use a fixed counter, not a table. If your hips sag, step closer.",
+     "Use a sturdy table that will not slide. Push it against a wall if you can. If your hips sag, step closer.",
      "Picture Grid 3", I_GRID,
      "Hint: birds live in it, and it gives you shade.", "One place at home is now phone-free.",
      "Phone-Free Places", Q_VOW),
@@ -426,7 +426,7 @@ WELCOME_PARTS = [
     ("2", "One Brain Break", "A puzzle or a drawing to do when you would normally scroll."),
     ("3", "One minute to check in", "Four boxes to check, plus a short bonus puzzle called a Quick Break."),
 ]
-WELCOME_NEED = ("You need", "A pencil, an eraser, a sturdy chair, a wall, a doorway and a clock or timer.")
+WELCOME_NEED = ("You need", "A pencil, an eraser, a sturdy chair, a sturdy table, a wall, a doorway and a clock or timer.")
 WELCOME_RULES = [
     ("Before Day 1,", f"choose a 30-minute phone-free window on page {cfg.START}. You will try to keep it every day."),
     ("Short on time?", "Most days take 15 to 25 minutes in total, and you can split them up. On a busy day, do only the movement break and the Quick Break."),

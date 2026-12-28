@@ -51,10 +51,10 @@ def manuscript():
         pg(first_page(d) + 2, f"Day {d}, check-in"); add(" / ".join(CHECKS), "My urge to scroll today: 1 2 3 4 5 (1 = very weak, 5 = very strong). My energy today: low, okay, full", "Screen time: ____ h ____ m. Today in one word: ____")
         if d % 7 == 0: add(f"**Week {d // 7}.** Fill in a circle for each day you kept your window. (7 circles)")
         add(x["cheer"], f"**Quick Break: {x['qtitle']}** ({q['type']})", x["qinstr"].format(goal=GOALS.get(d, "")), f"Answer on page {solpage(d)}")
-    for n in range(cfg.SOLUTIONS, cfg.KEEPERS): pg(n, SOL_TITLE); add("Answers drawn from the puzzle data.")
     pg(cfg.KEEPERS, KEEP_TITLE); add(KEEP_INTRO, f"**{KEEP_PICK[0]}** {KEEP_PICK[1]}"); tick(KEEP_MENU); add(f"**{KEEP_MOVE[0]}** {KEEP_MOVE[1]}"); tick(KEEP_MOVES); add(f"**{KEEP_LINE[0]}** {KEEP_LINE[1]}. {KEEP_LINE[2]}: ____ h ____ m. {KEEP_LINE[3]}: ____ h ____ m", f"**{KEEP_WORTH[0]}**"); tick(KEEP_WORTH[1]); add(f"*{KEEP_END}*")
     pg(cfg.TRACKER, TRACK_TITLE); add(TRACK_INTRO, *[f"{t}: ____" for t in TRACK_RULES], "Thirty numbered boxes, each with three small boxes to check.", TRACK_END + "____")
     pg(cfg.CLOSING, CLOSE_TITLE); add(*CLOSE, f"**{CLOSE_SIGN}**", cfg.AUTHOR)
+    for n in range(cfg.SOLUTIONS, cfg.PAGES + 1): pg(n, SOL_TITLE); add("Answers drawn from the puzzle data.")
     open(f"{ROOT}/manuscript.md", "w").write("\n".join(o).replace("\n\n\n", "\n\n") + "\n"); print("manuscript.md", len(o))
 
 

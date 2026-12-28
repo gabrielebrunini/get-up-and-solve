@@ -4,7 +4,7 @@
 
 ## Automated checks
 
-Run on the finished PDFs by `src/qa.py`, December 27, 2026.
+Run on the finished PDFs by `src/qa.py`, December 28, 2026.
 
 | Check | Result | Detail |
 |---|---|---|
@@ -21,7 +21,7 @@ Run on the finished PDFs by `src/qa.py`, December 27, 2026.
 | Every answer reference points to the page that holds the answer | PASS | 57 references |
 | Contents lists all 30 days with the right page | PASS | 30 of 30 |
 | Contents lists the other sections with the right page | PASS | 10 of 10 |
-| Author name on the title, copyright and closing pages | PASS | Dr. Eugene Garcia |
+| Author name on the title, copyright and closing pages | PASS | Eugene Garcia |
 | Figures: joints bend the right way, hands reach, shoes rest on the floor | PASS | 90 drawings |
 | All 60 puzzle and drawing pages passed their independent check | PASS | 60 of 60 |
 | Every movement fits in five minutes | PASS | 249 to 300 seconds |
@@ -40,7 +40,7 @@ Run on the finished PDFs by `src/qa.py`, December 27, 2026.
 | Author name on the front cover and the spine | PASS |  |
 | Title page carries the same title and subtitle | PASS |  |
 | The old title is gone from the interior and cover | PASS |  |
-| Description under 4,000 characters with tags | PASS | 1962 |
+| Description under 4,000 characters with tags | PASS | 1978 |
 | Description claims clean | PASS | [] |
 | Seven keyword slots, 50 characters or fewer, no title words | PASS | [42, 40, 46, 44, 47, 46, 43] |
 | No word repeated across keyword slots | PASS | [] |
@@ -51,7 +51,7 @@ Layout was also checked in the browser before printing: no overflow, no overlaps
 
 | Item | Result |
 |---|---|
-| Every page makes sense alone | Yes. Day 7 mentions page 8 and Day 30 mentions page 104. Neither needs the facing page |
+| Every page makes sense alone | Yes. Day 7 mentions page 8 and Day 30 mentions page 100. Neither needs the facing page |
 | Each phone rule can be done in one day | Yes. Days 8, 11, 18, 22 and 25 change a setting or a habit that then stays, unless you undo it |
 | No journaling | One optional word a day, and titles for the Day 21 doodles |
 | Tone | One reading by me. Needs a human ear |
@@ -84,4 +84,4 @@ Layout was also checked in the browser before printing: no overflow, no overlaps
 6. **The safety text on page 2**, ideally by a lawyer.
 7. **A trademark search** for "get up and solve" on the USPTO site. ESPN holds a live mark for GET UP alone.
 8. **Category names** inside KDP.
-9. **The author name** on pages 1, 2 and 100, and in the copyright line.
+9. **The author name** on pages 1, 2 and 102, and in the copyright line.

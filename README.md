@@ -13,7 +13,7 @@ Source and print files for a 106-page, 6 x 9 in, black-and-white activity book f
 | `docs/listing.md` | Title, keywords, categories, description, price |
 | `docs/KDP_DISCLOSURE_NOTES.md` | Answers to KDP's AI questions |
 
-The author name is set in `src/config.py`. It prints on the front cover, the spine and pages 1, 2 and 106.
+The author name is set in `src/config.py`. It prints on the front cover, the spine and pages 1, 2 and 102.
 
 ## Everything else
 

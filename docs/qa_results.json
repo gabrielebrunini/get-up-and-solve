@@ -67,7 +67,7 @@
  {
   "check": "Author name on the title, copyright and closing pages",
   "result": "PASS",
-  "detail": "Dr. Eugene Garcia"
+  "detail": "Eugene Garcia"
  },
  {
   "check": "Figures: joints bend the right way, hands reach, shoes rest on the floor",
@@ -162,7 +162,7 @@
  {
   "check": "Description under 4,000 characters with tags",
   "result": "PASS",
-  "detail": "1962"
+  "detail": "1978"
  },
  {
   "check": "Description claims clean",

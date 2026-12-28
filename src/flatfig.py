@@ -6,14 +6,14 @@ from moves import HY, SH, flat, heel_strike, heel_up, march, stand, walk
 INK, CORAL, CREAM, TEAL, WHITE = "#1d1b1a", "#f2603f", "#fbf1df", "#0e5555", "#ffffff"
 
 
-def paint(s, skin="#c98a63", dark="#a86d49", shirt=CREAM, shirt2="#e6d7bd", shorts=TEAL, shorts2="#0a3f3f", shoe=INK, hairc=INK, prop=INK, line=1.15, k=1.0):
+def paint(s, skin="#c98a63", dark="#a86d49", shirt=CREAM, shirt2="#e6d7bd", shorts=TEAL, shorts2="#0a3f3f", shoe=INK, hairc=INK, prop=INK, line=1.15, k=1.0, ink=INK):
     """SVG for a scene in rig units, y down. Shapes are colored by their role; the far side is a shade darker."""
-    near = dict(skin=skin, shirt=shirt, shorts=shorts, shoe=shoe, hair=hairc, eye=INK); far = {**near, "skin": dark, "shirt": shirt2, "shorts": shorts2}; out = []
+    near = dict(skin=skin, shirt=shirt, shorts=shorts, shoe=shoe, hair=hairc, eye=ink); far = {**near, "skin": dark, "shirt": shirt2, "shorts": shorts2}; out = []
     for sh in s.shapes:
         if sh.geom is not None:
-            f = (far if sh.far else near).get(sh.role, prop); st = f'stroke="{INK}" stroke-width="{line / k:.3f}" stroke-linejoin="round"' if sh.stroke else 'stroke="none"'
+            f = (far if sh.far else near).get(sh.role, prop); st = f'stroke="{ink}" stroke-width="{line / k:.3f}" stroke-linejoin="round"' if sh.stroke else 'stroke="none"'
             out.append(f'<path d="{_path(sh.geom)}" fill="{f}" {st}/>')
-        else: out.append(f'<path d="M{"L".join(f"{x:.2f} {-y:.2f}" for x, y in sh.line)}" fill="none" stroke="{sh.ink if sh.ink != "#000" else INK}" stroke-width="{line * sh.w / k:.3f}" stroke-linecap="round" stroke-linejoin="round"/>')
+        else: out.append(f'<path d="M{"L".join(f"{x:.2f} {-y:.2f}" for x, y in sh.line)}" fill="none" stroke="{sh.ink if sh.ink != "#000" else ink}" stroke-width="{line * sh.w / k:.3f}" stroke-linecap="round" stroke-linejoin="round"/>')
     return "".join(out)
 
 

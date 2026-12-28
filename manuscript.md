@@ -9,11 +9,11 @@ Get Up and Solve
 
 The 30-Day Screen-Free Activity Book for Adults: 5-Minute Movement Breaks & Brain Puzzles
 
-Dr. Eugene Garcia
+Eugene Garcia
 
 ### Page 2: Copyright and safety
 
-Copyright © 2027 Dr. Eugene Garcia. All rights reserved.
+Copyright © 2027 Eugene Garcia. All rights reserved.
 
 No part of this book may be copied or shared without written permission from the author, except for short quotes in a review. You may copy pages for your own use at home.
 
@@ -56,7 +56,7 @@ You choose what to do and how far to go. The author and publisher are not respon
 | 19 | A phone-free dinner | Lying Heel Taps | 64 |
 | 20 | Call someone | Calf Raises and Ankle Circles | 67 |
 | 21 | One hour, no screens | March, Push and Stand | 70 |
-| 22 | A phone-free place | Counter Plank | 73 |
+| 22 | A phone-free place | Table Plank | 73 |
 | 23 | The ten-minute wait | Standing Knee to Elbow | 76 |
 | 24 | One social media slot | Side Bend and Torso Twist | 79 |
 | 25 | Delete unused apps | Supported Split Squat | 82 |
@@ -82,7 +82,7 @@ Each day has three pages:
 
 **3. One minute to check in.** Four boxes to check, plus a short bonus puzzle called a Quick Break.
 
-**You need:** A pencil, an eraser, a sturdy chair, a wall, a doorway and a clock or timer.
+**You need:** A pencil, an eraser, a sturdy chair, a sturdy table, a wall, a doorway and a clock or timer.
 
 **Before Day 1,** choose a 30-minute phone-free window on page 8. You will try to keep it every day.
 
@@ -90,7 +90,7 @@ Each day has three pages:
 
 **Missed a day?** Just continue with the next one. Nothing in this book is dated.
 
-**Stuck on a puzzle?** The answers start on page 100.
+**Stuck on a puzzle?** The answers start on page 103.
 
 **Too easy or too hard?** Every movement has an easier and a harder version. Puzzles with more stars are harder.
 
@@ -110,7 +110,7 @@ Start on any date and do the days in order. Here is the whole plan.
 
 **5. Check in.** In the evening, check the boxes and circle how you felt. If you want more, try the Quick Break.
 
-**6. Keep what works.** On Day 30, turn to page 104 and choose the three rules you will keep.
+**6. Keep what works.** On Day 30, turn to page 100 and choose the three rules you will keep.
 
 **Easy.** Gentle stretching or light movement.
 
@@ -255,7 +255,7 @@ Start at the arrow at the top. Find the only path through the phone to the arrow
 
 *Getting into a phone is easy. Getting out takes longer.*
 
-Answer on page 100
+Answer on page 103
 
 ### Page 12: Day 1, check-in
 
@@ -271,7 +271,7 @@ One phone-free meal done. Good start.
 
 Unscramble each word. Each one has only one answer.
 
-Answer on page 100
+Answer on page 103
 
 ### Page 13: Day 2, rule and movement
 
@@ -310,7 +310,7 @@ Find all 12 words. They can run in any direction, including backward.
 
 *None of these words will ever send you a notification.*
 
-Answer on page 100
+Answer on page 103
 
 ### Page 15: Day 2, check-in
 
@@ -326,7 +326,7 @@ Your phone is quieter now.
 
 Each brick is the sum of the two bricks below it. Fill in the empty bricks.
 
-Answer on page 100
+Answer on page 103
 
 ### Page 16: Day 3, rule and movement
 
@@ -365,7 +365,7 @@ Fill the grid so that every row, column and outlined box contains the numbers 1 
 
 *If two numbers could fit in a square, move on and come back later.*
 
-Answer on page 100
+Answer on page 103
 
 ### Page 18: Day 3, check-in
 
@@ -381,7 +381,7 @@ You started the day before your feed did.
 
 Only one line leads to the lamp. Which one? Trace it with your eyes first, then check with a pencil.
 
-Answer on page 100
+Answer on page 103
 
 ### Page 19: Day 4, rule and movement
 
@@ -420,7 +420,7 @@ Join only the multiples of 3, in order: 3, 6, 9 and so on. Skip all other number
 
 *The extra numbers are only there to distract you.*
 
-Answer on page 100
+Answer on page 103
 
 ### Page 21: Day 4, check-in
 
@@ -436,7 +436,7 @@ Your phone has its own place now.
 
 The vowels are missing. Put A, E, I, O and U back to complete each word.
 
-Answer on page 100
+Answer on page 103
 
 ### Page 22: Day 5, rule and movement
 
@@ -475,7 +475,7 @@ Each letter in this message stands for a different letter. Fill in the letters y
 
 *One-letter words are a good place to start.*
 
-Answer on page 100
+Answer on page 103
 
 ### Page 24: Day 5, check-in
 
@@ -491,7 +491,7 @@ Someone had your full attention today.
 
 Write 1 to 4 once in every row and column. Each arrow points to the smaller number.
 
-Answer on page 100
+Answer on page 103
 
 ### Page 25: Day 6, rule and movement
 
@@ -546,7 +546,7 @@ You looked up today.
 
 Put a sun or a moon in every empty square. Each row and column has three of each, and never three of the same in a row.
 
-Answer on page 100
+Answer on page 103
 
 ### Page 28: Day 7, rule and movement
 
@@ -585,7 +585,7 @@ Change one letter at a time to turn the top word into the bottom word. Each clue
 
 *Stuck? Try working up from the bottom word.*
 
-Answer on page 100
+Answer on page 103
 
 ### Page 30: Day 7, check-in
 
@@ -603,7 +603,7 @@ One week done. Great start.
 
 Only one line leads to the phone. Which one? Trace it with your eyes first, then check with a pencil.
 
-Answer on page 100
+Answer on page 103
 
 ### Page 31: Day 8, rule and movement
 
@@ -646,7 +646,7 @@ Example. The clue 2 1 means two shaded squares, a gap, then one shaded square.
 
 *Hint: you might fill it with coffee.*
 
-Answer on page 101
+Answer on page 104
 
 ### Page 33: Day 8, check-in
 
@@ -662,7 +662,7 @@ Your home screen is calmer today.
 
 Unscramble each word. Each one has only one answer.
 
-Answer on page 101
+Answer on page 104
 
 ### Page 34: Day 9, rule and movement
 
@@ -701,7 +701,7 @@ Start at the arrow at the top. Find the only path to the arrow at the bottom.
 
 *If you get stuck, try working backward from the exit.*
 
-Answer on page 101
+Answer on page 104
 
 ### Page 36: Day 9, check-in
 
@@ -717,7 +717,7 @@ Your phone sleeps across the room tonight.
 
 Each brick is the sum of the two bricks below it. Fill in the empty bricks.
 
-Answer on page 101
+Answer on page 104
 
 ### Page 37: Day 10, rule and movement
 
@@ -756,7 +756,7 @@ Find all 14 words. They run across, down and diagonally, but never backward.
 
 *Want a challenge? Set a timer for ten minutes.*
 
-Answer on page 101
+Answer on page 104
 
 ### Page 39: Day 10, check-in
 
@@ -772,7 +772,7 @@ You decided when to stop.
 
 Write 1 to 4 once in every row and column. Each arrow points to the smaller number.
 
-Answer on page 101
+Answer on page 104
 
 ### Page 40: Day 11, rule and movement
 
@@ -811,7 +811,7 @@ Fill the grid so that every row, column and outlined box contains the numbers 1 
 
 *You have fewer starting numbers than on Day 3.*
 
-Answer on page 101
+Answer on page 104
 
 ### Page 42: Day 11, check-in
 
@@ -827,7 +827,7 @@ A calmer screen for a calmer evening.
 
 The vowels are missing. Put A, E, I, O and U back to complete each word.
 
-Answer on page 101
+Answer on page 104
 
 ### Page 43: Day 12, rule and movement
 
@@ -866,7 +866,7 @@ Each letter in this message stands for a different letter. Fill in the letters y
 
 *Three-letter words are often THE, AND or YOU.*
 
-Answer on page 101
+Answer on page 104
 
 ### Page 45: Day 12, check-in
 
@@ -882,7 +882,7 @@ You had a whole hour to yourself.
 
 Only one line leads to the kite. Which one? Trace it with your eyes first, then check with a pencil.
 
-Answer on page 101
+Answer on page 104
 
 ### Page 46: Day 13, rule and movement
 
@@ -917,11 +917,11 @@ Illustration: `illustrations/svg/day13-*.svg`
 
 **Who Goes There?** (dots)
 
-Each dot shows a small math problem. Solve them, then join the answers in order from 1 to 61. At a dot with a ring, lift your pencil and continue from the next answer. Some dots have two problems.
+Join the dots in order from 1 to 61. At a dot with a ring, lift your pencil and continue from the next number. Some dots have two numbers.
 
 *When you are done, give it an eye.*
 
-Answer on page 101
+Answer on page 104
 
 ### Page 48: Day 13, check-in
 
@@ -937,7 +937,7 @@ You took a real lunch break.
 
 Put a sun or a moon in every empty square. Each row and column has three of each, and never three of the same in a row.
 
-Answer on page 101
+Answer on page 104
 
 ### Page 49: Day 14, rule and movement
 
@@ -976,7 +976,7 @@ Change one letter at a time to turn the top word into the bottom word. Each clue
 
 *The clues are in order, from top to bottom.*
 
-Answer on page 101
+Answer on page 104
 
 ### Page 51: Day 14, check-in
 
@@ -994,7 +994,7 @@ Two weeks done. You are almost halfway.
 
 Each brick is the sum of the two bricks below it. Fill in the empty bricks.
 
-Answer on page 101
+Answer on page 104
 
 ### Page 52: Day 15, rule and movement
 
@@ -1037,7 +1037,7 @@ Example. The clue 2 1 means two shaded squares, a gap, then one shaded square.
 
 *Hint: this animal comes when it wants to, not when you call.*
 
-Answer on page 102
+Answer on page 105
 
 ### Page 54: Day 15, check-in
 
@@ -1053,7 +1053,7 @@ You are halfway through the 30 days.
 
 Unscramble each word. Each one has only one answer.
 
-Answer on page 102
+Answer on page 105
 
 ### Page 55: Day 16, rule and movement
 
@@ -1092,7 +1092,7 @@ Work out where each person put their phone and what they did that evening. Use t
 
 *Clues 1 and 4 are a good place to start.*
 
-Answer on page 102
+Answer on page 105
 
 ### Page 57: Day 16, check-in
 
@@ -1108,7 +1108,7 @@ You saved yourself some time today.
 
 Only one line leads to the plug. Which one? Trace it with your eyes first, then check with a pencil.
 
-Answer on page 102
+Answer on page 105
 
 ### Page 58: Day 17, rule and movement
 
@@ -1147,7 +1147,7 @@ Find all 16 words. They can run in any direction, including backward.
 
 *This is one set of headlines you can finish.*
 
-Answer on page 102
+Answer on page 105
 
 ### Page 60: Day 17, check-in
 
@@ -1163,7 +1163,7 @@ You know the news, and that is enough.
 
 Put a sun or a moon in every empty square. Each row and column has three of each, and never three of the same in a row.
 
-Answer on page 102
+Answer on page 105
 
 ### Page 61: Day 18, rule and movement
 
@@ -1202,7 +1202,7 @@ Start at the arrow at the top. Find the only path to the arrow at the bottom.
 
 *This is the largest maze in the book. Take your time.*
 
-Answer on page 102
+Answer on page 105
 
 ### Page 63: Day 18, check-in
 
@@ -1218,7 +1218,7 @@ Your feed is a little friendlier now.
 
 The vowels are missing. Put A, E, I, O and U back to complete each word.
 
-Answer on page 102
+Answer on page 105
 
 ### Page 64: Day 19, rule and movement
 
@@ -1257,7 +1257,7 @@ Fill the grid so that every row, column and outlined box contains the numbers 1 
 
 *Start with the row, column or box that has the most numbers.*
 
-Answer on page 102
+Answer on page 105
 
 ### Page 66: Day 19, check-in
 
@@ -1273,7 +1273,7 @@ Dinner had your full attention.
 
 Unscramble each word. Each one has only one answer.
 
-Answer on page 102
+Answer on page 105
 
 ### Page 67: Day 20, rule and movement
 
@@ -1312,7 +1312,7 @@ Each letter in this message stands for a different letter. Fill in the letters y
 
 *Solve it, then follow its advice.*
 
-Answer on page 102
+Answer on page 105
 
 ### Page 69: Day 20, check-in
 
@@ -1328,7 +1328,7 @@ You heard a real voice today.
 
 Write 1 to 4 once in every row and column. Each arrow points to the smaller number.
 
-Answer on page 102
+Answer on page 105
 
 ### Page 70: Day 21, rule and movement
 
@@ -1385,7 +1385,7 @@ Three weeks done. Only nine days to go.
 
 Each brick is the sum of the two bricks below it. Fill in the empty bricks.
 
-Answer on page 102
+Answer on page 105
 
 ### Page 73: Day 22, rule and movement
 
@@ -1400,11 +1400,11 @@ This week, find out which rules you want to keep.
 - Pick one: the table, the bed, the couch or the bathtub.
 - Tell the people you live with, and ask them to join you.
 
-**5-minute movement break: Counter Plank**
+**5-minute movement break: Table Plank**
 
-Where: Kitchen. Level: Hard. Good for: stomach, shoulders and back
+Where: Living room. Level: Hard. Good for: stomach, shoulders and back
 
-1. Put your hands on a kitchen counter, shoulder-width apart.
+1. Put your hands on a sturdy table, shoulder-width apart.
 2. Walk your feet back and rise onto your toes.
 3. Hold your body in one straight line, from head to heels. Breathe.
 
@@ -1414,7 +1414,7 @@ Easier: Put your hands on a wall instead.
 
 Harder: Halfway through each hold, lift one foot an inch.
 
-Take care: Use a fixed counter, not a table. If your hips sag, step closer.
+Take care: Use a sturdy table that will not slide. Push it against a wall if you can. If your hips sag, step closer.
 
 Illustration: `illustrations/svg/day22-*.svg`
 
@@ -1428,7 +1428,7 @@ Example. The clue 2 1 means two shaded squares, a gap, then one shaded square.
 
 *Hint: birds live in it, and it gives you shade.*
 
-Answer on page 102
+Answer on page 105
 
 ### Page 75: Day 22, check-in
 
@@ -1444,7 +1444,7 @@ One place at home is now phone-free.
 
 The vowels are missing. Put A, E, I, O and U back to complete each word.
 
-Answer on page 102
+Answer on page 105
 
 ### Page 76: Day 23, rule and movement
 
@@ -1483,7 +1483,7 @@ Start at the arrow. Find the only path to the star in the middle.
 
 *This maze should take you about ten minutes.*
 
-Answer on page 103
+Answer on page 106
 
 ### Page 78: Day 23, check-in
 
@@ -1499,7 +1499,7 @@ You waited, and then you chose.
 
 Put a sun or a moon in every empty square. Each row and column has three of each, and never three of the same in a row.
 
-Answer on page 103
+Answer on page 106
 
 ### Page 79: Day 24, rule and movement
 
@@ -1538,7 +1538,7 @@ Change one letter at a time to turn the top word into the bottom word. Each clue
 
 *This time the words have five letters.*
 
-Answer on page 103
+Answer on page 106
 
 ### Page 81: Day 24, check-in
 
@@ -1554,7 +1554,7 @@ One visit was enough today.
 
 Write 1 to 4 once in every row and column. Each arrow points to the smaller number.
 
-Answer on page 103
+Answer on page 106
 
 ### Page 82: Day 25, rule and movement
 
@@ -1593,7 +1593,7 @@ Fill the grid so that every row, column and outlined box contains the numbers 1 
 
 *You have fewer starting numbers than on Day 19.*
 
-Answer on page 103
+Answer on page 106
 
 ### Page 84: Day 25, check-in
 
@@ -1609,7 +1609,7 @@ Your phone is a little simpler now.
 
 Unscramble each word. Each one has only one answer.
 
-Answer on page 103
+Answer on page 106
 
 ### Page 85: Day 26, rule and movement
 
@@ -1648,7 +1648,7 @@ Four people went for a walk at four different times. Work out when each one walk
 
 *This is the hardest logic puzzle in the book.*
 
-Answer on page 103
+Answer on page 106
 
 ### Page 87: Day 26, check-in
 
@@ -1664,7 +1664,7 @@ Four hours, and only what you needed.
 
 Only one line leads to the boat. Which one? Trace it with your eyes first, then check with a pencil.
 
-Answer on page 103
+Answer on page 106
 
 ### Page 88: Day 27, rule and movement
 
@@ -1719,7 +1719,7 @@ The first half hour was all yours.
 
 Each brick is the sum of the two bricks below it. Fill in the empty bricks.
 
-Answer on page 103
+Answer on page 106
 
 ### Page 91: Day 28, rule and movement
 
@@ -1766,7 +1766,7 @@ Find all 16 words. They can run in any direction. Then read the unused letters f
 
 *The message uses the first 28 letters. Ignore any letters after that.*
 
-Answer on page 103
+Answer on page 106
 
 ### Page 93: Day 28, check-in
 
@@ -1784,7 +1784,7 @@ You have your three rules.
 
 Write 1 to 4 once in every row and column. Each arrow points to the smaller number.
 
-Answer on page 103
+Answer on page 106
 
 ### Page 94: Day 29, rule and movement
 
@@ -1823,7 +1823,7 @@ Each letter in this message stands for a different letter. This time you get onl
 
 *This is the hardest code in the book.*
 
-Answer on page 103
+Answer on page 106
 
 ### Page 96: Day 29, check-in
 
@@ -1839,7 +1839,7 @@ One day to go.
 
 Put a sun or a moon in every empty square. Each row and column has three of each, and never three of the same in a row.
 
-Answer on page 103
+Answer on page 106
 
 ### Page 97: Day 30, rule and movement
 
@@ -1850,7 +1850,7 @@ DAY 30 | WEEK 4: KEEP
 **Why it helps.** There is no rule for Day 31. From tomorrow, you follow your own.
 
 - Take your victory walk first.
-- Then turn to page 104 and check off the rules you are keeping.
+- Then turn to page 100 and check off the rules you are keeping.
 
 **5-minute movement break: Five-Minute Victory Walk**
 
@@ -1878,7 +1878,7 @@ Join the multiples of 4 in order: 4, 8, 12 and so on. Then join the numbers that
 
 *Color it in when you are done.*
 
-Answer on page 103
+Answer on page 106
 
 ### Page 99: Day 30, check-in
 
@@ -1894,25 +1894,9 @@ You finished all 30 days. Congratulations.
 
 The vowels are missing. Put A, E, I, O and U back to complete each word.
 
-Answer on page 103
+Answer on page 106
 
-### Page 100: Solutions
-
-Answers drawn from the puzzle data.
-
-### Page 101: Solutions
-
-Answers drawn from the puzzle data.
-
-### Page 102: Solutions
-
-Answers drawn from the puzzle data.
-
-### Page 103: Solutions
-
-Answers drawn from the puzzle data.
-
-### Page 104: Day 31 and After
+### Page 100: Day 31 and After
 
 The 30 days are over. Decide here what you want to keep.
 
@@ -1949,7 +1933,7 @@ The 30 days are over. Decide here what you want to keep.
 
 *Did your screen time go up? That happens. Choose any day in this book and start again there.*
 
-### Page 105: My Next 30 Days
+### Page 101: My Next 30 Days
 
 Write down your three rules. Every day, check one box for each rule you follow.
 
@@ -1963,7 +1947,7 @@ Thirty numbered boxes, each with three small boxes to check.
 
 After 30 days, the rule that was hardest was: ____
 
-### Page 106: Congratulations
+### Page 102: Congratulations
 
 You have finished all 30 days. You tried 30 phone rules, moved your body and solved puzzles with a pencil instead of a screen. That takes patience. Be proud of yourself.
 
@@ -1977,5 +1961,21 @@ If this book helped you, please consider leaving a short, honest review. It help
 
 **Thank you for spending these 30 days with me.**
 
-Dr. Eugene Garcia
+Eugene Garcia
+
+### Page 103: Solutions
+
+Answers drawn from the puzzle data.
+
+### Page 104: Solutions
+
+Answers drawn from the puzzle data.
+
+### Page 105: Solutions
+
+Answers drawn from the puzzle data.
+
+### Page 106: Solutions
+
+Answers drawn from the puzzle data.
 

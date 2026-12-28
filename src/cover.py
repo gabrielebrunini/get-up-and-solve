@@ -117,7 +117,7 @@ BACK = dict(
             ("60 puzzles and doodles", "Mazes, word searches, sudoku, codes, logic and more."),
             ("30 one-minute check-ins", "Just check the boxes. There is no journaling."),
             ("No dates, no apps, no codes to scan", "Start on any day. If you miss one, keep going.")],
-    inside=[f"Inside: {cfg.PAGES} pages, 30 days, all the answers,", "and moves that need only a chair, a wall and", "a doorway. You bring the pencil."],
+    inside=[f"Inside: {cfg.PAGES} pages, 30 days, all the answers,", "and moves that need only a chair, a table,", "a wall and a doorway. You bring the pencil."],
     note=["For general information and entertainment. Not medical", "advice. Talk to a doctor before you start if you have an", "injury or a health condition."])
 BAR = (3.875 * 72, 7.675 * 72, 144.0, 86.4)  # KDP barcode box measured from the sheet corner
 
@@ -131,11 +131,14 @@ def back_svg():
     o += T(x, y - 1, BACK["sub"], 19.5, INK, 700); y = 200
     for t in BACK["lead"]: o += T(x, y, t, 13.2, INK, 700); y += 18.5
     y += 17
-    st = f'fill="none" stroke="{INK}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"'
-    pic = [f'<rect x="10" y="4" width="15" height="27" rx="3.5" {st}/><path d="M15.5 26.5h4" {st}/>',
-           fig(17, 32.5, .29, walking("bun"), shirt=CORAL, shirt2="#cf4a2c", line=.7), tile("sudoku", 0, 0, 35, INK, WHITE),
-           f'<rect x="6" y="6" width="23" height="23" rx="4" {st}/><path d="M11.5 18l5 5L24 12" {st.replace(INK, CORAL).replace("2.4", "3.6")}/>',
-           f'<rect x="5" y="7" width="25" height="22" rx="3.5" {st}/><path d="M5 13.5h25M12 4v5M23 4v5" {st}/><path d="M13 18l9 7M22 18l-9 7" {st.replace(INK, CORAL).replace("2.4", "3")}/>']
+    st = f'fill="none" stroke="{INK}" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"'
+    pic = [
+        f'<rect x="11.2" y="6.2" width="12.6" height="22.6" rx="2.6" {st}/><path d="M15.4 25.2h4.2" {st}/>',
+        f'<circle cx="17.5" cy="9.2" r="3.1" {st}/><path d="M17.5 12.6v7.2M17.5 15.2l-4.6 2.2M17.5 15.2l4.8 1.6M17.5 19.8l-3.4 8.2M17.5 19.8l4.2 8.2" {st}/>',
+        f'<rect x="7.2" y="7.2" width="20.6" height="20.6" rx="1.6" {st}/><path d="M14.1 7.2v20.6M20.9 7.2v20.6M7.2 14.1h20.6M7.2 20.9h20.6" {st}/>' + T(10.6, 13.2, "3", 5.4, INK, 800, "middle") + T(17.5, 19.9, "1", 5.4, INK, 800, "middle") + T(24.4, 26.6, "2", 5.4, INK, 800, "middle"),
+        f'<rect x="7.4" y="7.4" width="20.2" height="20.2" rx="3.2" {st}/><path d="M12.2 17.6l3.6 3.6 7.2-8.2" fill="none" stroke="{CORAL}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+        f'<rect x="7.6" y="9.2" width="19.8" height="18.4" rx="2.4" {st}/><path d="M7.6 14.4h19.8M12.4 6.6v4.4M22.6 6.6v4.4" {st}/><path d="M13.4 18.6l8.2 6.2M21.6 18.6l-8.2 6.2" fill="none" stroke="{CORAL}" stroke-width="2.3" stroke-linecap="round"/>',
+    ]
     for i, (h, d) in enumerate(BACK["points"]):
         o += f'<g transform="translate({x} {y - 14})">' + R(0, 0, 35, 35, WHITE, 5) + pic[i] + "</g>"
         o += T(x + 47, y + 1, h, 14.2, INK, 900) + T(x + 47, y + 17, d, 12.2, INK, 600); y += 47.5

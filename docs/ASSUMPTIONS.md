@@ -4,7 +4,7 @@
 
 | # | Assumption | Why | If wrong |
 |---|---|---|---|
-| 1 | The author name is printed as "Dr. Eugene Garcia" | The author gave "Eugene Garcia, Dr." | Change it in `src/config.py` and rebuild. It must match the KDP author field |
+| 1 | The author name is printed as "Eugene Garcia" | The author asked to drop "Dr." | Change it in `src/config.py` and rebuild. It must match the KDP author field |
 | 2 | Copyright year is 2027 | The book cannot go live before late January | One line to change |
 | 3 | The author will take the free KDP ISBN | Cheapest route. The barcode is added by KDP | With your own ISBN, add the number to page 2 |
 | 4 | US marketplace first, all territories allowed | Brief | Set in KDP |
@@ -29,10 +29,10 @@
 | 8 | Your Starting Line |
 | 9 | Instead of Scrolling: 20 five-minute ideas |
 | 10 to 99 | 30 days, three pages each. Day *d* starts on page 3*d* + 7 |
-| 100 to 103 | Solutions: Days 1 to 7, 8 to 14, 15 to 22, 23 to 30 |
-| 104 | Day 31 and After |
-| 105 | My Next 30 Days: tracker |
-| 106 | Congratulations |
+| 100 | Day 31 and After |
+| 101 | My Next 30 Days: tracker |
+| 102 | Congratulations |
+| 103 to 106 | Solutions: Days 1 to 7, 8 to 14, 15 to 22, 23 to 30 |
 
 Each day: **A** rule and movement, **B** Brain Break, **C** one-minute check-in and Quick Break. A day's three pages do not always face each other, so every page works alone.
 
@@ -61,7 +61,7 @@ Each day: **A** rule and movement, **B** Brain Break, **C** one-minute check-in 
 | 19 | Keep your phone away during dinner and for ten minutes after it. | Lying Heel Taps | 3*(16*4+20) | sudoku | 2 | 15 | scramble |
 | 20 | Call one person instead of looking at what they post. | Calf Raises and Ankle Circles | 3*(12*3+24*2+12) | code | 2 | 12 | greater or less |
 | 21 | Spend one hour of the day with no screens at all. | March, Push and Stand | 3*(20+8*4+6*5+15) | doodles | 1 | 10 | number bricks |
-| 22 | Choose one place at home where you will no longer use your phone. | Counter Plank | 6*(30+15) | picture grid | 3 | 15 | missing vowels |
+| 22 | Choose one place at home where you will no longer use your phone. | Table Plank | 6*(30+15) | picture grid | 3 | 15 | missing vowels |
 | 23 | When you want to scroll, wait ten minutes first. | Standing Knee to Elbow | 4*(50+15) | maze | 3 | 10 | suns and moons |
 | 24 | Use your social media apps only once today, for 15 minutes. | Side Bend and Torso Twist | 4*(4*10+10*3) | word ladder | 3 | 10 | greater or less |
 | 25 | Delete up to ten apps you no longer use. | Supported Split Squat | 3*(16*4+20) | sudoku | 3 | 15 | scramble |

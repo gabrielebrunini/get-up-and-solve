@@ -6,7 +6,7 @@
 |---|---|
 | Title | Get Up and Solve |
 | Subtitle | The 30-Day Screen-Free Activity Book for Adults: 5-Minute Movement Breaks & Brain Puzzles |
-| Author | Dr. Eugene Garcia |
+| Author | Eugene Garcia |
 | Series, edition | Leave blank |
 
 Type both exactly as shown. The cover and page 1 carry the same words, which KDP requires. Together they are 105 characters, under KDP's limit of 200.
@@ -58,7 +58,7 @@ Avoid Compulsive Behavior and other mental-health categories, where several riva
 <li>Answers in the back, and every puzzle checked for one correct solution</li>
 <li>106 pages, 6 x 9 inches, black and white, with 11-point text</li>
 </ul>
-<p><b>What you need:</b> a pencil, a sturdy chair, a wall and a doorway. Three moves use the floor, and each has a version that does not.</p>
+<p><b>What you need:</b> a pencil, a sturdy chair, a sturdy table, a wall and a doorway. Three moves use the floor, and each has a version that does not.</p>
 <p><b>What this book is not:</b> it is not a journal, a workout plan or a medical program. It has no app and nothing to scan. A few rules ask you to change a setting on your phone, and then you put it down again.</p>
 <p><b>A good gift for</b> the coworker who eats lunch over a screen, the friend who says "just one more video", or yourself.</p>
 <p><i>For general information and entertainment. Not medical advice. Talk to a doctor before you start if you have an injury or a health condition.</i></p>
@@ -66,7 +66,7 @@ Avoid Compulsive Behavior and other mental-health categories, where several riva
 
 ## Author bio
 
-Dr. Eugene Garcia [One true sentence about who you are and why you made this book.] [One sentence about what you do when you are not looking at your phone.]
+Eugene Garcia [One true sentence about who you are and why you made this book.] [One sentence about what you do when you are not looking at your phone.]
 
 Do not claim a fitness or health qualification you do not hold.
 

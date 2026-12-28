@@ -92,7 +92,7 @@ Page numbers in older entries refer to the 100- and 102-page versions.
 
 | Area | Now |
 |---|---|
-| Author | "Dr. Eugene Garcia" on the front cover, the spine and pages 1, 2 and 106 |
+| Author | "Eugene Garcia" on the front cover, the spine and pages 1, 2 and 102 |
 | Contents | New, pages 3 and 4. Lists the rule, movement and page for each day |
 | Ending | Three pages: rules to keep, a 30-day tracker, a closing letter with a new drawing. "Now go outside" is gone |
 | Figures | All 90 movement drawings redrawn on one body model. Chairs, counter and trees are scaled to the person. Shoes rest on the floor line |
@@ -103,3 +103,19 @@ Page numbers in older entries refer to the 100- and 102-page versions.
 | Scrambles | Letters and boxes are sized to the longest word, so they cannot overlap |
 | Words | Every sentence reread. Jokes that needed explaining are gone |
 | Checks | New: joints, hands and shoes in every drawing, contents page numbers, author name |
+
+## Author review, December 28, 2026
+
+| Area | Now |
+|---|---|
+| Author | "Eugene Garcia" on the cover, the spine and the title, copyright and closing pages |
+| Title page | The four-figure cover scene, drawn in black and white |
+| Back cover | The five icons are redrawn at one size, with even line weight |
+| Page 47 | The duck dots show the numbers 1 to 61. The math problems are gone |
+| Pages 49 and 82 | The figures have short hair, the same as page 52 |
+| Page 55 | The ponytail is gathered at the back of the head and falls in a taper |
+| Page 73 | Table plank, on a sturdy table |
+| Page 79 | The crossed arms fold across the chest |
+| Page 85 | The seated hip stretch is redrawn in side view: one foot on the floor, one ankle on the opposite knee |
+| Page 94 | The sun and the moon sit on the horizon, with no mark between them |
+| Ending | Day 31, the tracker and Congratulations come first. Solutions are pages 103 to 106 |

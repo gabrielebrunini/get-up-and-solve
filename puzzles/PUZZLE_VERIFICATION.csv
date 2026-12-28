@@ -23,7 +23,7 @@ D11-B,11,41,Brain Break,sudoku,1100,"backtracking, limit 2",1 solution; needs si
 D11-C,11,42,Quick Break,vowels,-,"pattern match, 40,000 commonest words",each pattern fits exactly one word,PASS,-,3
 D12-B,12,44,Brain Break,cryptogram,1200,"pattern search, 9,000 commonest words",1 reading with the 4 printed hints,PASS,2,10
 D12-C,12,45,Quick Break,tangle,12007,geometry check,"line B ends at the target; 31 crossings, all steeper than 33 degrees and at least 11 pt apart",PASS,-,3
-D13-B,13,47,Brain Break,dots,13,rule check + label-collision check,"61 steps through 59 dots, 0 decoys; every label is different; the nearest dot is the wrong one 36 times",PASS,2,12
+D13-B,13,47,Brain Break,dots,13,rule check + label-collision check,"61 steps through 59 dots, 0 decoys; every label is different; the nearest dot is the wrong one 36 times",PASS,1,8
 D13-C,13,48,Quick Break,binary,130,"exhaustive, limit 2",1 solution (rows may repeat; not needed),PASS,-,3
 D14-B,14,50,Brain Break,ladder,-,dictionary (ENABLE) + BFS,"7 one-letter steps, all valid; shortest possible is 5; clues fix the route",PASS,2,8
 D14-C,14,51,Quick Break,pyramid,144,matrix rank + step solver,"full rank, 1 solution; 10 single steps",PASS,-,3

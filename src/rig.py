@@ -129,7 +129,16 @@ def head_side(s, base, tilt, hair, k=1.0):
     if hair == "short": h = cap
     elif hair == "bun": h = unary_union([cap, Point(-5.8, 12.6).buffer(3.1, 24)])
     elif hair == "pony":
-        h = unary_union([cap, Polygon([(-4.5, 11), (-9.0, 9.6), (-11.2, 4.0), (-10.0, -2.0), (-8.6, 2.4), (-5.4, 6.4)]).buffer(0.9, 12)])
+        # gathered at the back of the skull; the tail leaves the head, then falls and narrows
+        spine = [(-4.4, 10.6), (-6.0, 9.2), (-7.1, 6.8), (-7.4, 4.0), (-7.0, 1.2), (-6.3, -1.6), (-5.6, -4.0)]
+        radii = [1.95, 1.75, 1.58, 1.42, 1.26, 1.08, 0.78]
+        beads = []
+        for i in range(len(spine) - 1):
+            for t in range(8):
+                u = t / 8
+                beads.append(Point(spine[i][0] * (1 - u) + spine[i + 1][0] * u, spine[i][1] * (1 - u) + spine[i + 1][1] * u).buffer(radii[i] * (1 - u) + radii[i + 1] * u, 14))
+        beads.append(Point(*spine[-1]).buffer(radii[-1], 14))
+        h = unary_union([cap, *beads])
     elif hair == "bob":
         h = unary_union([big.intersection(back), Polygon([(-5.8, 7), (-6.9, -0.6), (-0.8, -1.4), (-0.4, 6)]).buffer(0.8, 12)])
     elif hair == "curly":
@@ -161,7 +170,15 @@ def head_front(s, base, tilt, hair, k=1.0):
     elif hair == "bob":
         behind = Polygon([(-6.4, 9), (-7.4, -0.4), (7.4, -0.4), (6.4, 9)]).buffer(0.8, 12)
     elif hair == "pony":
-        behind = Polygon([(4, 10), (8.6, 8.4), (9.6, 0.5), (7.4, 0.0), (6, 6)]).buffer(0.8, 12)
+        spine = [(4.0, 11.4), (5.8, 9.6), (6.7, 6.8), (6.9, 3.8), (6.5, 0.8), (5.9, -2.0), (5.4, -4.2)]
+        radii = [1.75, 1.58, 1.42, 1.28, 1.12, 0.94, 0.7]
+        beads = []
+        for i in range(len(spine) - 1):
+            for t in range(8):
+                u = t / 8
+                beads.append(Point(spine[i][0] * (1 - u) + spine[i + 1][0] * u, spine[i][1] * (1 - u) + spine[i + 1][1] * u).buffer(radii[i] * (1 - u) + radii[i + 1] * u, 14))
+        beads.append(Point(*spine[-1]).buffer(radii[-1], 14))
+        behind = unary_union(beads)
     elif hair == "curly":
         parts += [Point(x, y).buffer(r, 20) for x, y, r in [(-6, 7.4, 2.5), (-6, 10.8, 2.9), (-3.4, 13.8, 3), (0.4, 14.8, 3), (4, 13.4, 3), (6.2, 10.6, 2.9), (6, 7.4, 2.5)]]
     if behind is not None:
@@ -474,6 +491,7 @@ def chair_front(s, x, w=27):
 
 
 COUNTER = 53.0
+TABLE = 42.0   # dining-table height, lower than a kitchen counter
 
 
 def counter(s, x, depth=30):
@@ -487,6 +505,15 @@ def counter(s, x, depth=30):
     s.poly(box(x, h - 3, x + depth, h).buffer(.5))
     tap = LineString([(x + 23, h), (x + 23, h + 11)] + [(x + 19 + 4 * math.cos(math.radians(t)), h + 11 + 4 * math.sin(math.radians(t))) for t in range(0, 181, 20)] + [(x + 15, h + 8)])
     s.poly(tap.buffer(1.0, cap_style=2))
+
+
+def table(s, x, depth=38):
+    """Side view of a sturdy table: a flat top and two legs. No cabinet, sink or tap."""
+    h = TABLE
+    s.poly(box(x, h - 3.4, x + depth, h).buffer(.45))
+    s.poly(box(x + 2.4, 0, x + 5.6, h - 3.4).buffer(.3))
+    s.poly(box(x + depth - 5.6, 0, x + depth - 2.4, h - 3.4).buffer(.3))
+    s.line([(x + 5.6, 8), (x + depth - 5.6, 8)], w=0.9)
 
 
 def tree(s, x, h=138, k=1.0):

@@ -3,7 +3,7 @@ import html, json, math, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import config as cfg, moves, icons, rig
+import config as cfg, moves, icons, rig, flatfig
 from config import first_page
 from content import *
 from puzzles import STARS, MINUTES
@@ -148,13 +148,20 @@ def page_c(d):
     return page(first_page(d) + 2, b)
 
 
+def title_art():
+    """The cover scene, drawn in black and white: a person puts the phone down and gets up."""
+    ink = dict(skin="#fff", dark="#fff", shirt="#fff", shirt2="#fff", shorts="#fff", shorts2="#fff", shoe="#000", hairc="#000", prop="#000", line=1.2, ink="#000")
+    k = 1.28; fl = 168
+    figs = [(28, flatfig.scrolling()), (108, flatfig.rising()), (196, flatfig.reaching()), (268, flatfig.walking())]
+    body = "".join(f'<g transform="translate({x:.1f} {fl:.1f}) scale({k:.3f})">{flatfig.paint(sc, k=k, **ink)}</g>' for x, sc in figs)
+    return f'<svg style="margin:18pt auto 0" width="351pt" height="188pt" viewBox="0 0 351 188"><path d="M6 {fl}H345" fill="none" stroke="#000" stroke-width="1.5"/>{body}</svg>'
+
+
 def front():
-    s = rig.Scene(); moves.walk(s, 0, 16, 87, 32, 50, "bun"); fig = rig.to_svg_group(s, 1.95, 176, 226)
-    phone = f'<g transform="translate(24 163.5) rotate(-14)"><path d="M6 0H30Q36 0 36 6V58Q36 64 30 64H6Q0 64 0 58V6Q0 0 6 0Z" fill="none" stroke="#000" stroke-width="2.2"/><path d="M14 57H22" stroke="#000" stroke-width="2.2" stroke-linecap="round"/></g>'
     sub = "<br>".join(esc(t) for t in cfg.SUBTITLE.replace(": ", ":\n", 1).split("\n"))
     assert cfg.TITLE == "Get Up and Solve", "the title page and the cover lettering are drawn for this title"
-    p1 = f'''<div style="height:40pt"></div><div class="ns" style="font-weight:900;font-size:58pt;line-height:55pt;text-align:center;letter-spacing:-1.5pt">GET UP<div style="font-size:24pt;line-height:28pt;letter-spacing:0;font-weight:800">AND</div>SOLVE</div><div class="ns" style="font-weight:700;font-size:13pt;line-height:18pt;text-align:center;margin-top:12pt">{sub}</div>
-    <svg style="margin:26pt auto 0" width="351pt" height="236pt" viewBox="0 0 351 236">{phone}{L("M8 227H343", 1.5)}{fig}{L("M262 227v-9M300 227v-14M322 227v-7", 1.25)}</svg><div class="ns" style="font-weight:700;font-size:13pt;text-align:center;margin-top:26pt">{esc(cfg.AUTHOR)}</div>'''
+    p1 = f'''<div style="height:36pt"></div><div class="ns" style="font-weight:900;font-size:58pt;line-height:55pt;text-align:center;letter-spacing:-1.5pt">GET UP<div style="font-size:24pt;line-height:28pt;letter-spacing:0;font-weight:800">AND</div>SOLVE</div><div class="ns" style="font-weight:700;font-size:13pt;line-height:18pt;text-align:center;margin-top:12pt">{sub}</div>
+    {title_art()}<div class="ns" style="font-weight:700;font-size:13pt;text-align:center;margin-top:22pt">{esc(cfg.AUTHOR)}</div>'''
     p2 = "".join(f'<p style="font-size:10pt;line-height:13pt">{esc(t.format(year=cfg.YEAR, author=cfg.AUTHOR))}</p>' for t in COPYRIGHT) + f'<div class="hr" style="margin:16pt 0 12pt"></div><h1 style="margin-bottom:8pt">{SAFETY_TITLE}</h1>' + "".join(f"<p>{esc(t)}</p>" for t in SAFETY)
     parts = "".join(f'<div style="display:flex;gap:10pt;margin-top:6pt"><div class="ns" style="width:24pt;height:24pt;border-radius:50%;background:#000;color:#fff;font-weight:900;font-size:13pt;line-height:24pt;text-align:center;flex:none">{a}</div><div><b class="ns" style="font-weight:800">{esc(t)}.</b> {esc(s)}</div></div>' for a, t, s in WELCOME_PARTS)
     p3 = f"<h1>{esc(WELCOME_TITLE)}</h1><p style='margin-top:6pt'>{esc(WELCOME[0])}</p><p>{esc(WELCOME[1])}</p><p>{esc(WELCOME[2])}</p>{parts}<div class='dose' style='margin-top:8pt'>{WELCOME_NEED[0]} {esc(WELCOME_NEED[1][0].lower() + WELCOME_NEED[1][1:])}</div>" + "".join(f'<p style="margin-top:6pt"><b class="ns" style="font-weight:800">{esc(a)}</b> {esc(t)}</p>' for a, t in WELCOME_RULES) + f'<div class="hr" style="margin-top:8pt"></div><p>{esc(WELCOME_CARE)}</p>'
@@ -178,7 +185,7 @@ def contents():
     day = lambda d: f'<div class="ns" style="display:flex;align-items:baseline;font-size:10pt;line-height:13pt;padding:3.2pt 0 2.6pt;border-bottom:1pt solid #000;white-space:nowrap"><span style="width:20pt;font-weight:900;font-size:11.5pt;flex:none">{d}</span><span style="width:138pt;font-weight:800;flex:none">{esc(DAYS[d]["short"])}</span><span style="flex:1;font-weight:600">{esc(DAYS[d]["move"])}</span><span style="font-weight:800;font-size:11pt">{first_page(d)}</span></div>'
     wk = lambda w, a, z: lab(f"<span>WEEK {w}: {WEEKS[w]}</span><span>DAYS {a} TO {z}</span>") + "".join(day(d) for d in range(a, z + 1))
     start = "".join(row(t, n) for t, n in ((SAFETY_TITLE, 2), (WELCOME_TITLE, cfg.WELCOME), (HOW_TITLE, cfg.HOW), (DAY_TITLE, cfg.ONE_DAY), (START_TITLE, cfg.START), (SWAP_TITLE, cfg.SWAPS)))
-    end = "".join(row(t, n) for t, n in ((SOL_TITLE, cfg.SOLUTIONS), (KEEP_TITLE, cfg.KEEPERS), (TRACK_TITLE, cfg.TRACKER), (CLOSE_TITLE, cfg.CLOSING)))
+    end = "".join(row(t, n) for t, n in ((KEEP_TITLE, cfg.KEEPERS), (TRACK_TITLE, cfg.TRACKER), (CLOSE_TITLE, cfg.CLOSING), (SOL_TITLE, cfg.SOLUTIONS)))
     a = f"<h1>{CONTENTS_TITLE}</h1>" + lab(CONTENTS_START.upper()) + start + wk(1, 1, 7) + wk(2, 8, 14) + f"<p style='margin-top:8pt;font-size:10pt;line-height:13pt;font-style:italic'>{esc(CONTENTS_NOTE)}</p>"
     return [page(cfg.CONTENTS, a), page(cfg.CONTENTS + 1, wk(3, 15, 21) + wk(4, 22, 30) + lab(CONTENTS_END.upper()) + end)]
 
@@ -246,7 +253,7 @@ def closing_art():
 def build_html():
     pages = front()
     for d in range(1, 31): pages += [page_a(d), page_b(d), page_c(d)]
-    pages += solutions() + back(); assert len(pages) == cfg.PAGES
+    pages += back() + solutions(); assert len(pages) == cfg.PAGES
     return f'<!doctype html><html lang="en"><meta charset="utf-8"><title>{cfg.TITLE}: {cfg.SUBTITLE}</title><style>{CSS}</style><body>{"".join(pages)}</body></html>'
 
 
