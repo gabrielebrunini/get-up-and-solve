@@ -50,14 +50,13 @@ def d2_():
     hair = "bun"; out = []
     s = new(); door(s); Front(hip=(0, HY), hair=hair).draw(s); floor(s, -40, 40); out.append(s)
     s = new(); door(s); Front(hip=(0, HY), hair=hair, hand="flat", armR=(-4, 84, 88), armL=(184, 96, 92)).draw(s); floor(s, -40, 40); out.append(s)
-    # side view inside the open doorway: both jambs and the header stay visible, and the front foot steps forward
-    s = new(); s.poly(box(-14, 0, -9, 116)); s.poly(box(24, 0, 29, 116)); s.poly(box(-14, 116, 29, 121))
-    Side(hip=(1.0, 48.8), torso=84, neck=84, head=86,
-         leg=dict(to=(11.5, AY), end=0, bend=1),
-         leg2=dict(to=(-6.0, AY), end=0, bend=1),
-         arm=dict(to=(23.2, 76.8), bend=-1, end=88, hand="flat"),
-         arm2=dict(to=(22.6, 71.2), bend=-1, end=88, hand="flat"), hair=hair).draw(s)
-    floor(s, -22, 36); arrow(s, [(7, 58), (17, 58)]); out.append(s)
+    # same doorway and arm position as figure 2; the right foot steps forward
+    s = new(); door(s)
+    Front(hip=(0, HY), hair=hair, hand="flat", armR=(-4, 84, 88), armL=(184, 96, 92), legR=dict(to=(8.6, AY), bend=1), legL=(-92, -90)).draw(s)
+    s.shapes = [sh for sh in s.shapes if not (sh.role == "shoe" and sh.geom.bounds[0] > 0)]
+    shoe = affinity.scale(shoe_front((8.6, AY), 1.4), 1.28, 1.23, origin=(8.6, 0.0))
+    s.poly(affinity.translate(shoe, 0, -shoe.bounds[1]), fill="#000", w=.7, role="shoe")
+    floor(s, -40, 40); arrow(s, [(17.6, 16.5), (17.6, 6.2)]); out.append(s)
     return out, (-34, -2, 36, 122)
 
 
