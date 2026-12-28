@@ -11,7 +11,7 @@ def paint(s, skin="#c98a63", dark="#a86d49", shirt=CREAM, shirt2="#e6d7bd", shor
     near = dict(skin=skin, shirt=shirt, shorts=shorts, shoe=shoe, hair=hairc, eye=ink, phone=phone, screen=screen); far = {**near, "skin": dark, "shirt": shirt2, "shorts": shorts2}; out = []
     for sh in s.shapes:
         if sh.geom is not None:
-            f = (far if sh.far else near).get(sh.role, prop); st = f'stroke="{ink}" stroke-width="{line / k:.3f}" stroke-linejoin="round"' if sh.stroke else 'stroke="none"'
+            f = "none" if sh.fill == "none" else (far if sh.far else near).get(sh.role, prop); st = f'stroke="{ink}" stroke-width="{line / k:.3f}" stroke-linejoin="round"' if sh.stroke else 'stroke="none"'
             out.append(f'<path d="{_path(sh.geom)}" fill="{f}" {st}/>')
         else: out.append(f'<path d="M{"L".join(f"{x:.2f} {-y:.2f}" for x, y in sh.line)}" fill="none" stroke="{sh.ink if sh.ink != "#000" else ink}" stroke-width="{line * sh.w / k:.3f}" stroke-linecap="round" stroke-linejoin="round"/>')
     return "".join(out)

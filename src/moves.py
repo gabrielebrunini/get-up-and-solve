@@ -105,7 +105,8 @@ def d4():
     Side(arm="none", arm2="none", **b).draw(s)
     g, *_ = arm_geom(sh, -12, -4, 102, kind="none"); hand = unary_union([capsule(wr, add(wr, d2(96, 3.6)), 2.1, 2.0), capsule(add(wr, d2(96, 3.6)), tip, 1.95, 1.25)])
     s.poly(fillet(unary_union([g, hand]), .8), role="skin"); e = lerp(sh, el, .5)
-    s.poly(capsule(sh, e, 4.1, 3.7).difference(half(e, -12)), role="shirt"); s.poly(Point(add(sh, (0, 1.2))).buffer(3.6, 24), stroke=False)
+    s.poly(capsule(sh, e, 4.1, 3.7).difference(half(e, -12)), role="shirt"); s.poly(Point(add(sh, (0, 1.2))).buffer(3.6, 24), stroke=False, role="shirt")
+    hide_shoulder_caps(s, [(sh, el, 4.1, False)], 0.5)
     # fingers of the far hand wrap to the palm side
     q = add(w2, (8.0, .4)); s.poly(smooth(unary_union([capsule(q, add(q, (1.6, -.6)), 1.7, 1.5), capsule(add(q, (1.6, -.6)), add(q, (1.5, -4.4)), 1.5, 1.15)]), .3), role="skin")
     arc_arrow(s, add(wr, (-2, 0)), 20, 42, 74); out.append(s)

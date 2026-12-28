@@ -372,7 +372,113 @@ class Side:
         s.poly(tee.difference(collar), role="shirt")
         head_side(s, self.neck_top, self.head, self.hair)
         if p["arm"] != "none": self.el, self.wr, self.tip = self._draw_arm(s, p["arm"], False, p["hand"])
+        hide_shoulder_caps(s, [
+            (self.sh, getattr(self, "el2", None), 4.1, True),
+            (self.sh, getattr(self, "el", None), 4.1, False),
+        ], p["sleeve"])
         return self
+
+
+def _edge_lines(geom):
+    if geom is None or geom.is_empty:
+        return []
+    if geom.geom_type == "LineString":
+        return [list(geom.coords)] if len(geom.coords) > 1 else []
+    out = []
+    for part in getattr(geom, "geoms", []):
+        out.extend(_edge_lines(part))
+    return out
+
+
+def _sleeve_edges(sleeve, sh, radius, tee=None):
+    """Sleeve outline with the round shoulder cap removed.
+
+    The hem stays drawn even when the sleeve hangs over the shirt. Any other
+    part of the sleeve outline that falls inside the torso is dropped, so a
+    raised sleeve stops at the shoulder instead of running down inside the shirt.
+    """
+    edges = sleeve.boundary.difference(Point(sh).buffer(radius + 0.18, 24))
+    if tee is None or tee.is_empty or edges.is_empty:
+        return edges
+    far = max(sleeve.exterior.coords, key=lambda p: (p[0] - sh[0]) ** 2 + (p[1] - sh[1]) ** 2)
+    hem = edges.intersection(Point(far).buffer(radius * 0.72, 16))
+    outer = edges.difference(tee.buffer(0.08))
+    return outer.union(hem)
+
+
+def hide_shoulder_caps(scene, arms, sleeve=0.5):
+    """Join shirt and sleeves into one outline so the round shoulder cap is not drawn.
+
+    arms: iterable of (shoulder, elbow or None, sleeve radius, far).
+    """
+    scene.shapes = [sh for sh in scene.shapes if not (sh.role == "shirt" and sh.fill == "none") and sh.role != "sleeve"]
+    shirts = [sh for sh in scene.shapes if sh.role == "shirt" and sh.geom is not None and not sh.geom.is_empty]
+    stroked = [sh for sh in shirts if sh.stroke]
+    if not stroked:
+        return
+    tee = max(stroked, key=lambda sh: sh.geom.area)
+    garment = unary_union([sh.geom for sh in shirts])
+    if garment.is_empty:
+        return
+    shoulders = [a[0] for a in arms if a[0] is not None]
+    tee_at = scene.shapes.index(tee)
+    sleeve_recs = []
+    for i, sh in enumerate(scene.shapes):
+        if sh.role != "shirt" or not sh.stroke or sh.geom is None or sh is tee:
+            continue
+        if sh.geom.area >= tee.geom.area * 0.6 or not shoulders:
+            continue
+        shpt = min(shoulders, key=lambda p: sh.geom.distance(Point(p)))
+        radius = next((a[2] for a in arms if a[0] == shpt), 4.1)
+        sleeve_recs.append((sh.geom, shpt, radius, i > tee_at))
+    sleeves = [rec[0] for rec in sleeve_recs]
+    sleeve_union = unary_union(sleeves) if sleeves else None
+
+    def is_arm(sh):
+        # A bent arm can be well under 150 square units, and it still has to be
+        # clipped. The shoulder joint sits inside the arm, not inside the head.
+        return (
+            sh.role == "skin" and sh.geom is not None and sh.geom.area > 40
+            and any(sh.geom.buffer(0.25).contains(Point(p)) for p in shoulders)
+        )
+
+    after = scene.shapes[tee_at + 1:]
+    out = []
+    for sh in scene.shapes[:tee_at]:
+        if sh.role == "shirt" and sh.geom is not None:
+            if sh.stroke:
+                out.append(Shape(geom=sh.geom, stroke=False, role="shirt", far=sh.far))
+            continue
+        out.append(sh)
+    for geom, shpt, radius, in_front in sleeve_recs:
+        if in_front:
+            continue
+        edges = _sleeve_edges(geom, shpt, radius, tee.geom)
+        for ln in _edge_lines(edges):
+            out.append(Shape(line=ln, w=1.0, role="sleeve"))
+    out.append(Shape(geom=garment, role="shirt", far=tee.far))
+    scene.shapes = out
+    scene.shapes.append(Shape(geom=garment, fill="none", stroke=True, role="shirt", far=tee.far))
+    for sh in after:
+        if sh.role == "shirt":
+            continue
+        if is_arm(sh) and sleeve_union is not None:
+            rest = sh.geom.difference(sleeve_union.buffer(0.04))
+            if not rest.is_empty:
+                # Fill the forearm, but do not stroke the cut where the arm meets
+                # the sleeve inside the shirt. That cut is the old shoulder cap.
+                scene.poly(rest, fill=sh.fill, stroke=False, role="skin", far=sh.far, ink=sh.ink)
+                if sh.stroke:
+                    hidden = sleeve_union.boundary.buffer(0.2).intersection(tee.geom.buffer(0.15))
+                    for ln in _edge_lines(rest.boundary.difference(hidden)):
+                        scene.line(ln, w=sh.w, role="skin", ink=sh.ink)
+            continue
+        scene.shapes.append(sh)
+    for geom, shpt, radius, in_front in sleeve_recs:
+        if not in_front:
+            continue
+        for ln in _edge_lines(_sleeve_edges(geom, shpt, radius, tee.geom)):
+            scene.line(ln, w=1.0, role="sleeve")
 
 
 def half(c, a, r=60):
@@ -463,6 +569,10 @@ class Front:
                     g = affinity.rotate(affinity.scale(sh.geom, sx, 1, origin=(0, 0)), head - 90, origin=(0, 0))
                     s.poly(affinity.translate(g, *neck_top), fill=sh.fill, w=sh.w, stroke=sh.stroke, role=sh.role)
         arms(front)
+        hide_shoulder_caps(s, [
+            (self.shR, getattr(self, "elR", None), 4.0, False),
+            (self.shL, getattr(self, "elL", None), 4.0, False),
+        ], p["sleeve"])
         return self
 
 

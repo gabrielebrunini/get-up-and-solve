@@ -126,4 +126,5 @@ Page numbers in older entries refer to the 100- and 102-page versions.
 | Page 94 | The moon and the sun sit side by side, with a curved arrow above and a curved arrow below, each arrowhead pointing forward along its curve |
 | Day 6 | The wait is the Starbucks line |
 | Cover and title page | The first figure looks down at a phone seen from the side, drawn as a thin edge tilted toward the face. The four figures stand with the same gap between each pair. The title-page chairs are white with a black outline |
+| Figures | The shirt and the sleeves are one outline. The round line at the top of the shoulder is gone on every figure, including the cover and the title page |
 | Ending | Day 31, the tracker and Congratulations come first. Solutions are pages 103 to 106 |
