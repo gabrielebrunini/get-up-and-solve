@@ -394,13 +394,13 @@ def side_bend(s, hair):
 
 
 def crossed_arms(s, hair):
-    """Front view, arms folded across the chest. Each hand rests on the opposite upper arm."""
+    """Front view, arms folded across the chest. The top hand rests on the opposite upper arm, inside its outline, so the two strokes never merge."""
     shR, shL = (9.3, WY + 26.4), (-9.3, WY + 26.4)
-    aR = ik(shR, (-2.8, 66.0), L["upper"], L["fore"], 1)
-    aL = ik(shL, (5.0, 63.6), L["upper"], L["fore"], -1)
+    aR = ik(shR, (-3.4, 66.3), L["upper"], L["fore"], 1)
+    aL = ik(shL, (3.4, 64.0), L["upper"], L["fore"], -1)
     Front(hip=(0, WY), hair=hair, twist=1.0, headstyle="front",
           armR=(aR[0], aR[1], 175), armL=(aL[0], aL[1], 8),
-          hand="flat", **WIDE).draw(s)
+          hand="relaxed", thL=-1, **WIDE).draw(s)
 
 
 def d24():

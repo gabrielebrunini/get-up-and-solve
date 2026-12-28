@@ -27,7 +27,7 @@ D13-B,13,47,Brain Break,dots,13,rule check + label-collision check,"61 steps thr
 D13-C,13,48,Quick Break,binary,130,"exhaustive, limit 2",1 solution (rows may repeat; not needed),PASS,-,3
 D14-B,14,50,Brain Break,ladder,-,dictionary (ENABLE) + BFS,"7 one-letter steps, all valid; shortest possible is 5; clues fix the route",PASS,2,8
 D14-C,14,51,Quick Break,pyramid,144,matrix rank + step solver,"full rank, 1 solution; 10 single steps",PASS,-,3
-D15-B,15,53,Brain Break,nonogram,-,exhaustive + line solver,1 solution; no guessing (4 line passes),PASS,2,12
+D15-B,15,53,Brain Break,nonogram,-,exhaustive + line solver,1 solution; no guessing (3 line passes),PASS,2,12
 D15-C,15,54,Quick Break,scramble,15,anagram search (ENABLE),each scramble has exactly one dictionary answer,PASS,-,3
 D16-B,16,56,Brain Break,logic,1600,exhaustive over 36 worlds,1 solution; every clue is needed,PASS,2,8
 D16-C,16,57,Quick Break,tangle,16000,geometry check,"line D ends at the target; 25 crossings, all steeper than 33 degrees and at least 11 pt apart",PASS,-,3

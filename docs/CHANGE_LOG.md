@@ -135,3 +135,5 @@ Page numbers in older entries refer to the 100- and 102-page versions.
 | Small shapes | Removed a ring at the seated hip on day 26, a bud at the armpit of the first cover figure, a dark sliver behind the walking figure's hand and a gap between the crossed arms |
 | Cover reaching figure | The raised arm is set back, so the face can be seen |
 | Page 67 | In figure 3, the head of the ankle circle arrow follows the line and points right |
+| Page 53 | Redrew the Day 15 picture grid: a sitting cat with pointed ears, eyes, a nose and a curled tail. Still one solution with no guessing; clues and answer page updated |
+| Page 79 | In figure 3, the visible hand now sits inside the other arm, so its outline is complete |
