@@ -68,10 +68,11 @@ def d2_():
 
 def d3():
     hair = "curly"; out = []
-    s = new(); seated(s, hair, torso=90, arm=dict(to=(16, 37.6), bend=-1, end=-8)); floor(s, -20, 42); out.append(s)
-    s = new(); seated(s, hair, torso=83, curve=-4.4, neck=92, head=104, arm=dict(to=(15, 37.6), bend=-1, end=-8)); floor(s, -20, 42)
+    neck = dict(neck_len=3.3, neck_w=(2.45, 2.15))
+    s = new(); seated(s, hair, torso=90, neck=90, head=90, arm=dict(to=(16, 37.6), bend=-1, end=-8), **neck); floor(s, -20, 42); out.append(s)
+    s = new(); seated(s, hair, torso=88, curve=-3.4, neck=96, head=100, arm=dict(to=(15, 37.6), bend=-1, end=-8), **neck); floor(s, -20, 42)
     arrow(s, [(17, 52), (23, 60), (22, 70)]); out.append(s)
-    s = new(); seated(s, hair, torso=95, curve=5.4, neck=60, head=46, arm=dict(to=(17, 37.6), bend=-1, end=-8)); floor(s, -20, 42)
+    s = new(); seated(s, hair, torso=88, curve=4.0, neck=82, head=66, arm=dict(to=(17, 37.6), bend=-1, end=-8), **neck); floor(s, -20, 42)
     arrow(s, [(-17, 52), (-22, 60), (-19, 70)]); out.append(s)
     return out, (-25, -2, 43, 86)
 

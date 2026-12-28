@@ -302,14 +302,16 @@ class Side:
     """
 
     def __init__(self, hip=(0, 51), torso=90, curve=0, neck=None, head=None, arm=(-93, -84), arm2=None,
-                 leg=(-90, -90, 0), leg2=None, hair="short", sleeve=0.5, shorts=0.58, shoulder_shift=(0, 0), hand="relaxed", hand2=None, crop=False):
+                 leg=(-90, -90, 0), leg2=None, hair="short", sleeve=0.5, shorts=0.58, shoulder_shift=(0, 0), hand="relaxed", hand2=None, crop=False, neck_len=None, neck_w=None):
         self.p = locals(); del self.p["self"]
         self.hip = hip; self.torso, self.curve = torso, curve
         self.mid = add(add(hip, d2(torso, L["torso"] * 0.5)), d2(torso + 90, curve))
         self.top = add(hip, d2(torso, L["torso"]))
         self.sh = add(add(self.top, d2(torso, -2.5)), shoulder_shift)
         na = neck if neck is not None else torso - curve * 2.0
-        self.neck_top = add(self.top, d2(na, L["neck"]))
+        self.neck_len = L["neck"] if neck_len is None else neck_len
+        self.neck_w = (3.4, 2.8) if neck_w is None else neck_w
+        self.neck_top = add(self.top, d2(na, self.neck_len))
         self.head = head if head is not None else na
         self.hair = hair
 
@@ -360,7 +362,7 @@ class Side:
         arm2 = p["arm2"] if p["arm2"] is not None else p["arm"]
         if arm2 != "none": self.el2, self.wr2, self.tip2 = self._draw_arm(s, arm2, True, p["hand2"] or p["hand"])
         if p["leg2"] not in (None, "none"): self.kn2, self.an2 = self._draw_leg(s, p["leg2"], True)
-        s.poly(capsule(add(top, d2(self.torso, -3)), add(self.neck_top, d2(self.head, 2.5)), 3.4, 2.8), role="skin")
+        s.poly(capsule(add(top, d2(self.torso, -3)), add(self.neck_top, d2(self.head, 2.5)), *self.neck_w), role="skin")
         if p["leg"] != "none":
             n0 = len(s.shapes); self.kn, self.an = self._draw_leg(s, p["leg"], False)
             sh = s.shapes.pop(); s.poly(unary_union([sh.geom, chain(0, 2)]), role="shorts")
