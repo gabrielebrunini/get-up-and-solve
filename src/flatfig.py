@@ -11,7 +11,7 @@ def paint(s, skin="#c98a63", dark="#a86d49", shirt=CREAM, shirt2="#e6d7bd", shor
     near = dict(skin=skin, shirt=shirt, shorts=shorts, shoe=shoe, hair=hairc, eye=ink, phone=phone, screen=screen); far = {**near, "skin": dark, "shirt": shirt2, "shorts": shorts2}; out = []
     for sh in s.shapes:
         if sh.geom is not None:
-            f = "none" if sh.fill == "none" else (far if sh.far else near).get(sh.role, prop); st = f'stroke="{ink}" stroke-width="{line / k:.3f}" stroke-linejoin="round"' if sh.stroke else 'stroke="none"'
+            f = (far if sh.far else near).get(sh.role, prop); st = f'stroke="{ink}" stroke-width="{line / k:.3f}" stroke-linejoin="round"' if sh.stroke else 'stroke="none"'
             out.append(f'<path d="{_path(sh.geom)}" fill="{f}" {st}/>')
         else: out.append(f'<path d="M{"L".join(f"{x:.2f} {-y:.2f}" for x, y in sh.line)}" fill="none" stroke="{sh.ink if sh.ink != "#000" else ink}" stroke-width="{line * sh.w / k:.3f}" stroke-linecap="round" stroke-linejoin="round"/>')
     return "".join(out)
@@ -36,10 +36,10 @@ def scrolling(hair="bun"):
     """Seated in profile, looking down at a phone seen from the side."""
     s = Scene(); chair(s, -9)
     fig = Side(hip=(0, SH), torso=74, curve=1.3, neck=48, head=28, leg=flat(19.5), leg2=flat(22),
-               arm=dict(to=(21.4, 34.8), bend=-1, end=12, hand="none"),
-               arm2=dict(to=(26.6, 36.0), bend=-1, end=172, hand="none"), hair=hair).draw(s)
+               arm=dict(to=(21.4, 32.8), bend=-1, end=12, hand="none"),
+               arm2=dict(to=(26.6, 35.2), bend=-1, end=172, hand="none"), hair=hair).draw(s)
     hold_edge(s, fig.wr2, 172, -1, 2.9)
-    edge = affinity.translate(affinity.rotate(rrect(1.25, 10.8, 0.56), -35, origin=(0, 0)), 24.8, 38.0)
+    edge = affinity.translate(affinity.rotate(rrect(1.25, 10.8, 0.56), -35, origin=(0, 0)), 24.8, 37.2)
     s.poly(edge, stroke=False, role="phone")
     hold_edge(s, fig.wr, 12, 1, 3.8)
     return s
@@ -62,8 +62,8 @@ def rising(hair="bob"):
 
 
 def reaching(hair="short"):
-    s = Scene(); Side(hip=(0, HY), torso=91, neck=92, head=98, arm=(84, 88), arm2=(76, 84), hair=hair, **stand()).draw(s); return s
+    s = Scene(); Side(hip=(0, HY), torso=91, neck=92, head=96, arm=(98, 94), arm2=(80, 84), hair=hair, **stand()).draw(s); return s
 
 
 def walking(hair="curly"):
-    s = Scene(); walk(s, 0, 16, 87, 32, 50, hair); return s
+    s = Scene(); walk(s, 0, 16, 87, 27, 50, hair); return s

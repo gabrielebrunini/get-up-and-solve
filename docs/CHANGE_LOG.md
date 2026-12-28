@@ -128,3 +128,9 @@ Page numbers in older entries refer to the 100- and 102-page versions.
 | Cover and title page | The first figure looks down at a phone seen from the side, drawn as a thin edge tilted toward the face. The four figures stand with the same gap between each pair. The title-page chairs are white with a black outline |
 | Figures | The shirt and the sleeves are one outline. The round line at the top of the shoulder is gone on every figure, including the cover and the title page |
 | Ending | Day 31, the tracker and Congratulations come first. Solutions are pages 103 to 106 |
+| Sleeve edges | Sleeve and arm lines are drawn after the fills, so no white or skin fill lands on a black line. The short stray arcs beside the shoulders are gone |
+| Days 5 and 7 | In the long stretch the head hangs below the arms, so the face can be seen |
+| Days 10 and 14 | Hands behind the head are drawn with the elbow forward, in place of two stray lines at the collar |
+| Day 11 | The head sits below the reaching arm |
+| Small shapes | Removed a ring at the seated hip on day 26, a bud at the armpit of the first cover figure, a dark sliver behind the walking figure's hand and a gap between the crossed arms |
+| Cover reaching figure | The raised arm is set back, so the face can be seen |

@@ -15,6 +15,8 @@ def illustrations():
     for n in range(1, 31):
         v = moves.panel_svg(n, 351, 186); v = v[0] if isinstance(v, tuple) else v; todo.append((f"day{n:02d}-{slug(DAYS[n]['move'])}", v))
         v = icons.icon(n, 54); v = v if "xmlns" in v else v.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"', 1); todo.append((f"day{n:02d}-rule-icon", v))
+    for kind in ("svg", "png"):
+        for old in set(os.listdir(f"{d}/{kind}")) - {f"{name}.{kind}" for name, _ in todo}: os.remove(f"{d}/{kind}/{old}")
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=os.environ.get("CHROME", "/usr/local/bin/google-chrome")); g = b.new_page(viewport=dict(width=600, height=400), device_scale_factor=300 / 96)
         for name, v in todo:

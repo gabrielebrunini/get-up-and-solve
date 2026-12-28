@@ -102,11 +102,9 @@ def d4():
     s = new(); sh = Side(**b).sh; el = add(sh, d2(-12, 17.5)); wr = add(el, d2(-4, 15)); tip = add(wr, d2(102, 8.6))
     far = Side(arm=dict(to=add(tip, (-6.5, 3.4)), bend=-1, end=-6, hand="none"), arm2="none", **b); g, e2, w2, _ = far._arm(far.p["arm"], "none"); s.poly(g, role="skin", far=True)
     s.poly(smooth(unary_union([capsule(w2, add(w2, (3.4, .5)), 1.9, 2.4), capsule(add(w2, (3.4, .5)), add(w2, (8.0, .4)), 2.4, 1.7)]), .3), role="skin", far=True)
-    Side(arm="none", arm2="none", **b).draw(s)
+    near = Side(arm="none", arm2="none", **b).draw(s)
     g, *_ = arm_geom(sh, -12, -4, 102, kind="none"); hand = unary_union([capsule(wr, add(wr, d2(96, 3.6)), 2.1, 2.0), capsule(add(wr, d2(96, 3.6)), tip, 1.95, 1.25)])
-    s.poly(fillet(unary_union([g, hand]), .8), role="skin"); e = lerp(sh, el, .5)
-    s.poly(capsule(sh, e, 4.1, 3.7).difference(half(e, -12)), role="shirt"); s.poly(Point(add(sh, (0, 1.2))).buffer(3.6, 24), stroke=False, role="shirt")
-    hide_shoulder_caps(s, [(sh, el, 4.1, False)], 0.5)
+    sleeved_arm(s, fillet(unary_union([g, hand]), .8), sh, el, .5, 4.1, near.tee)
     # fingers of the far hand wrap to the palm side
     q = add(w2, (8.0, .4)); s.poly(smooth(unary_union([capsule(q, add(q, (1.6, -.6)), 1.7, 1.5), capsule(add(q, (1.6, -.6)), add(q, (1.5, -4.4)), 1.5, 1.15)]), .3), role="skin")
     arc_arrow(s, add(wr, (-2, 0)), 20, 42, 74); out.append(s)
@@ -116,7 +114,7 @@ def d4():
 def long_stretch(s, x, hair):
     """Hips far behind, hands on the chair at x, back long and level."""
     chair(s, x); hx = x - 5.4 - 31.6 - 26.3
-    Side(hip=(hx, 49.6), torso=4, neck=2, head=-2, arm=hold(x), leg=flat(hx + 5), leg2=flat(hx + 7), hair=hair).draw(s); floor(s, hx - 13, x + 26)
+    Side(hip=(hx, 49.6), torso=4, neck=-24, head=-15, arm=hold(x), leg=flat(hx + 5), leg2=flat(hx + 7), hair=hair).draw(s); floor(s, hx - 13, x + 26)
     arrow(s, [(hx + 2, 66), (hx - 13, 66)]); return hx
 
 
@@ -200,10 +198,10 @@ def d9():
 
 
 def cradle(torso, curve, neck, head):
-    """Hands support the back of the head, elbows out to the sides, face in view."""
+    """Hands support the back of the head. The near elbow sits forward of the chest, so the whole arm reads and the face stays clear."""
     t = Side(hip=(0, SH), torso=torso, curve=curve, neck=neck, head=head); u, v = d2(head - 90), d2(head)
     H = lambda x, y: (t.neck_top[0] + u[0] * x + v[0] * y, t.neck_top[1] + u[1] * x + v[1] * y)
-    return dict(torso=torso, curve=curve, neck=neck, head=head, arm=dict(el=H(1.6, 1.2), wr=H(-3.6, 4.6), end=head + 12, th=-1), arm2="none")
+    return dict(torso=torso, curve=curve, neck=neck, head=head, arm=dict(el=H(8.6, -7.0), wr=H(-3.9, 3.2), end=head + 12, th=-1), arm2="none")
 
 
 def d10():
@@ -216,13 +214,13 @@ def d10():
 
 def d11():
     hair = "pony"; out = []; F = (-66, -4, 62, 58)
-    def quad(s, arm=None, leg2=None):
+    def quad(s, arm=None, leg2=None, neck=8, head=4):
         hip = (-15, 28.3); to = 14.2; sh = add(hip, add(d2(to, 26.5), (0, 0)))
         down = dict(to=(sh[0] + .8, 2.6), bend=-1, end=-2, hand="flat")
-        Side(hip=hip, torso=to, neck=8, head=4, arm=arm or down, arm2=dict(down, to=(sh[0] + 2.4, 2.6)), leg=(-90, 180.5, 180), leg2=leg2 or (-88, 180.5, 180), hair=hair).draw(s)
+        Side(hip=hip, torso=to, neck=neck, head=head, arm=arm or down, arm2=dict(down, to=(sh[0] + 2.4, 2.6)), leg=(-90, 180.5, 180), leg2=leg2 or (-88, 180.5, 180), hair=hair).draw(s)
     s = new(); mat(s, -56, 40); quad(s); out.append(s)
     s = new(); mat(s, -56, 40); quad(s, leg2=(176, 176, -106)); arrow(s, [(-56, 11), (-56, 22)]); out.append(s)
-    s = new(); mat(s, -56, 40); quad(s, leg2=(176, 176, -106), arm=(8, 8, 6)); arrow(s, [(40, 15), (40, 27)]); out.append(s)
+    s = new(); mat(s, -56, 40); quad(s, leg2=(176, 176, -106), arm=(8, 8, 6), neck=-16, head=-14); arrow(s, [(40, 15), (40, 27)]); out.append(s)
     return out, F
 
 
@@ -261,7 +259,8 @@ def d13():
 def march(s, hair, far=False, reach=True, x=0):
     """High knee, seen from the side. far=True lifts the far knee and the near arm."""
     up, dn = (2, -92, -10), flat(x)
-    hi, lo = ((97, 91), (-100, -84)) if reach else ((-60, 14), (-120, -62))
+    # the raised far arm goes straight up, so the neck and head hide it cleanly
+    hi, lo = (((97, 91) if far else (89, 90)), (-100, -84)) if reach else ((-60, 14), (-120, -62))
     return Side(hip=(x, HY), torso=90, leg=dn if far else up, leg2=up if far else dn, arm=hi if far else lo, arm2=lo if far else hi, hair=hair, hand="relaxed").draw(s)
 
 
@@ -397,8 +396,8 @@ def side_bend(s, hair):
 def crossed_arms(s, hair):
     """Front view, arms folded across the chest. Each hand rests on the opposite upper arm."""
     shR, shL = (9.3, WY + 26.4), (-9.3, WY + 26.4)
-    aR = ik(shR, (-4.6, 66.8), L["upper"], L["fore"], 1)
-    aL = ik(shL, (5.0, 64.4), L["upper"], L["fore"], -1)
+    aR = ik(shR, (-2.8, 66.0), L["upper"], L["fore"], 1)
+    aL = ik(shL, (5.0, 63.6), L["upper"], L["fore"], -1)
     Front(hip=(0, WY), hair=hair, twist=1.0, headstyle="front",
           armR=(aR[0], aR[1], 175), armL=(aL[0], aL[1], 8),
           hand="flat", **WIDE).draw(s)
@@ -444,9 +443,10 @@ def figure_four(s, hair, lean):
     knee = (f.kn[0] - 10.5, f.kn[1] + 14.5)
     ankle = (f.kn[0] - 0.4, f.kn[1] + 6.4)
     g, _, _ = leg_geom(hip, ang(hip, knee), ang(knee, ankle), min(1.0, dist(hip, knee) / L["thigh"]), min(1.0, dist(knee, ankle) / L["shin"]))
-    s.poly(g, role="skin")
     e = lerp(hip, knee, .5)
-    s.poly(capsule(hip, e, 5.3, 4.3).difference(half(e, ang(hip, knee))), role="shorts")
+    # the shorts alone draw the round hip end; two near-equal outlines would print as one heavy ring
+    s.poly(g.intersection(half(lerp(hip, e, .5), ang(hip, knee))), role="skin")
+    s.poly(capsule(hip, e, 5.8, 4.9).difference(half(e, ang(hip, knee))), role="shorts")
     s.poly(shoe_geom(ankle, ang(knee, ankle) + 90), fill="#000", w=.7, role="shoe")
     floor(s, -32, 48)
 
