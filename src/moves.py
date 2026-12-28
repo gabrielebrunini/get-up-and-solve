@@ -416,27 +416,31 @@ def d25():
 
 
 def hip_circles(s, hair):
-    """Front view, hands on hips."""
-    Front(hip=(0, WY), hair=hair, armR=dict(to=(11.2, 56.5), bend=1, end=205), armL=dict(to=(-11.2, 56.5), bend=-1, end=-25), legR=(-88, -92), legL=(-92, -88)).draw(s)
+    """Front view, hands on hips. Legs stand straight, and each shoe meets its shin at a right angle."""
+    hy = AY + L["thigh"] + L["shin"]
+    Front(hip=(0, hy), hair=hair, square_shoes=True, armR=dict(to=(11.2, hy + 5.4), bend=1, end=205), armL=dict(to=(-11.2, hy + 5.4), bend=-1, end=-25), legR=(-90, -90), legL=(-90, -90)).draw(s)
 
 
 def figure_four(s, hair, lean):
-    """Side view, seated. One foot stays on the floor. One ankle rests on that knee."""
+    """Side view, seated. The floor shin is vertical, so that shoe meets the leg at a right angle. The other ankle rests on the knee, and that shoe is square to its own shin."""
     chair(s, -10)
     hip = (-2.0, SH - (1.2 if lean else 0))
     torso = 74 if lean else 90
+    knee_y = AY + L["shin"]
+    reach = math.sqrt(L["thigh"] ** 2 - (knee_y - hip[1]) ** 2)
+    thigh = ang(hip, (hip[0] + reach, knee_y))
     f = Side(hip=hip, torso=torso, neck=torso - (6 if lean else 0), head=torso - (12 if lean else 2),
-             leg=flat(15), leg2="none",
+             leg=(thigh, -90, 0), leg2="none",
              arm=dict(to=(7.2, 33.8 if not lean else 31.6), bend=-1, end=-12, hand="flat"),
              arm2="none", hair=hair).draw(s)
-    # the ankle rests on the knee; the foot points forward, clear of the supporting shin
-    knee = (f.kn[0] - 11.6, f.kn[1] + 15.8)
-    ankle = (f.kn[0] + 0.5, f.kn[1] + 4.8)
+    # the ankle rests on the knee; the shoe turns square to the crossed shin and stays clear of the supporting leg
+    knee = (f.kn[0] - 10.5, f.kn[1] + 14.5)
+    ankle = (f.kn[0] - 0.4, f.kn[1] + 6.4)
     g, _, _ = leg_geom(hip, ang(hip, knee), ang(knee, ankle), min(1.0, dist(hip, knee) / L["thigh"]), min(1.0, dist(knee, ankle) / L["shin"]))
     s.poly(g, role="skin")
     e = lerp(hip, knee, .5)
     s.poly(capsule(hip, e, 5.3, 4.3).difference(half(e, ang(hip, knee))), role="shorts")
-    s.poly(shoe_geom(ankle, -22), fill="#000", w=.7, role="shoe")
+    s.poly(shoe_geom(ankle, ang(knee, ankle) + 90), fill="#000", w=.7, role="shoe")
     floor(s, -32, 48)
 
 

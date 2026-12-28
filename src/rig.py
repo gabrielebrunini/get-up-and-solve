@@ -168,7 +168,9 @@ def head_front(s, base, tilt, hair, k=1.0):
     if hair == "bun":
         parts.append(Point(0, 15.6).buffer(3.1, 24))
     elif hair == "bob":
-        behind = Polygon([(-6.4, 9), (-7.4, -0.4), (7.4, -0.4), (6.4, 9)]).buffer(0.8, 12)
+        # side panels follow the head and stop at the jaw, so the neck stays open
+        left = Polygon([(-4.6, 9.2), (-6.5, 8.6), (-7.6, 6.6), (-7.9, 4.2), (-7.4, 2.2), (-6.2, 1.5), (-5.0, 2.4), (-5.2, 5.0), (-5.0, 7.4)])
+        behind = unary_union([left, affinity.scale(left, -1, 1, origin=(0, 0))]).buffer(0.45, 12)
     elif hair == "pony":
         spine = [(4.0, 11.4), (5.8, 9.6), (6.7, 6.8), (6.9, 3.8), (6.5, 0.8), (5.9, -2.0), (5.4, -4.2)]
         radii = [1.75, 1.58, 1.42, 1.28, 1.12, 0.94, 0.7]
@@ -244,6 +246,12 @@ def shoe_geom(an, foot, toe=None):
 def shoe_front(an, dx=0.0):
     r = 0.7; P = lambda x, y: (an[0] + x, an[1] + y)
     return Polygon([P(-2.0, 1.8), P(-2.9 + dx * .6, -1.6), P(-3.3 + dx, -AY + r), P(3.3 + dx, -AY + r), P(2.9 + dx * .6, -1.6), P(2.0, 1.8)]).buffer(r, 12)
+
+
+def shoe_block(an):
+    """Front shoe with a flat sole and sides square to a vertical shin."""
+    g = box(an[0] - 3.2, 0.0, an[0] + 3.2, 5.7).buffer(0.28, 8)
+    return g.intersection(box(an[0] - 8, 0.0, an[0] + 8, 8))
 
 
 def leg_geom(hp, a1, a2, k1=1.0, k2=1.0, side=True):
@@ -375,7 +383,7 @@ class Front:
     """Front-view figure. x>0 is the viewer's right. Limbs: (a1, a2[, end, k1, k2]) with k = foreshortening."""
 
     def __init__(self, hip=(0, 51), lean=0, armR=(-80, -86), armL=(-100, -94), legR=(-88, -90), legL=(-92, -90),
-                 head=None, headstyle="front", hair="short", twist=1.0, tlen=1.0, sleeve=0.5, shorts=0.58, arms_front=True, leg_over=None, shrug=0, hand="relaxed", thR=1, thL=-1):
+                 head=None, headstyle="front", hair="short", twist=1.0, tlen=1.0, sleeve=0.5, shorts=0.58, arms_front=True, leg_over=None, shrug=0, hand="relaxed", thR=1, thL=-1, square_shoes=False):
         self.p = locals(); del self.p["self"]
         self.hip = hip
 
@@ -402,7 +410,7 @@ class Front:
             g, kn, an = leg_geom(hp, spec[0], spec[1], k1, k2, side=False)
             dx = spec[2] if len(spec) > 2 and spec[2] is not None else sgn * 1.0
             s.poly(g, role="skin")
-            s.poly(shoe_front(an, dx), fill="#000", w=.7, role="shoe")
+            s.poly(shoe_block(an) if p["square_shoes"] else shoe_front(an, dx), fill="#000", w=.7, role="shoe")
             e = lerp(hp, kn, p["shorts"] if k1 > .7 else .8)
             s.poly(capsule(hp, e, 5.2, 4.9).difference(half(e, ang(hp, kn))) if k1 > .7 else capsule(hp, e, 5.7, 5.0), role="shorts")
             return kn, an
