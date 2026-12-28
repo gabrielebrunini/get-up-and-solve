@@ -152,7 +152,8 @@ def title_art():
     """The cover scene, drawn in black and white: a person puts the phone down and gets up."""
     ink = dict(skin="#fff", dark="#fff", shirt="#fff", shirt2="#fff", shorts="#fff", shorts2="#fff", shoe="#000", hairc="#000", prop="#fff", phone="#000", screen="#fff", line=1.2, ink="#000")
     k = 1.28; fl = 168
-    figs = [(28, flatfig.scrolling()), (108, flatfig.rising()), (196, flatfig.reaching()), (268, flatfig.walking())]
+    scenes = [flatfig.scrolling(), flatfig.rising(), flatfig.reaching(), flatfig.walking()]
+    figs = list(zip(flatfig.spaced(scenes, 10.0, 312.0, k), scenes))
     body = "".join(f'<g transform="translate({x:.1f} {fl:.1f}) scale({k:.3f})">{flatfig.paint(sc, k=k, **ink)}</g>' for x, sc in figs)
     return f'<svg style="margin:18pt auto 0" width="351pt" height="188pt" viewBox="0 0 351 188"><path d="M6 {fl}H345" fill="none" stroke="#000" stroke-width="1.5"/>{body}</svg>'
 

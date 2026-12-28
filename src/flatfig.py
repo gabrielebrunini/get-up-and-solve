@@ -1,5 +1,4 @@
 """Color version of the figure rig, used on the cover only. Poses are drawn by the same code as the inside of the book."""
-import math
 from rig import *
 from rig import _path
 from moves import HY, SH, flat, heel_strike, heel_up, march, stand, walk
@@ -22,34 +21,40 @@ def rrect(w, h, r):
     return box(-w / 2 + r, -h / 2 + r, w / 2 - r, h / 2 - r).buffer(r, 12)
 
 
-def hold_phone(s, wr, direction, thumb):
-    """A hand closed on the edge of a phone: palm, fingers, and a short thumb."""
+def hold_edge(s, wr, direction, thumb, reach):
+    """A hand closed on the side edge of a phone."""
     P = lambda x, y: add(wr, add(d2(direction, x), d2(direction + 90, y * thumb)))
     palm = smooth(unary_union([
-        capsule(P(0.0, 0.0), P(2.2, 0.1), 1.55, 1.9),
-        capsule(P(2.0, 0.15), P(4.4, 0.0), 1.85, 1.25),
-        capsule(P(1.3, 1.15), P(3.6, 1.9), 0.85, 0.7),
-    ]), 0.28)
+        capsule(P(0.0, 0.0), P(1.4, 0.0), 1.4, 1.6),
+        capsule(P(1.2, 0.0), P(reach, -0.1), 1.5, 0.9),
+        capsule(P(0.6, 0.9), P(2.0, 1.25), 0.58, 0.46),
+    ]), 0.18)
     s.poly(palm, role="skin")
 
 
 def scrolling(hair="bun"):
-    """Slumped over a phone in a chair. Both hands hold the phone, and the head is tipped toward the screen."""
+    """Seated in profile, looking down at a phone seen from the side."""
     s = Scene(); chair(s, -9)
-    cx, cy, tilt = 26.4, 39.6, 12
-    body = affinity.translate(affinity.rotate(rrect(7.8, 15.6, 1.45), tilt, origin=(0, 0)), cx, cy)
-    glass = affinity.translate(affinity.rotate(rrect(6.0, 12.6, 0.8), tilt, origin=(0, 0)), cx, cy)
-    Side(hip=(0, SH), torso=76, curve=2.0, neck=52, head=32, leg=flat(19.5), leg2=flat(22),
-         arm=dict(to=(23.4, 34.8), bend=-1, end=6, hand="none"),
-         arm2=dict(to=(29.2, 37.8), bend=-1, end=168, hand="none"), hair=hair).draw(s)
-    s.poly(body, role="phone")
-    s.poly(glass, stroke=False, role="screen")
-    a = math.radians(tilt)
-    top = (cx - math.sin(a) * 5.2, cy + math.cos(a) * 5.2)
-    s.line([(top[0] - 1.05 * math.cos(a), top[1] - 1.05 * math.sin(a)), (top[0] + 1.05 * math.cos(a), top[1] + 1.05 * math.sin(a))], w=1.05)
-    hold_phone(s, (22.6, 34.2), 8, 1)
-    hold_phone(s, (29.6, 37.4), 175, -1)
+    fig = Side(hip=(0, SH), torso=74, curve=1.3, neck=48, head=28, leg=flat(19.5), leg2=flat(22),
+               arm=dict(to=(21.8, 35.2), bend=-1, end=22, hand="none"),
+               arm2=dict(to=(26.0, 36.4), bend=-1, end=162, hand="none"), hair=hair).draw(s)
+    hold_edge(s, fig.wr2, 162, -1, 3.0)
+    edge = affinity.translate(affinity.rotate(rrect(1.25, 10.8, 0.56), 20, origin=(0, 0)), 24.4, 38.4)
+    s.poly(edge, stroke=False, role="phone")
+    hold_edge(s, fig.wr, 22, 1, 3.8)
     return s
+
+
+def spaced(scenes, left, right, k):
+    """Origins that leave the same gap between each figure, from the left edge to the right edge."""
+    bounds = [sc.bounds() for sc in scenes]
+    widths = [(b[2] - b[0]) * k for b in bounds]
+    gap = (right - left - sum(widths)) / (len(scenes) - 1)
+    xs, cursor = [], left
+    for b, w in zip(bounds, widths):
+        xs.append(cursor - b[0] * k)
+        cursor += w + gap
+    return xs
 
 
 def rising(hair="bob"):

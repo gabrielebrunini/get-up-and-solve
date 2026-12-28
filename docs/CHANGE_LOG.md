@@ -125,5 +125,5 @@ Page numbers in older entries refer to the 100- and 102-page versions.
 | Page 85 | The bob ends at the jaw, so the neck stays open. Each shoe meets its shin at a right angle, and the raised ankle still rests on the opposite knee. The lean-forward arrow sits clear of the face |
 | Page 94 | The moon and the sun sit side by side, with a curved arrow above and a curved arrow below, each arrowhead pointing forward along its curve |
 | Day 6 | The wait is the Starbucks line |
-| Cover and title page | The first figure holds a phone with a clear screen and bezel, head tipped toward it, and the title-page chairs are white with a black outline |
+| Cover and title page | The first figure looks down at a phone seen from the side, drawn as a thin edge. The four figures stand with the same gap between each pair. The title-page chairs are white with a black outline |
 | Ending | Day 31, the tracker and Congratulations come first. Solutions are pages 103 to 106 |

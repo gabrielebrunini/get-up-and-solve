@@ -6,7 +6,7 @@ import config as cfg
 from content import BLURB_TITLE
 from book import FONTS
 from rig import _path, box
-from flatfig import paint, scrolling, rising, reaching, walking, INK, CORAL, CREAM, TEAL, WHITE
+from flatfig import paint, scrolling, rising, reaching, walking, spaced, INK, CORAL, CREAM, TEAL, WHITE
 
 B = 9.0; W, H = 432.0, 648.0; SPINE = cfg.PAGES * 0.002252 * 72; NS = "Nunito Sans"
 FILES = {600: "SemiBold", 700: "Bold", 800: "ExtraBold", 900: "Black"}
@@ -85,8 +85,10 @@ def front(warm=True):
     for t in subtitle_lines(): fs = min(fit(t, w, 800), 19.5); y += fs * 1.0 + 5; o += T(m, y, t, fs, INK, 800)
     fl = 580; o += R(-B, fl, W + 3 * B, H + B - fl, band); k = 1.76; S = SKIN
     sk = lambda i: dict(skin=S[i][0], dark=S[i][1]); wood = dict(prop="#8a5a34")
-    o += fig(49, fl, k, scrolling(), shirt=red, shirt2=red2, **sk(0), **wood) + fig(150, fl, k, rising(), shirt=TEAL, shirt2="#0a3f3f", shorts=INK, shorts2="#000", **sk(2), **wood)
-    o += fig(268, fl, k, reaching(), shirt="#f4b740", shirt2="#d99a1f", **sk(3)) + fig(348, fl, k, walking(), shirt=red, shirt2=red2, **sk(1))
+    scenes = [scrolling(), rising(), reaching(), walking()]
+    xs = spaced(scenes, 24.0, 408.0, k)
+    o += fig(xs[0], fl, k, scenes[0], shirt=red, shirt2=red2, **sk(0), **wood) + fig(xs[1], fl, k, scenes[1], shirt=TEAL, shirt2="#0a3f3f", shorts=INK, shorts2="#000", **sk(2), **wood)
+    o += fig(xs[2], fl, k, scenes[2], shirt="#f4b740", shirt2="#d99a1f", **sk(3)) + fig(xs[3], fl, k, scenes[3], shirt=red, shirt2=red2, **sk(1))
     t = [q.strip() for q in BLURB_TITLE.rstrip(".").split(".")]
     return o + T(W / 2, fl + 24, "  \u00b7  ".join(t), 12.6, INK, 800, "middle") + T(W / 2, fl + 46, cfg.AUTHOR, 15, INK, 900, "middle")
 
