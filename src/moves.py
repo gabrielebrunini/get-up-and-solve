@@ -50,7 +50,7 @@ def d2_():
     hair = "bun"; out = []
     s = new(); door(s); Front(hip=(0, HY), hair=hair).draw(s); floor(s, -40, 40); out.append(s)
     s = new(); door(s); Front(hip=(0, HY), hair=hair, hand="flat", armR=(-4, 84, 88), armL=(184, 96, 92)).draw(s); floor(s, -40, 40); out.append(s)
-    # same doorway and arms as figure 2; the right leg and foot step forward onto the nearer floor
+    # same doorway and arms as figure 2; the right leg and foot step forward
     drop = 12.0; foot_x = 7.4; hp = (4.4, HY)
     ankle = (foot_x, AY - drop)
     scale = (dist(hp, ankle) + 0.35) / (L["thigh"] + L["shin"])
@@ -62,10 +62,8 @@ def d2_():
     shoe = affinity.scale(shoe_front(an, 1.5), 1.30, 1.30, origin=an)
     shoe = affinity.translate(shoe, 0, -drop - shoe.bounds[1])
     s.poly(shoe, fill="#000", w=.7, role="shoe")
-    near = shoe.bounds[1]
-    s.line([(-31, 0), (-33.5, near)], w=1.0); s.line([(31, 0), (33.5, near)], w=1.0); floor(s, -33.5, 34, near)
-    arrow(s, [(17.4, 8.0), (17.4, near + 4.2)]); out.append(s)
-    return out, (-34, near - 3.2, 36, 122)
+    arrow(s, [(17.4, 8.0), (17.4, shoe.bounds[1] + 4.2)]); out.append(s)
+    return out, (-34, shoe.bounds[1] - 3.2, 36, 122)
 
 
 def d3():
