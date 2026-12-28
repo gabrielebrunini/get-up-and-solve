@@ -122,7 +122,7 @@ Page numbers in older entries refer to the 100- and 102-page versions.
 | Page 64 | The plate is centered and full size, with the fork on the left and the knife on the right |
 | Page 79 | The rule icon is a phone and a clock set to 15 minutes. The crossed arms fold across the chest |
 | Page 85 | One ankle rests on the opposite knee, and the foot points forward, clear of the supporting leg |
-| Page 94 | The moon and the sun sit side by side, with a curved arrow above and a curved arrow below |
+| Page 94 | The moon and the sun sit side by side, with a curved arrow above and a curved arrow below, each arrowhead pointing forward along its curve |
 | Day 6 | The wait is the Starbucks line |
 | Cover and title page | The first figure holds a phone with a clear screen and bezel, head tipped toward it, and the title-page chairs are white with a black outline |
 | Ending | Day 31, the tracker and Congratulations come first. Solutions are pages 103 to 106 |
