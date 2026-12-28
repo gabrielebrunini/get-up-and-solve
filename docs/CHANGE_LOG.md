@@ -115,14 +115,14 @@ Page numbers in older entries refer to the 100- and 102-page versions.
 | Pages 49 and 82 | The figures have short hair, the same as page 52 |
 | Page 55 | The ponytail is gathered at the back of the head and falls in a taper |
 | Page 73 | Table plank, on a sturdy table |
-| Page 10 | The knife sits farther from the plate |
-| Page 13 | The side view faces the door. Both forearms stay on the frame, in front of the chest |
-| Page 34 | The phone is drawn charging across from the bed, with the cable and the plug |
+| Page 10 | The plate is centered and full size, with the fork on the left and the knife on the right |
+| Page 13 | Figure 3 shows the open doorway from the side: both jambs, the header, and the person still standing in the opening |
+| Page 34 | The bed is drawn at full size, and the phone charges across the room on its cable |
 | Page 58 | The figure has short hair |
-| Page 64 | A plate sits between the fork and the knife |
+| Page 64 | The plate is centered and full size, with the fork on the left and the knife on the right |
 | Page 79 | The rule icon is a phone and a clock set to 15 minutes. The crossed arms fold across the chest |
-| Page 85 | One ankle rests on the opposite knee, and the foot hangs down in front of the shin |
-| Page 94 | The sun and the moon stand apart, with an arrow from the sun to the moon |
+| Page 85 | One ankle rests on the opposite knee, and the foot points forward, clear of the supporting leg |
+| Page 94 | The moon and the sun sit side by side, with a curved arrow above and a curved arrow below |
 | Day 6 | The wait is the Starbucks line |
-| Cover and title page | The first figure holds a phone, looks at the screen, and the title-page chairs are white with a black outline |
+| Cover and title page | The first figure holds a phone with a clear screen and bezel, head tipped toward it, and the title-page chairs are white with a black outline |
 | Ending | Day 31, the tracker and Congratulations come first. Solutions are pages 103 to 106 |

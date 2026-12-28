@@ -18,29 +18,37 @@ def paint(s, skin="#c98a63", dark="#a86d49", shirt=CREAM, shirt2="#e6d7bd", shor
     return "".join(out)
 
 
+def rrect(w, h, r):
+    return box(-w / 2 + r, -h / 2 + r, w / 2 - r, h / 2 - r).buffer(r, 12)
+
+
+def hold_phone(s, wr, direction, thumb):
+    """A hand closed on the edge of a phone: palm, fingers, and a short thumb."""
+    P = lambda x, y: add(wr, add(d2(direction, x), d2(direction + 90, y * thumb)))
+    palm = smooth(unary_union([
+        capsule(P(0.0, 0.0), P(2.2, 0.1), 1.55, 1.9),
+        capsule(P(2.0, 0.15), P(4.4, 0.0), 1.85, 1.25),
+        capsule(P(1.3, 1.15), P(3.6, 1.9), 0.85, 0.7),
+    ]), 0.28)
+    s.poly(palm, role="skin")
+
+
 def scrolling(hair="bun"):
-    """Slumped over a phone in a chair. Both hands hold the phone, and the eyes look at the lit screen."""
+    """Slumped over a phone in a chair. Both hands hold the phone, and the head is tipped toward the screen."""
     s = Scene(); chair(s, -9)
-    # hands close on the phone; the phone is drawn over them so the screen stays clear
-    cx, cy, tilt = 27.4, 41.6, 22
-    body = affinity.translate(affinity.rotate(box(-2.7, -6.4, 2.7, 6.4).buffer(1.0, 8), tilt, origin=(0, 0)), cx, cy)
-    glass = affinity.translate(affinity.rotate(box(-1.7, -4.8, 1.7, 4.9).buffer(.25, 6), tilt, origin=(0, 0)), cx, cy)
-    f = Side(hip=(0, SH), torso=82, curve=2.6, neck=68, head=52, leg=flat(19.5), leg2=flat(22),
-             arm=dict(to=(24.8, 38.0), bend=-1, end=55, hand="grip"),
-             arm2=dict(to=(30.4, 40.2), bend=-1, end=130, hand="grip"), hair=hair)
-    f.draw(s)
+    cx, cy, tilt = 26.4, 39.6, 12
+    body = affinity.translate(affinity.rotate(rrect(7.8, 15.6, 1.45), tilt, origin=(0, 0)), cx, cy)
+    glass = affinity.translate(affinity.rotate(rrect(6.0, 12.6, 0.8), tilt, origin=(0, 0)), cx, cy)
+    Side(hip=(0, SH), torso=76, curve=2.0, neck=52, head=32, leg=flat(19.5), leg2=flat(22),
+         arm=dict(to=(23.4, 34.8), bend=-1, end=6, hand="none"),
+         arm2=dict(to=(29.2, 37.8), bend=-1, end=168, hand="none"), hair=hair).draw(s)
     s.poly(body, role="phone")
     s.poly(glass, stroke=False, role="screen")
-    rot = math.radians(f.head - 90)
-    eye = (f.neck_top[0] + 5.0 * math.cos(rot) - 7.0 * math.sin(rot), f.neck_top[1] + 5.0 * math.sin(rot) + 7.0 * math.cos(rot))
-    gaze = add(eye, (1.8, -1.2))
-    # field of view from the eye to the top and bottom of the screen
-    s.line([gaze, (cx - 2.2, cy + 5.0)], w=1.05)
-    s.line([gaze, (cx - 1.4, cy + 1.0)], w=1.05)
-    # light leaving the display, toward the face
-    s.line([(cx - 4.4, cy + 6.4), (cx - 8.6, cy + 9.2)], w=1.15)
-    s.line([(cx - 5.0, cy + 3.6), (cx - 9.4, cy + 4.4)], w=1.15)
-    s.line([(cx - 4.6, cy + 0.8), (cx - 8.8, cy - 0.8)], w=1.15)
+    a = math.radians(tilt)
+    top = (cx - math.sin(a) * 5.2, cy + math.cos(a) * 5.2)
+    s.line([(top[0] - 1.05 * math.cos(a), top[1] - 1.05 * math.sin(a)), (top[0] + 1.05 * math.cos(a), top[1] + 1.05 * math.sin(a))], w=1.05)
+    hold_phone(s, (22.6, 34.2), 8, 1)
+    hold_phone(s, (29.6, 37.4), 175, -1)
     return s
 
 

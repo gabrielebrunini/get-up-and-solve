@@ -50,12 +50,14 @@ def d2_():
     hair = "bun"; out = []
     s = new(); door(s); Front(hip=(0, HY), hair=hair).draw(s); floor(s, -40, 40); out.append(s)
     s = new(); door(s); Front(hip=(0, HY), hair=hair, hand="flat", armR=(-4, 84, 88), armL=(184, 96, 92)).draw(s); floor(s, -40, 40); out.append(s)
-    # side view: the person faces the frame, forearms stay on it, and the front foot steps through
-    s = new(); s.poly(box(24, 0, 30, 116)); s.poly(box(24, 116, 30, 121))
-    Side(hip=(-2, 48.6), torso=86, neck=86, head=88, leg=flat(10), leg2=heel_up(-14, 30),
-         arm=dict(to=(23.2, 76.5), bend=-1, end=90, hand="flat"),
-         arm2=dict(to=(22.6, 71.0), bend=-1, end=90, hand="flat"), hair=hair).draw(s)
-    floor(s, -32, 36); arrow(s, [(6, 60), (18, 60)]); out.append(s)
+    # side view inside the open doorway: both jambs and the header stay visible, and the front foot steps forward
+    s = new(); s.poly(box(-14, 0, -9, 116)); s.poly(box(24, 0, 29, 116)); s.poly(box(-14, 116, 29, 121))
+    Side(hip=(1.0, 48.8), torso=84, neck=84, head=86,
+         leg=dict(to=(11.5, AY), end=0, bend=1),
+         leg2=dict(to=(-6.0, AY), end=0, bend=1),
+         arm=dict(to=(23.2, 76.8), bend=-1, end=88, hand="flat"),
+         arm2=dict(to=(22.6, 71.2), bend=-1, end=88, hand="flat"), hair=hair).draw(s)
+    floor(s, -22, 36); arrow(s, [(7, 58), (17, 58)]); out.append(s)
     return out, (-34, -2, 36, 122)
 
 
@@ -427,14 +429,14 @@ def figure_four(s, hair, lean):
              leg=flat(15), leg2="none",
              arm=dict(to=(7.2, 33.8 if not lean else 31.6), bend=-1, end=-12, hand="flat"),
              arm2="none", hair=hair).draw(s)
-    # the ankle rests on the knee; the foot hangs down in front of the shin
-    knee = (f.kn[0] - 2.0, f.kn[1] + 16.5)
-    ankle = (f.kn[0] + 2.4, f.kn[1] + 3.2)
+    # the ankle rests on the knee; the foot points forward, clear of the supporting shin
+    knee = (f.kn[0] - 11.6, f.kn[1] + 15.8)
+    ankle = (f.kn[0] + 0.5, f.kn[1] + 4.8)
     g, _, _ = leg_geom(hip, ang(hip, knee), ang(knee, ankle), min(1.0, dist(hip, knee) / L["thigh"]), min(1.0, dist(knee, ankle) / L["shin"]))
     s.poly(g, role="skin")
     e = lerp(hip, knee, .5)
     s.poly(capsule(hip, e, 5.3, 4.3).difference(half(e, ang(hip, knee))), role="shorts")
-    s.poly(shoe_geom(ankle, -78), fill="#000", w=.7, role="shoe")
+    s.poly(shoe_geom(ankle, -22), fill="#000", w=.7, role="shoe")
     floor(s, -32, 48)
 
 
@@ -443,7 +445,7 @@ def d26():
     s = new(); hip_circles(s, hair); floor(s, -30, 30); arc_arrow(s, (0, 42), 20, 200, 340, ry=7); out.append(s)
     s = new(); figure_four(s, hair, False); out.append(s)
     s = new(); figure_four(s, hair, True); arrow(s, [(22, 78), (22, 64)]); out.append(s)
-    return out, (-32, -2, 46, 107)
+    return out, (-32, -2, 52, 107)
 
 
 def d27():
