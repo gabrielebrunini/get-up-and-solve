@@ -36,12 +36,12 @@ def scrolling(hair="bun"):
     """Seated in profile, looking down at a phone seen from the side."""
     s = Scene(); chair(s, -9)
     fig = Side(hip=(0, SH), torso=74, curve=1.3, neck=48, head=28, leg=flat(19.5), leg2=flat(22),
-               arm=dict(to=(21.8, 35.2), bend=-1, end=22, hand="none"),
-               arm2=dict(to=(26.0, 36.4), bend=-1, end=162, hand="none"), hair=hair).draw(s)
-    hold_edge(s, fig.wr2, 162, -1, 3.0)
-    edge = affinity.translate(affinity.rotate(rrect(1.25, 10.8, 0.56), 20, origin=(0, 0)), 24.4, 38.4)
+               arm=dict(to=(21.4, 34.8), bend=-1, end=12, hand="none"),
+               arm2=dict(to=(26.6, 36.0), bend=-1, end=172, hand="none"), hair=hair).draw(s)
+    hold_edge(s, fig.wr2, 172, -1, 2.9)
+    edge = affinity.translate(affinity.rotate(rrect(1.25, 10.8, 0.56), -35, origin=(0, 0)), 24.8, 38.0)
     s.poly(edge, stroke=False, role="phone")
-    hold_edge(s, fig.wr, 22, 1, 3.8)
+    hold_edge(s, fig.wr, 12, 1, 3.8)
     return s
 
 
