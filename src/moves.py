@@ -344,7 +344,7 @@ def d20():
     s = new(); chair(s, 17); Side(hip=(0, HY), arm=hold(17), hair=hair, **stand()).draw(s); floor(s, -30, 44); out.append(s)
     s = new(); calf_raise(s, hair); floor(s, -30, 44); out.append(s)
     s = new(); chair(s, 17); f = Side(hip=(0, HY), torso=91, leg=(-84, -158, -74), leg2=flat(0), arm=(-93, -84), arm2=hold(17), hair=hair).draw(s); floor(s, -30, 44)
-    arc_arrow(s, add(f.an, (1.8, -9)), 8.2, 70, 385, ry=4.2, head=3.2); out.append(s)
+    arc_arrow(s, add(f.an, (1.8, -9)), 8.2, 70, 305, ry=4.2, head=3.2); out.append(s)
     return out, (-31, -2, 45, 111)
 
 

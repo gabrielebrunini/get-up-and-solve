@@ -134,3 +134,4 @@ Page numbers in older entries refer to the 100- and 102-page versions.
 | Day 11 | The head sits below the reaching arm |
 | Small shapes | Removed a ring at the seated hip on day 26, a bud at the armpit of the first cover figure, a dark sliver behind the walking figure's hand and a gap between the crossed arms |
 | Cover reaching figure | The raised arm is set back, so the face can be seen |
+| Page 67 | In figure 3, the head of the ankle circle arrow follows the line and points right |
