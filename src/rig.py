@@ -100,6 +100,9 @@ class Scene:
 PROFILE = [(-4.6, 3.2), (-5.2, 7.0), (-3.6, 11.4), (0.6, 13.5), (4.4, 12.6), (6.5, 10.0), (6.75, 8.3), (6.7, 7.5), (8.75, 5.0), (8.1, 4.5), (6.95, 4.25), (7.45, 3.35), (6.95, 2.75), (7.1, 2.2), (6.55, 1.6), (6.9, 0.3), (6.0, -0.9), (4.2, -0.9), (1.2, 0.4), (-1.6, 1.2)]
 
 
+SMILE = [(6.95, 2.75), (6.2, 2.3), (5.3, 2.3), (4.55, 2.85), (4.15, 3.6)]   # from the lips back up into the cheek
+
+
 def soft(pts, n=8, tight=0.42):
     """Closed curve through the points."""
     out = []; m = len(pts)
@@ -146,6 +149,7 @@ def head_side(s, base, tilt, hair, k=1.0):
     s.poly(tf(face), role="skin")
     if h is not None: s.poly(tf(h), fill="#000", w=0.8, role="hair")
     s.poly(tf(affinity.scale(Point(5.0, 7.0).buffer(0.62, 12), 1, 1.35)), fill="#000", stroke=False, role="eye")
+    s.line([tuple(tf(Point(*q)).coords[0]) for q in SMILE], w=0.8, role="eye")
     if hair != "bob":
         s.poly(tf(affinity.scale(Point(-0.3, 6.0).buffer(1, 16), 1.45, 2.0)), w=0.8, role="skin")
 
@@ -189,7 +193,7 @@ def head_front(s, base, tilt, hair, k=1.0):
     if hair != "bald":
         s.poly(tf(unary_union(parts)), fill="#000", w=0.8, role="hair")
     for x in (-2.1, 2.1): s.poly(tf(affinity.scale(Point(x, 6.4).buffer(0.62, 12), 1, 1.35)), fill="#000", stroke=False, role="eye")
-    s.line([tuple(tf(Point(x, 2.5 + .10 * x * x)).coords[0]) for x in (-1.7, -.85, 0, .85, 1.7)], w=0.8, role="eye")
+    s.line([tuple(tf(Point(x, 2.0 + .22 * x * x)).coords[0]) for x in (-2.1, -1.4, -.7, 0, .7, 1.4, 2.1)], w=0.8, role="eye")
 
 
 # ---------------------------------------------------------------- limbs
@@ -541,6 +545,9 @@ class Front:
                 if sh.geom is not None:
                     g = affinity.rotate(affinity.scale(sh.geom, sx, 1, origin=(0, 0)), head - 90, origin=(0, 0))
                     s.poly(affinity.translate(g, *neck_top), fill=sh.fill, w=sh.w, stroke=sh.stroke, role=sh.role)
+                else:
+                    g = affinity.rotate(affinity.scale(LineString(sh.line), sx, 1, origin=(0, 0)), head - 90, origin=(0, 0))
+                    s.line(list(affinity.translate(g, *neck_top).coords), w=sh.w, role=sh.role)
         arms(front)
         return self
 
@@ -686,7 +693,7 @@ def to_svg_group(s: Scene, k: float, tx: float, ty: float):
     return "".join(out)
 
 
-def strip_svg(scenes, width=351.0, height=150.0, gap=6.0, frame=None, clip=None):
+def strip_svg(scenes, width=351.0, height=150.0, gap=6.0, frame=None, clip=None, zoom=2.3):
     """Three panels at one shared scale. frame=(x0,y0,x1,y1) in units, or None to fit all scenes."""
     if frame is None:
         bs = [s.bounds() for s in scenes]
@@ -701,7 +708,7 @@ def strip_svg(scenes, width=351.0, height=150.0, gap=6.0, frame=None, clip=None)
     pw = (width - gap * (n - 1)) / n
     top = 17.0
     fw = frames[0][2] - frames[0][0]; fh = frames[0][3] - frames[0][1]
-    k = min((pw - 4) / fw, (height - top - 4) / fh, 2.3)
+    k = min((pw - 4) / fw, (height - top - 4) / fh, zoom)
     height = min(height, max(top + fh * k + 5, 62))
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width:g} {height:g}" width="{width:g}pt" height="{height:g}pt">']
     for i, (s, f) in enumerate(zip(scenes, frames)):

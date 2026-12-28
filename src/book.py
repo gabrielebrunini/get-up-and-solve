@@ -3,7 +3,7 @@ import html, json, math, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import config as cfg, moves, icons, rig, flatfig
+import config as cfg, moves, icons, rig, figures
 from config import first_page
 from content import *
 from puzzles import STARS, MINUTES
@@ -149,13 +149,8 @@ def page_c(d):
 
 
 def title_art():
-    """The cover scene, drawn in black and white: a person puts the phone down and gets up."""
-    ink = dict(skin="#fff", dark="#fff", shirt="#fff", shirt2="#fff", shorts="#fff", shorts2="#fff", shoe="#000", hairc="#000", prop="#fff", phone="#000", screen="#fff", line=1.2, ink="#000")
-    k = 1.28; fl = 168
-    scenes = [flatfig.scrolling(), flatfig.rising(), flatfig.reaching(), flatfig.walking()]
-    figs = list(zip(flatfig.spaced(scenes, 10.0, 312.0, k), scenes))
-    body = "".join(f'<g transform="translate({x:.1f} {fl:.1f}) scale({k:.3f})">{flatfig.paint(sc, k=k, **ink)}</g>' for x, sc in figs)
-    return f'<svg style="margin:18pt auto 0" width="351pt" height="188pt" viewBox="0 0 351 188"><path d="M6 {fl}H345" fill="none" stroke="#000" stroke-width="1.5"/>{body}</svg>'
+    """The cover figures in black line: a person puts the phone down, gets up, reaches and walks."""
+    return f'<svg style="margin:18pt auto 0" width="351pt" height="188pt" viewBox="0 0 351 188">{figures.drawing(3, 182, 345, ink="#000")}</svg>'
 
 
 def front():

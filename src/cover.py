@@ -5,9 +5,10 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE);
 import config as cfg
 from content import BLURB_TITLE
 from book import FONTS
-from rig import _path, box
-from flatfig import paint, scrolling, rising, reaching, walking, spaced, INK, CORAL, CREAM, TEAL, WHITE
+import figures
+from figures import INK
 
+CORAL, CREAM, TEAL, WHITE = "#f2603f", "#fbf1df", "#0e5555", "#ffffff"
 B = 9.0; W, H = 432.0, 648.0; SPINE = cfg.PAGES * 0.002252 * 72; NS = "Nunito Sans"
 FILES = {600: "SemiBold", 700: "Bold", 800: "ExtraBold", 900: "Black"}
 
@@ -26,10 +27,13 @@ def fit(s, w, wt=900): return w / width(s, 1, wt)
 def R(x, y, w, h, fill, r=0, extra=""): return f'<rect x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" height="{h:.2f}" rx="{r}" fill="{fill}" {extra}/>'
 
 
-def fig(x, floor, k, scene, **colors): return f'<g transform="translate({x:.2f} {floor:.2f}) scale({k:.4f})">{paint(scene, k=k, **colors)}</g>'
-
-
-SKIN = [("#c98a63", "#a96c48"), ("#7d4a2f", "#613722"), ("#edbf9b", "#cf9b75"), ("#a5673f", "#84502f")]
+FIGURE_COLORS = dict(
+    skin1="#d29a72", skin2="#f0c4a0", skin2_far="#dcab85", skin3="#b4774d", skin3_far="#9a623d", skin4="#c08660", skin4_far="#a56f4c",
+    hair1="#a4572e", hair2="#7a4a2e", hair3="#5d3a26", hair4="#4a3327",
+    sweater=CREAM, jeans="#1c7a72", jeans_far="#135c56", phone="#4a4745",
+    teal="#1c7a72", navy="#4a6a96", navy_far="#3a5578",
+    mustard="#f4b740", shorts="#1c7a72", tee=CREAM, tee_far="#e2d3b6", trousers="#4a6a96",
+    chair="#a86d3c", white=WHITE, shoe="#242120", sole="#45403e")
 
 
 def tile(kind, x, y, s, c=INK, bg=WHITE, sk=0):
@@ -83,12 +87,9 @@ def front(warm=True):
     o += squeezed("S", m, y2, f, sq) + squeezed("LVE", W - m - em("LVE") * sq, y2, f, sq) + maze_o(m + em("S") * sq + gap + r, y2 - cap / 2, r, 5.6, pop, bg)
     y = y2 + 8
     for t in subtitle_lines(): fs = min(fit(t, w, 800), 19.5); y += fs * 1.0 + 5; o += T(m, y, t, fs, INK, 800)
-    fl = 580; o += R(-B, fl, W + 3 * B, H + B - fl, band); k = 1.76; S = SKIN
-    sk = lambda i: dict(skin=S[i][0], dark=S[i][1]); wood = dict(prop="#8a5a34")
-    scenes = [scrolling(), rising(), reaching(), walking()]
-    xs = spaced(scenes, 24.0, 408.0, k)
-    o += fig(xs[0], fl, k, scenes[0], shirt=red, shirt2=red2, **sk(0), **wood) + fig(xs[1], fl, k, scenes[1], shirt=TEAL, shirt2="#0a3f3f", shorts=INK, shorts2="#000", **sk(2), **wood)
-    o += fig(xs[2], fl, k, scenes[2], shirt="#f4b740", shirt2="#d99a1f", **sk(3)) + fig(xs[3], fl, k, scenes[3], shirt=red, shirt2=red2, **sk(1))
+    fl = 580; o += R(-B, fl, W + 3 * B, H + B - fl, band) 
+    line = figures.floor_weight(W - 36); o += R(-B, fl - line / 2, W + 3 * B, line, INK)
+    o += figures.drawing(18, fl, W - 36, FIGURE_COLORS)
     t = [q.strip() for q in BLURB_TITLE.rstrip(".").split(".")]
     return o + T(W / 2, fl + 24, "  \u00b7  ".join(t), 12.6, INK, 800, "middle") + T(W / 2, fl + 46, cfg.AUTHOR, 15, INK, 900, "middle")
 

@@ -139,3 +139,8 @@ Page numbers in older entries refer to the 100- and 102-page versions.
 | Page 79 | In figure 3, the visible hand now sits inside the other arm, so its outline is complete |
 | Pages 22, 34 and 37 | Removed the small piece of the far leg that stuck out above the shoe. The same fix clears it from two figures on the cover |
 | Page 19 | Redrew all three hands: a soft fist with the thumb over the fingers, a spread hand with five separate fingers, and raised fingers held by the other hand |
+| Page 25 | The table in figure 1 runs off the left edge: no left leg and no closing line |
+| Page 19 | The left arm is held in front and the right arm rests at the side. Figure 1 is a closed fist traced from the reference, figure 2 a smaller spread hand, and in figure 3 the right hand draws the left fingers back. The figures print larger |
+| Cover and title page | The four figures are traced from the supplied line drawing (`art/cover_template.png`), colored on the cover and black line on the title page |
+| Cover | The shoes are black; the socks stay white |
+| Movement pages and closing drawing | Every visible face is smiling |
