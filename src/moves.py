@@ -448,7 +448,7 @@ def d26():
     hair = "bob"; out = []
     s = new(); hip_circles(s, hair); floor(s, -30, 30); arc_arrow(s, (0, 42), 20, 200, 340, ry=7); out.append(s)
     s = new(); figure_four(s, hair, False); out.append(s)
-    s = new(); figure_four(s, hair, True); arrow(s, [(22, 78), (22, 64)]); out.append(s)
+    s = new(); figure_four(s, hair, True); arrow(s, [(32, 80), (32, 66)]); out.append(s)
     return out, (-32, -2, 52, 107)
 
 
