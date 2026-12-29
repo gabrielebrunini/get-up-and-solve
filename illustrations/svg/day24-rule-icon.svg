@@ -1,18 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="150pt" height="75pt" viewBox="236 56 736 368" fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="256" y="68" width="224" height="344" rx="34"/>
-        <path d="M339 95H397" stroke-width="12"/>
-        <!-- hashtag bubble: upper left -->
-        <path d="M296 150H346Q364 150 364 168V208Q364 226 346 226H318L298 244L300 226H296Q278 226 278 208V168Q278 150 296 150Z"/>
-        <path d="M313 169L307 207M338 169L332 207M300 180H348M296 197H344"/>
-        <!-- thumbs-up bubble: middle right -->
-        <path d="M394 208H440Q458 208 458 226V260Q458 278 440 278H438L440 298L418 278H394Q376 278 376 260V226Q376 208 394 208Z"/>
-        <path d="M392 241H403V266H392ZM403 243L415 223Q427 220 425 232L422 240H437Q446 242 441 250Q445 257 438 260Q439 267 430 267H403"/>
-        <!-- heart bubble: lower left -->
-        <path d="M304 284H350Q368 284 368 302V342Q368 360 350 360H346L348 382L326 360H304Q286 360 286 342V302Q286 284 304 284Z"/>
-        <path d="M327 343C312 332 304 325 304 315C304 302 321 299 327 312C333 299 350 302 350 315C350 325 342 332 327 343Z"/>
-        <!-- clock -->
-        <circle cx="668" cy="238" r="114"/>
-        <path d="M668 140V238H752M668 124V140M668 336V352M554 238H570M766 238H782"/>
-        <!-- 15 minutes, drawn as paths so it does not depend on a font -->
-        <path d="M838 203L860 188V284M932 188H892L887 232Q900 222 913 224Q938 228 938 253Q936 285 908 285Q890 285 880 272M956 186L949 214" stroke-width="15"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="86.1pt" height="54pt" viewBox="9 0 102 64" fill="none" stroke="#000" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 4h32q5 0 5 5v46q0 5 -5 5H16q-5 0 -5 -5V9q0 -5 5 -5zM22 52h20"/>
+        <g stroke-width="1.21">
+        <path d="M20 9H33q3 0 3 3v4q0 3 -3 3H22l-3.5 3v-3q-2 -0.6 -2 -3v-4q0 -3 3.5 -3z"/>
+        <path d="M31 22.5H44.5q3 0 3 3v4q0 3 -2 3v3l-3.5 -3H31q-3 0 -3 -3v-4q0 -3 3 -3z"/>
+        <path d="M20 36H33q3 0 3 3v4q0 3 -3 3H22l-3.5 3v-3q-2 -0.6 -2 -3v-4q0 -3 3.5 -3z"/>
+        <path d="M25.6 11L24.6 17M29 11L28 17M23 12.8H30.6M22.6 15.2H30.2"/>
+        <path d="M34 27.5h1.7v3.5H34zM35.7 28l1.8 -1.8q0.6 -0.9 0.6 -1.9q1.9 -0.4 1.5 2.9h1.9q1.1 0.4 0.5 1.3q0.7 0.9 -0.3 1.4q0.4 1.2 -1.2 1.1h-3l-1.8 -0.5"/>
+        <path d="M26.3 44C23.6 42.2 22.6 41 22.8 39.5C23.2 37.4 25.6 37.5 26.3 39.3C27 37.5 29.4 37.4 29.8 39.5C30 41 29 42.2 26.3 44Z"/>
+        </g>
+        <circle cx="76" cy="32" r="15.5"/>
+        <path d="M76 21V32H86.5M76 16.5v3M76 44.5v3M60.5 32h3M88.5 32h3"/>
+        <text x="95.5" y="36" fill="#000" stroke="none" font-family="Arial, sans-serif" font-size="11">15′</text>
         </svg>

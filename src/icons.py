@@ -24,7 +24,7 @@ I = {
     4: "M8 30L32 10L56 30M14 26v28h36v-28" + ph(25, 30, 14, 22),
     5: "M8 12h28q4 0 4 4v14q0 4 -4 4H20l-8 7v-7H8q-4 0 -4 -4V16q0 -4 4 -4zM44 24h12q4 0 4 4v14q0 4 -4 4h-2v7l-8 -7H30q-4 0 -4 -4v-2",
     6: "M6 32q26 -30 52 0q-26 30 -52 0z" + circ(32, 32, 9) + circ(32, 32, 3),
-    7: circ(32, 32, 24) + "M32 32V13M32 32L48 40M32 5v3M32 56v3M5 32h3M56 32h3",
+    7: circ(32, 32, 24) + "M32 32V18M32 32L44 38M32 11v3.5M32 49.5v3.5M11 32h3.5M49.5 32h3.5",
     8: "M16 4h32q5 0 5 5v46q0 5 -5 5H16q-5 0 -5 -5V9q0 -5 5 -5zM19 14h9v9h-9zM36 14h9v9h-9zM19 31h9v9h-9zM22 52h20|M36 31h9v9h-9z",
     9: "M5 18V7M5 18H32M8 18v-2q0-1.5 2-1.5h7q2 0 2 1.5v2M5 20h27v3.5H5zM9 23.5v15M29 23.5v15"
        + "M43 7h13q4 0 4 4v29q0 4-4 4H43q-4 0-4-4V11q0-4 4-4z"
@@ -81,25 +81,22 @@ def icon(d, size=56):
         <path d="M429 193V213Q429 228 447 228H490"/>
         <path d="M490 198H521V238H490Z M521 207H540 M521 230H540"/>
         </svg>'''
-    # Day 24: phone, three separate social bubbles, clock and the 15-minute limit.
+    # Day 24: phone and 15-minute clock, on the same 64-unit scale as the other
+    # icons (54pt high). The phone outline and bottom bar are those of Day 8.
     if d == 24:
-        return '''<svg xmlns="http://www.w3.org/2000/svg" width="150pt" height="75pt" viewBox="236 56 736 368" fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="256" y="68" width="224" height="344" rx="34"/>
-        <path d="M339 95H397" stroke-width="12"/>
-        <!-- hashtag bubble: upper left -->
-        <path d="M296 150H346Q364 150 364 168V208Q364 226 346 226H318L298 244L300 226H296Q278 226 278 208V168Q278 150 296 150Z"/>
-        <path d="M313 169L307 207M338 169L332 207M300 180H348M296 197H344"/>
-        <!-- thumbs-up bubble: middle right -->
-        <path d="M394 208H440Q458 208 458 226V260Q458 278 440 278H438L440 298L418 278H394Q376 278 376 260V226Q376 208 394 208Z"/>
-        <path d="M392 241H403V266H392ZM403 243L415 223Q427 220 425 232L422 240H437Q446 242 441 250Q445 257 438 260Q439 267 430 267H403"/>
-        <!-- heart bubble: lower left -->
-        <path d="M304 284H350Q368 284 368 302V342Q368 360 350 360H346L348 382L326 360H304Q286 360 286 342V302Q286 284 304 284Z"/>
-        <path d="M327 343C312 332 304 325 304 315C304 302 321 299 327 312C333 299 350 302 350 315C350 325 342 332 327 343Z"/>
-        <!-- clock -->
-        <circle cx="668" cy="238" r="114"/>
-        <path d="M668 140V238H752M668 124V140M668 336V352M554 238H570M766 238H782"/>
-        <!-- 15 minutes, drawn as paths so it does not depend on a font -->
-        <path d="M838 203L860 188V284M932 188H892L887 232Q900 222 913 224Q938 228 938 253Q936 285 908 285Q890 285 880 272M956 186L949 214" stroke-width="15"/>
+        return '''<svg xmlns="http://www.w3.org/2000/svg" width="86.1pt" height="54pt" viewBox="9 0 102 64" fill="none" stroke="#000" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 4h32q5 0 5 5v46q0 5 -5 5H16q-5 0 -5 -5V9q0 -5 5 -5zM22 52h20"/>
+        <g stroke-width="1.21">
+        <path d="M20 9H33q3 0 3 3v4q0 3 -3 3H22l-3.5 3v-3q-2 -0.6 -2 -3v-4q0 -3 3.5 -3z"/>
+        <path d="M31 22.5H44.5q3 0 3 3v4q0 3 -2 3v3l-3.5 -3H31q-3 0 -3 -3v-4q0 -3 3 -3z"/>
+        <path d="M20 36H33q3 0 3 3v4q0 3 -3 3H22l-3.5 3v-3q-2 -0.6 -2 -3v-4q0 -3 3.5 -3z"/>
+        <path d="M25.6 11L24.6 17M29 11L28 17M23 12.8H30.6M22.6 15.2H30.2"/>
+        <path d="M34 27.5h1.7v3.5H34zM35.7 28l1.8 -1.8q0.6 -0.9 0.6 -1.9q1.9 -0.4 1.5 2.9h1.9q1.1 0.4 0.5 1.3q0.7 0.9 -0.3 1.4q0.4 1.2 -1.2 1.1h-3l-1.8 -0.5"/>
+        <path d="M26.3 44C23.6 42.2 22.6 41 22.8 39.5C23.2 37.4 25.6 37.5 26.3 39.3C27 37.5 29.4 37.4 29.8 39.5C30 41 29 42.2 26.3 44Z"/>
+        </g>
+        <circle cx="76" cy="32" r="15.5"/>
+        <path d="M76 21V32H86.5M76 16.5v3M76 44.5v3M60.5 32h3M88.5 32h3"/>
+        <text x="95.5" y="36" fill="#000" stroke="none" font-family="Arial, sans-serif" font-size="11">15′</text>
         </svg>'''
     raw = I[d]; out = ""
     for n, part in enumerate(raw.split("|")):
