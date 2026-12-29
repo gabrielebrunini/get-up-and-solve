@@ -145,4 +145,6 @@ Page numbers in older entries refer to the 100- and 102-page versions.
 | Cover | The shoes are black. Figures 1, 2 and 4 are barefoot above the shoe; figure 3 still has white socks |
 | Movement pages and closing drawing | Every visible face is smiling |
 | Smiles | Profile and front smiles are a short line along the mouth, not a hook up the cheek |
-| Page 19 | A smaller fist in figure 1; figure 2 open hand has knuckle scallops and lower finger bases |
+| Page 19 | A smaller fist in figure 1; figure 2 open hand keeps the original shape with finger bases lowered slightly |
+| Page 34 (Day 9 icon) | Thinner bed and pillow, more space before the phone, lightning on screen, wall plug with prongs to the right |
+| Page 79 (Day 24 icon) | Larger phone with hashtag, thumbs-up and heart speech bubbles inside; clock with hand-drawn 15′ |
