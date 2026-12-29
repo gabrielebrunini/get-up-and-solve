@@ -119,19 +119,43 @@ def fist(s, sh, torso):
 
 
 def open_hand(s, sh, torso):
-    """Spread fingers with knuckles set back on the palm so the gaps read clearly."""
-    wr = arm_geom(sh, *HELD, kind="none", k1=HELD_K, k2=HELD_K)[2]; a = HELD[1]; k = .94
+    """Natural open hand: smooth palm and wrist, with four relaxed fingers set slightly lower."""
+    wr = arm_geom(sh, *HELD, kind="none", k1=HELD_K, k2=HELD_K)[2]
+    a = HELD[1]
+    k = .94
     P = lambda x, y: add(wr, add(d2(a, x * k), d2(a + 90, y * k)))
-    palm = soft([P(*q) for q in [(-1.4, 0.45), (-1.05, -2.0), (0.2, -2.55), (1.0, -1.35), (1.85, -2.65), (2.75, -1.45),
-                               (3.6, -2.55), (4.5, -1.35), (5.35, -2.45), (5.7, -0.35), (5.5, 1.05), (4.4, 2.05), (2.4, 2.35), (0.5, 2.1), (-0.85, 1.35)]], tight=.26)
+
+    # A single quiet palm contour: no scallops or bumps along the wrist/lower palm.
+    palm = soft([P(*q) for q in [
+        (-1.45, 1.35), (-.95, 1.95), (.55, 2.15), (2.15, 2.05),
+        (3.75, 1.72), (5.15, 1.05), (5.55, .05), (5.35, -.95),
+        (4.35, -1.72), (2.55, -2.02), (.65, -1.98),
+        (-.85, -1.65), (-1.45, -1.15)
+    ]], tight=.32)
+
+    # Finger roots sit lower on the palm; rounded tips and gentle splay keep
+    # the outline organic rather than looking like separate attached tubes.
     fingers = []
     for bx, by, tilt, length, r0, r1 in (
-        (2.85, 0.75, 26, 5.6, .72, .56), (3.05, 0.05, 12, 6.0, .74, .58), (2.95, -.65, -6, 5.7, .72, .56), (2.45, -1.35, -24, 5.1, .68, .52)):
-        q = P(bx, by); fingers.append(capsule(q, add(q, d2(a + tilt, length)), r0, r1))
-    q = P(0.8, 1.35); m = add(q, d2(a + 58, 2.5)); thumb = unary_union([capsule(q, m, 1.15, .82), capsule(m, add(m, d2(a + 42, 1.85)), .82, .66)])
-    arm_with_hand(s, sh, *HELD, fillet(unary_union([palm, thumb, *fingers]), .22), torso, k=HELD_K, behind=True)
-    return wr
+        (3.00, .62, 25, 5.55, .72, .56),
+        (3.12, -.02, 11, 5.95, .74, .58),
+        (2.92, -.66, -5, 5.62, .72, .56),
+        (2.38, -1.22, -22, 4.95, .68, .52),
+    ):
+        q = P(bx, by)
+        fingers.append(capsule(q, add(q, d2(a + tilt, length)), r0, r1))
 
+    # Thumb stays broad at its base and curves outward naturally.
+    q = P(.72, 1.28)
+    m = add(q, d2(a + 58, 2.55))
+    thumb = unary_union([
+        capsule(q, m, 1.16, .84),
+        capsule(m, add(m, d2(a + 43, 1.82)), .84, .66)
+    ])
+
+    hand = fillet(unary_union([palm, thumb, *fingers]), .28)
+    arm_with_hand(s, sh, *HELD, hand, torso, k=HELD_K, behind=True)
+    return wr
 
 def d4():
     hair = "bob"; out = []
