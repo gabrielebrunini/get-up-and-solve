@@ -142,5 +142,5 @@ Page numbers in older entries refer to the 100- and 102-page versions.
 | Page 25 | The table in figure 1 runs off the left edge: no left leg and no closing line |
 | Page 19 | The left arm is held in front and the right arm rests at the side. Figure 1 is a closed fist traced from the reference, figure 2 a smaller spread hand, and in figure 3 the right hand draws the left fingers back. The figures print larger |
 | Cover and title page | The four figures are traced from the supplied line drawing (`art/cover_template.png`), colored on the cover and black line on the title page |
-| Cover | The shoes are black; the socks stay white |
+| Cover | The shoes are black. Figures 1, 2 and 4 are barefoot above the shoe; figure 3 still has white socks |
 | Movement pages and closing drawing | Every visible face is smiling |
