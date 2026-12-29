@@ -85,18 +85,18 @@ def icon(d, size=56):
     # bubbles overlap as a cluster, but each pictogram stays inside its bubble.
     if d == 24:
         return '''<svg xmlns="http://www.w3.org/2000/svg" width="154pt" height="69.4pt" viewBox="0 0 582 262" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-        <!-- phone body -->
-        <rect x="44" y="31" width="166" height="203" rx="25"/>
-        <path d="M102 49H154"/>
-        <!-- hashtag bubble, upper-left -->
-        <path d="M88 64H128Q148 64 148 83V103Q148 123 128 123H108L88 139V123H87Q67 123 67 103V84Q67 64 88 64Z"/>
-        <path d="M94 81L88 106 M116 81L110 106 M85 91H132 M82 103H129"/>
-        <!-- thumbs-up bubble, middle-right -->
-        <path d="M148 113H174Q195 113 195 133V151Q195 171 175 171H163L151 185V171H148Q128 171 128 151V133Q128 113 148 113Z"/>
-        <path d="M151 147L160 130Q164 124 169 130L165 143H181Q187 143 184 151L177 164H155Z M143 145H151V164H143Z"/>
-        <!-- heart bubble, lower-left -->
-        <path d="M93 151H128Q148 151 148 171V188Q148 208 128 208H111L94 222V208H93Q73 208 73 188V171Q73 151 93 151Z"/>
-        <path d="M111 191L97 177Q90 167 101 166Q110 165 112 176Q119 165 129 167Q140 171 129 182Z"/>
+        <!-- phone body, widened slightly to give each bubble its own space -->
+        <rect x="35" y="31" width="195" height="203" rx="25"/>
+        <path d="M105 49H160"/>
+        <!-- hashtag bubble: upper-left -->
+        <path d="M76 64H112Q130 64 130 82V105Q130 123 112 123H96L79 138V123H76Q58 123 58 105V82Q58 64 76 64Z"/>
+        <path d="M83 80L78 105 M103 80L98 105 M74 91H119 M72 103H117"/>
+        <!-- thumbs-up bubble: upper-right; clear gap from hashtag -->
+        <path d="M158 105H188Q207 105 207 124V145Q207 163 188 163H176L160 178V163H158Q140 163 140 145V124Q140 105 158 105Z"/>
+        <path d="M162 139L171 121Q175 116 180 121L176 135H192Q198 135 195 143L188 156H166Z M154 137H162V156H154Z"/>
+        <!-- heart bubble: lower-left; clear gap below thumbs-up -->
+        <path d="M78 169H112Q130 169 130 187V204Q130 222 112 222H96L80 235V222H78Q60 222 60 204V187Q60 169 78 169Z"/>
+        <path d="M96 204L82 190Q75 180 86 179Q95 178 97 189Q104 178 114 180Q125 184 114 195Z"/>
         <!-- clock with four short ticks fully inside the circumference -->
         <circle cx="332" cy="132" r="67"/>
         <path d="M332 82V132H387 M332 69V79 M332 185V195 M267 132H278 M386 132H397"/>
