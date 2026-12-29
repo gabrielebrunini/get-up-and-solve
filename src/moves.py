@@ -119,28 +119,29 @@ def fist(s, sh, torso):
 
 
 def open_hand(s, sh, torso):
-    """Open hand drawn as one continuous, naturally curved silhouette."""
+    """Open hand traced as a single relaxed silhouette; fingers sit lower on the palm."""
     wr = arm_geom(sh, *HELD, kind="none", k1=HELD_K, k2=HELD_K)[2]
     a = HELD[1]
-    k = .94
+    k = .76
     P = lambda x, y: add(wr, add(d2(a, x * k), d2(a + 90, y * k)))
 
-    # Trace the outside of the forearm, raised index finger, relaxed fingers,
-    # and lower palm as one uninterrupted contour. No capsule-shaped digits.
-    contour = [
-        (-3.0, 1.35), (-1.6, 1.48), (-.2, 1.47), (1.2, 1.35),
-        (2.35, 1.18), (2.85, 1.22), (3.38, 1.92), (4.05, 2.62),
-        (4.62, 2.82), (5.02, 2.62), (5.08, 2.18), (4.62, 1.48),
-        (4.25, .92), (4.62, .83), (5.42, 1.18), (6.22, 1.50),
-        (6.76, 1.40), (6.98, 1.02), (6.78, .62), (6.18, .34),
-        (5.62, .12), (6.35, .10), (7.12, .02), (7.42, -.30),
-        (7.36, -.68), (7.02, -.94), (6.34, -1.08), (5.72, -1.16),
-        (6.34, -1.42), (6.72, -1.82), (6.62, -2.12),
-        (6.22, -2.30), (5.62, -2.24), (4.88, -2.02),
-        (4.12, -1.78), (3.30, -1.53), (2.45, -1.40),
-        (1.15, -1.39), (-.35, -1.48), (-1.75, -1.52), (-3.0, -1.48)
+    # Trace the outside from the upper forearm, over the gently raised index
+    # finger, around the four relaxed fingertips, and back along the palm.
+    # The low, rounded valleys keep the fingers from reading as separate tubes.
+    outline = [
+        (-3.8, 1.18), (-2.2, 1.27), (-.5, 1.22), (1.0, 1.10),
+        (2.10, .98), (2.55, 1.02), (2.95, 1.58), (3.55, 2.12),
+        (4.12, 2.30), (4.52, 2.16), (4.58, 1.82), (4.22, 1.22),
+        (4.05, .94), (4.42, .88), (5.15, 1.12), (5.82, 1.38),
+        (6.25, 1.30), (6.43, 1.02), (6.30, .75), (5.75, .48),
+        (5.20, .30), (5.68, .20), (6.38, .08), (6.65, -.18),
+        (6.58, -.48), (6.28, -.67), (5.65, -.78), (5.15, -.84),
+        (5.62, -1.02), (6.02, -1.30), (5.98, -1.58),
+        (5.68, -1.76), (5.18, -1.72), (4.52, -1.52),
+        (3.82, -1.30), (3.05, -1.10), (2.22, -1.02),
+        (1.02, -1.08), (-.45, -1.20), (-2.15, -1.24), (-3.8, -1.20)
     ]
-    hand = soft([P(*q) for q in contour], n=8, tight=.22)
+    hand = soft([P(*q) for q in outline], n=10, tight=.16)
     arm_with_hand(s, sh, *HELD, hand, torso, k=HELD_K, behind=True)
     return wr
 
