@@ -66,42 +66,43 @@ I = {
 
 
 def icon(d, size=56):
-    # These two rules use a deliberately wide composition so the objects remain
-    # distinct and readable at paperback size.
+    # Day 9: bed and phone are deliberately separated by a generous gap.
     if d == 9:
-        return '''<svg xmlns="http://www.w3.org/2000/svg" width="126pt" height="54pt" viewBox="0 0 150 64" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <!-- slim bed and low pillow -->
-        <path d="M10 15V49 M14 33H68V41H14Z M14 41V49 M65 41V49 M14 33V30Q14 26 19 26H31Q36 26 36 30V33"/>
-        <!-- visible separation -->
-        <path d="M73 33H91 M78 28L73 33L78 38 M86 28L91 33L86 38"/>
-        <!-- phone and charging mark -->
-        <rect x="98" y="7" width="29" height="46" rx="6"/>
-        <rect x="105" y="13" width="15" height="32" rx="1.5"/>
-        <path d="M114 19L109 29H115L111 38"/>
-        <!-- cable exits the bottom and reaches a right-facing wall plug -->
-        <path d="M112.5 53V57Q112.5 61 118 61H132"/>
-        <rect x="132" y="54" width="10" height="13" rx="1"/>
-        <path d="M142 57H147 M142 64H147"/>
+        return '''<svg xmlns="http://www.w3.org/2000/svg" width="154pt" height="58pt" viewBox="0 0 184 68" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <!-- bed: low pillow, thin mattress, simple legs -->
+        <path d="M8 8V57 M12 35H78V42H12Z M16 42V57 M74 42V57"/>
+        <path d="M16 35V31Q16 27 21 27H34Q39 27 39 31V35"/>
+        <!-- distance marker, with clear white space on both sides -->
+        <path d="M91 38H119 M97 32L91 38L97 44 M113 32L119 38L113 44"/>
+        <!-- upright phone and battery -->
+        <rect x="128" y="5" width="34" height="49" rx="7"/>
+        <rect x="136" y="12" width="18" height="34" rx="1.5"/>
+        <path d="M146 17L140 29H147L142 39"/>
+        <!-- cable curves down and right to a wall plug whose prongs face right -->
+        <path d="M145 54V59Q145 64 152 64H166"/>
+        <rect x="166" y="56" width="10" height="14" rx="1"/>
+        <path d="M176 59H182 M176 67H182"/>
         </svg>'''
+    # Day 24: phone with three separate social bubbles; clock and 15-minute
+    # limit sit to the right, with no contact between the clock and lettering.
     if d == 24:
-        return '''<svg xmlns="http://www.w3.org/2000/svg" width="145pt" height="54pt" viewBox="0 0 172 64" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <!-- larger phone -->
-        <rect x="5" y="3" width="58" height="58" rx="8"/>
-        <rect x="11" y="9" width="46" height="46" rx="2"/>
-        <path d="M27 6H41"/>
-        <!-- hashtag bubble -->
-        <path d="M17 15Q17 12 21 12H38Q43 12 43 17V25Q43 29 38 29H28L23 34V29H21Q17 29 17 25Z"/>
-        <path d="M26 16L24 25 M33 16L31 25 M22 19H37 M21 23H36"/>
-        <!-- thumbs-up bubble -->
-        <path d="M34 30Q34 27 38 27H52Q57 27 57 32V38Q57 42 53 42H48L44 47V42H38Q34 42 34 38Z"/>
-        <path d="M42 37L45 32Q46 30 48 31L47 35H52Q54 35 53 38L51 41H44L42 40Z M39 36H42V41H39Z"/>
-        <!-- heart bubble -->
-        <path d="M15 42Q15 38 20 38H35Q40 38 40 43V49Q40 53 36 53H26L21 58V53H20Q15 53 15 49Z"/>
-        <path d="M27.5 49.5L23 45Q20 41 24 41Q27 41 27.5 44Q29 41 32 41Q36 41 33 45Z"/>
-        <!-- separate clock and 15-minute limit -->
-        <circle cx="91" cy="31" r="17"/>
-        <path d="M91 18V31H104 M91 11V14 M91 48V51 M71 31H74 M108 31H111"/>
-        <text x="114" y="36" fill="#000" stroke="none" font-family="Arial, sans-serif" font-size="17" font-weight="700">15′</text>
+        return '''<svg xmlns="http://www.w3.org/2000/svg" width="154pt" height="62pt" viewBox="0 0 190 76" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <!-- phone -->
+        <rect x="5" y="3" width="57" height="70" rx="8"/>
+        <path d="M25 9H43"/>
+        <!-- hashtag bubble, upper left -->
+        <path d="M13 18Q13 14 18 14H35Q41 14 41 20V29Q41 34 35 34H25L20 40V34H18Q13 34 13 29Z"/>
+        <path d="M23 19L21 29 M30 19L28 29 M19 23H35 M18 27H34"/>
+        <!-- thumbs-up bubble, middle right -->
+        <path d="M32 35Q32 31 37 31H51Q57 31 57 37V44Q57 49 51 49H47L43 55V49H37Q32 49 32 44Z"/>
+        <path d="M40 43L43 37Q45 34 47 37L46 40H51Q53 40 52 43L50 47H43L40 46Z M37 41H40V47H37Z"/>
+        <!-- heart bubble, lower left -->
+        <path d="M15 49Q15 45 20 45H35Q41 45 41 51V59Q41 64 35 64H26L21 69V64H20Q15 64 15 59Z"/>
+        <path d="M28 59L23 54Q20 50 24 49Q27 48 28 52Q30 48 33 49Q37 50 33 54Z"/>
+        <!-- clock with a clear 15-minute label -->
+        <circle cx="105" cy="38" r="23"/>
+        <path d="M105 19V38H124 M105 9V13 M105 63V67 M76 38H81 M129 38H134"/>
+        <text x="140" y="46" fill="#000" stroke="none" font-family="Arial, sans-serif" font-size="19" font-weight="700">15′</text>
         </svg>'''
     raw = I[d]; out = ""
     for n, part in enumerate(raw.split("|")):
