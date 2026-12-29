@@ -81,27 +81,25 @@ def icon(d, size=56):
         <path d="M429 193V213Q429 228 447 228H490"/>
         <path d="M490 198H521V238H490Z M521 207H540 M521 230H540"/>
         </svg>'''
-    # Day 24: match the supplied phone-and-clock composition. The three
-    # bubbles overlap as a cluster, but each pictogram stays inside its bubble.
+    # Day 24: phone, three separate social bubbles, clock and the 15-minute limit.
     if d == 24:
-        return '''<svg xmlns="http://www.w3.org/2000/svg" width="154pt" height="69.4pt" viewBox="0 0 582 262" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-        <!-- phone body, widened slightly to give each bubble its own space -->
-        <rect x="35" y="31" width="195" height="203" rx="25"/>
-        <path d="M105 49H160"/>
-        <!-- hashtag bubble: upper-left -->
-        <path d="M76 64H112Q130 64 130 82V105Q130 123 112 123H96L79 138V123H76Q58 123 58 105V82Q58 64 76 64Z"/>
-        <path d="M83 80L78 105 M103 80L98 105 M74 91H119 M72 103H117"/>
-        <!-- thumbs-up bubble: upper-right; clear gap from hashtag -->
-        <path d="M158 105H188Q207 105 207 124V145Q207 163 188 163H176L160 178V163H158Q140 163 140 145V124Q140 105 158 105Z"/>
-        <path d="M162 139L171 121Q175 116 180 121L176 135H192Q198 135 195 143L188 156H166Z M154 137H162V156H154Z"/>
-        <!-- heart bubble: lower-left; clear gap below thumbs-up -->
-        <path d="M78 169H112Q130 169 130 187V204Q130 222 112 222H96L80 235V222H78Q60 222 60 204V187Q60 169 78 169Z"/>
-        <path d="M96 204L82 190Q75 180 86 179Q95 178 97 189Q104 178 114 180Q125 184 114 195Z"/>
-        <!-- clock with four short ticks fully inside the circumference -->
-        <circle cx="332" cy="132" r="67"/>
-        <path d="M332 82V132H387 M332 69V79 M332 185V195 M267 132H278 M386 132H397"/>
-        <!-- 15-minute limit -->
-        <text x="435" y="155" fill="#000" stroke="none" font-family="Arial, sans-serif" font-size="54" font-weight="700">15′</text>
+        return '''<svg xmlns="http://www.w3.org/2000/svg" width="150pt" height="75pt" viewBox="236 56 736 368" fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="256" y="68" width="224" height="344" rx="34"/>
+        <path d="M339 95H397" stroke-width="12"/>
+        <!-- hashtag bubble: upper left -->
+        <path d="M296 150H346Q364 150 364 168V208Q364 226 346 226H318L298 244L300 226H296Q278 226 278 208V168Q278 150 296 150Z"/>
+        <path d="M313 169L307 207M338 169L332 207M300 180H348M296 197H344"/>
+        <!-- thumbs-up bubble: middle right -->
+        <path d="M394 208H440Q458 208 458 226V260Q458 278 440 278H438L440 298L418 278H394Q376 278 376 260V226Q376 208 394 208Z"/>
+        <path d="M392 241H403V266H392ZM403 243L415 223Q427 220 425 232L422 240H437Q446 242 441 250Q445 257 438 260Q439 267 430 267H403"/>
+        <!-- heart bubble: lower left -->
+        <path d="M304 284H350Q368 284 368 302V342Q368 360 350 360H346L348 382L326 360H304Q286 360 286 342V302Q286 284 304 284Z"/>
+        <path d="M327 343C312 332 304 325 304 315C304 302 321 299 327 312C333 299 350 302 350 315C350 325 342 332 327 343Z"/>
+        <!-- clock -->
+        <circle cx="668" cy="238" r="114"/>
+        <path d="M668 140V238H752M668 124V140M668 336V352M554 238H570M766 238H782"/>
+        <!-- 15 minutes, drawn as paths so it does not depend on a font -->
+        <path d="M838 203L860 188V284M932 188H892L887 232Q900 222 913 224Q938 228 938 253Q936 285 908 285Q890 285 880 272M956 186L949 214" stroke-width="15"/>
         </svg>'''
     raw = I[d]; out = ""
     for n, part in enumerate(raw.split("|")):

@@ -119,29 +119,23 @@ def fist(s, sh, torso):
 
 
 def open_hand(s, sh, torso):
-    """Open hand scaled to the arm: broad palm and full-height relaxed fingers."""
+    """Open hand, fingers spread, traced from the author's reference; finger roots sit low on the palm."""
     wr = arm_geom(sh, *HELD, kind="none", k1=HELD_K, k2=HELD_K)[2]
     a = HELD[1]
-    # Keep the wrist anchor and arm length, but enlarge the hand vertically
-    # so the palm and fingers are proportionate to the extended forearm.
-    sx, sy = 1.34, 1.62
-    P = lambda x, y: add(wr, add(d2(a, x * sx), d2(a + 90, y * sy)))
+    # reference pixels: the wrist is at (322, 236); fingers point right, thumb up
+    P = lambda x, y: add(wr, add(d2(a, (x - 322) * .034), d2(a + 90, (236 - y) * .037)))
     outline = [
-        (-3.8, 1.18), (-2.2, 1.27), (-.5, 1.22), (1.0, 1.10),
-        (2.10, .98), (2.55, 1.02), (2.95, 1.58), (3.55, 2.12),
-        (4.12, 2.30), (4.52, 2.16), (4.58, 1.82), (4.22, 1.22),
-        (4.05, .94), (4.42, .88), (5.15, 1.12), (5.82, 1.38),
-        (6.25, 1.30), (6.43, 1.02), (6.30, .75), (5.75, .48),
-        (5.20, .30), (5.68, .20), (6.38, .08), (6.65, -.18),
-        (6.58, -.48), (6.28, -.67), (5.65, -.78), (5.15, -.84),
-        (5.62, -1.02), (6.02, -1.30), (5.98, -1.58),
-        (5.68, -1.76), (5.18, -1.72), (4.52, -1.52),
-        (3.82, -1.30), (3.05, -1.10), (2.22, -1.02),
-        (1.02, -1.08), (-.45, -1.20), (-2.15, -1.24), (-3.8, -1.20)
+        (210, 188), (270, 188), (322, 185), (342, 176), (375, 143), (415, 118), (446, 98), (462, 99), (468, 112), (458, 130),
+        (432, 155), (416, 176), (424, 185), (446, 183), (500, 164), (560, 139), (579, 138), (588, 150), (580, 164),
+        (540, 180), (505, 196), (498, 208), (512, 214), (560, 207), (605, 202), (620, 209), (621, 224), (607, 232),
+        (560, 237), (520, 242), (508, 252), (522, 260), (560, 268), (598, 281), (606, 296), (592, 308), (560, 305),
+        (505, 292), (482, 296), (482, 308), (502, 326), (526, 350), (529, 368), (515, 373), (490, 362),
+        (430, 328), (385, 312), (350, 305), (310, 283), (260, 283), (210, 283)
     ]
     hand = soft([P(*q) for q in outline], n=10, tight=.16)
     arm_with_hand(s, sh, *HELD, hand, torso, k=HELD_K, behind=True)
     return wr
+
 
 def d4():
     hair = "bob"; out = []
@@ -154,7 +148,7 @@ def d4():
         s = new(); wr = hand(s, left, torso)
         Side(arm=(-94, -86), arm2="none", **b).draw(s); out.append(s)
     for dy in (1, -1):
-        arrow(out[1], [add(wr, (6.4, dy * 6.0)), add(wr, (9.6, dy * 10.6))], head=2.8)
+        arrow(out[1], [add(wr, (7.4, dy * 6.6)), add(wr, (11.2, dy * 11.4))], head=2.8)
 
     # the right hand takes the left fingers and draws them back
     s = new(); wr = arm_geom(left, *HELD, kind="none", k1=HELD_K, k2=HELD_K)[2]

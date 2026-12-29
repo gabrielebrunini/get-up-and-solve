@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="54pt" height="54pt" stroke="#000" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12h10q4 0 4 4v28q0 4 -4 4h-10q-4 0 -4 -4v-28q0 -4 4 -4zM13.0 44h4M12 24h8M12 30h6M12 36h8M32 34a13 13 0 1 0 26 0a13 13 0 1 0 -26 0zM45 34V24M45 34h9M45 21v2.6M58 34h-2.6M45 47v-2.6M32 34h2.6" fill="none"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="150pt" height="75pt" viewBox="236 56 736 368" fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="256" y="68" width="224" height="344" rx="34"/>
+        <path d="M339 95H397" stroke-width="12"/>
+        <!-- hashtag bubble: upper left -->
+        <path d="M296 150H346Q364 150 364 168V208Q364 226 346 226H318L298 244L300 226H296Q278 226 278 208V168Q278 150 296 150Z"/>
+        <path d="M313 169L307 207M338 169L332 207M300 180H348M296 197H344"/>
+        <!-- thumbs-up bubble: middle right -->
+        <path d="M394 208H440Q458 208 458 226V260Q458 278 440 278H438L440 298L418 278H394Q376 278 376 260V226Q376 208 394 208Z"/>
+        <path d="M392 241H403V266H392ZM403 243L415 223Q427 220 425 232L422 240H437Q446 242 441 250Q445 257 438 260Q439 267 430 267H403"/>
+        <!-- heart bubble: lower left -->
+        <path d="M304 284H350Q368 284 368 302V342Q368 360 350 360H346L348 382L326 360H304Q286 360 286 342V302Q286 284 304 284Z"/>
+        <path d="M327 343C312 332 304 325 304 315C304 302 321 299 327 312C333 299 350 302 350 315C350 325 342 332 327 343Z"/>
+        <!-- clock -->
+        <circle cx="668" cy="238" r="114"/>
+        <path d="M668 140V238H752M668 124V140M668 336V352M554 238H570M766 238H782"/>
+        <!-- 15 minutes, drawn as paths so it does not depend on a font -->
+        <path d="M838 203L860 188V284M932 188H892L887 232Q900 222 913 224Q938 228 938 253Q936 285 908 285Q890 285 880 272M956 186L949 214" stroke-width="15"/>
+        </svg>
