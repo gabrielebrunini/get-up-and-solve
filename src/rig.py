@@ -100,7 +100,7 @@ class Scene:
 PROFILE = [(-4.6, 3.2), (-5.2, 7.0), (-3.6, 11.4), (0.6, 13.5), (4.4, 12.6), (6.5, 10.0), (6.75, 8.3), (6.7, 7.5), (8.75, 5.0), (8.1, 4.5), (6.95, 4.25), (7.45, 3.35), (6.95, 2.75), (7.1, 2.2), (6.55, 1.6), (6.9, 0.3), (6.0, -0.9), (4.2, -0.9), (1.2, 0.4), (-1.6, 1.2)]
 
 
-SMILE = [(6.95, 2.75), (6.2, 2.3), (5.3, 2.3), (4.55, 2.85), (4.15, 3.6)]   # from the lips back up into the cheek
+SMILE = [(5.35, 2.47), (6.15, 2.46), (6.85, 2.47)]   # almost level — a hint, not a grin
 
 
 def soft(pts, n=8, tight=0.42):
@@ -149,7 +149,7 @@ def head_side(s, base, tilt, hair, k=1.0):
     s.poly(tf(face), role="skin")
     if h is not None: s.poly(tf(h), fill="#000", w=0.8, role="hair")
     s.poly(tf(affinity.scale(Point(5.0, 7.0).buffer(0.62, 12), 1, 1.35)), fill="#000", stroke=False, role="eye")
-    s.line([tuple(tf(Point(*q)).coords[0]) for q in SMILE], w=0.8, role="eye")
+    s.line([tuple(tf(Point(*q)).coords[0]) for q in SMILE], w=0.65, role="eye")
     if hair != "bob":
         s.poly(tf(affinity.scale(Point(-0.3, 6.0).buffer(1, 16), 1.45, 2.0)), w=0.8, role="skin")
 
@@ -193,7 +193,7 @@ def head_front(s, base, tilt, hair, k=1.0):
     if hair != "bald":
         s.poly(tf(unary_union(parts)), fill="#000", w=0.8, role="hair")
     for x in (-2.1, 2.1): s.poly(tf(affinity.scale(Point(x, 6.4).buffer(0.62, 12), 1, 1.35)), fill="#000", stroke=False, role="eye")
-    s.line([tuple(tf(Point(x, 2.0 + .22 * x * x)).coords[0]) for x in (-2.1, -1.4, -.7, 0, .7, 1.4, 2.1)], w=0.8, role="eye")
+    s.line([tuple(tf(Point(x, 2.35 + .03 * x * x)).coords[0]) for x in (-1.6, -.8, 0, .8, 1.6)], w=0.65, role="eye")
 
 
 # ---------------------------------------------------------------- limbs

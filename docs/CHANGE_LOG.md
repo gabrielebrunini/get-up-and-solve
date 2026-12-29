@@ -144,3 +144,5 @@ Page numbers in older entries refer to the 100- and 102-page versions.
 | Cover and title page | The four figures are traced from the supplied line drawing (`art/cover_template.png`), colored on the cover and black line on the title page |
 | Cover | The shoes are black. Figures 1, 2 and 4 are barefoot above the shoe; figure 3 still has white socks |
 | Movement pages and closing drawing | Every visible face is smiling |
+| Smiles | Profile and front smiles are a short line along the mouth, not a hook up the cheek |
+| Page 19 | A smaller fist in figure 1; figure 2 open hand has knuckle scallops and lower finger bases |
