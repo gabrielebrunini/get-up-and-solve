@@ -119,41 +119,28 @@ def fist(s, sh, torso):
 
 
 def open_hand(s, sh, torso):
-    """Natural open hand: smooth palm and wrist, with four relaxed fingers set slightly lower."""
+    """Open hand drawn as one continuous, naturally curved silhouette."""
     wr = arm_geom(sh, *HELD, kind="none", k1=HELD_K, k2=HELD_K)[2]
     a = HELD[1]
     k = .94
     P = lambda x, y: add(wr, add(d2(a, x * k), d2(a + 90, y * k)))
 
-    # A single quiet palm contour: no scallops or bumps along the wrist/lower palm.
-    palm = soft([P(*q) for q in [
-        (-1.45, 1.35), (-.95, 1.78), (.55, 1.88), (2.15, 1.82),
-        (3.75, 1.55), (5.15, .95), (5.55, .05), (5.35, -.78),
-        (4.35, -1.28), (2.55, -1.42), (.65, -1.42),
-        (-.85, -1.36), (-1.45, -1.12)
-    ]], tight=.32)
-
-    # Finger roots sit lower on the palm; rounded tips and gentle splay keep
-    # the outline organic rather than looking like separate attached tubes.
-    fingers = []
-    for bx, by, tilt, length, r0, r1 in (
-        (3.00, .62, 25, 5.55, .72, .56),
-        (3.12, -.02, 11, 5.95, .74, .58),
-        (2.92, -.66, -5, 5.62, .72, .56),
-        (2.38, -1.22, -22, 4.95, .68, .52),
-    ):
-        q = P(bx, by)
-        fingers.append(capsule(q, add(q, d2(a + tilt, length)), r0, r1))
-
-    # Thumb stays broad at its base and curves outward naturally.
-    q = P(.72, 1.28)
-    m = add(q, d2(a + 58, 2.55))
-    thumb = unary_union([
-        capsule(q, m, 1.16, .84),
-        capsule(m, add(m, d2(a + 43, 1.82)), .84, .66)
-    ])
-
-    hand = fillet(unary_union([palm, thumb, *fingers]), .28)
+    # Trace the outside of the forearm, raised index finger, relaxed fingers,
+    # and lower palm as one uninterrupted contour. No capsule-shaped digits.
+    contour = [
+        (-3.0, 1.35), (-1.6, 1.48), (-.2, 1.47), (1.2, 1.35),
+        (2.35, 1.18), (2.85, 1.22), (3.38, 1.92), (4.05, 2.62),
+        (4.62, 2.82), (5.02, 2.62), (5.08, 2.18), (4.62, 1.48),
+        (4.25, .92), (4.62, .83), (5.42, 1.18), (6.22, 1.50),
+        (6.76, 1.40), (6.98, 1.02), (6.78, .62), (6.18, .34),
+        (5.62, .12), (6.35, .10), (7.12, .02), (7.42, -.30),
+        (7.36, -.68), (7.02, -.94), (6.34, -1.08), (5.72, -1.16),
+        (6.34, -1.42), (6.72, -1.82), (6.62, -2.12),
+        (6.22, -2.30), (5.62, -2.24), (4.88, -2.02),
+        (4.12, -1.78), (3.30, -1.53), (2.45, -1.40),
+        (1.15, -1.39), (-.35, -1.48), (-1.75, -1.52), (-3.0, -1.48)
+    ]
+    hand = soft([P(*q) for q in contour], n=8, tight=.22)
     arm_with_hand(s, sh, *HELD, hand, torso, k=HELD_K, behind=True)
     return wr
 
