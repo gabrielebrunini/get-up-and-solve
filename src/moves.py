@@ -122,7 +122,7 @@ def open_hand(s, sh, torso):
     """Open hand traced as a single relaxed silhouette; fingers sit lower on the palm."""
     wr = arm_geom(sh, *HELD, kind="none", k1=HELD_K, k2=HELD_K)[2]
     a = HELD[1]
-    k = .76
+    k = 1.08
     P = lambda x, y: add(wr, add(d2(a, x * k), d2(a + 90, y * k)))
 
     # Trace the outside from the upper forearm, over the gently raised index
