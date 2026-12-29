@@ -119,12 +119,17 @@ def fist(s, sh, torso):
 
 
 def open_hand(s, sh, torso):
-    wr = arm_geom(sh, *HELD, kind="none", k1=HELD_K, k2=HELD_K)[2]; a = HELD[1]; P = lambda x, y: add(wr, add(d2(a, x * 1.02), d2(a + 90, y * 1.02)))
-    parts = [soft([P(*q) for q in [(-1.2, 1.7), (1.2, 2.2), (3.4, 2.7), (5.1, 2.2), (5.5, 0), (4.9, -2.5), (2.6, -2.7), (.6, -2.1), (-1.2, -1.7)]], tight=.3)]
-    for base, tilt, length in (((4.4, 0.95), 27, 4.6), ((4.9, 0.0), 8, 5.3), ((4.8, -1.25), -12, 5.0), ((4.0, -2.35), -35, 3.9)):
-        q = P(*base); parts.append(capsule(q, add(q, d2(a + tilt, length * .96)), .86, .7))
-    q = P(1.3, 1.4); m = add(q, d2(a + 64, 2.9)); parts += [capsule(q, m, 1.35, .9), capsule(m, add(m, d2(a + 45, 2.0)), .9, .7)]
-    arm_with_hand(s, sh, *HELD, fillet(unary_union(parts), .25), torso, k=HELD_K, behind=True)
+    """Spread fingers with knuckles set back on the palm so the gaps read clearly."""
+    wr = arm_geom(sh, *HELD, kind="none", k1=HELD_K, k2=HELD_K)[2]; a = HELD[1]; k = .94
+    P = lambda x, y: add(wr, add(d2(a, x * k), d2(a + 90, y * k)))
+    palm = soft([P(*q) for q in [(-1.4, 0.45), (-1.05, -2.0), (0.2, -2.55), (1.0, -1.35), (1.85, -2.65), (2.75, -1.45),
+                               (3.6, -2.55), (4.5, -1.35), (5.35, -2.45), (5.7, -0.35), (5.5, 1.05), (4.4, 2.05), (2.4, 2.35), (0.5, 2.1), (-0.85, 1.35)]], tight=.26)
+    fingers = []
+    for bx, by, tilt, length, r0, r1 in (
+        (2.85, 1.05, 26, 5.6, .72, .56), (3.05, 0.35, 12, 6.0, .74, .58), (2.95, -.35, -6, 5.7, .72, .56), (2.45, -1.05, -24, 5.1, .68, .52)):
+        q = P(bx, by); fingers.append(capsule(q, add(q, d2(a + tilt, length)), r0, r1))
+    q = P(0.8, 1.35); m = add(q, d2(a + 58, 2.5)); thumb = unary_union([capsule(q, m, 1.15, .82), capsule(m, add(m, d2(a + 42, 1.85)), .82, .66)])
+    arm_with_hand(s, sh, *HELD, fillet(unary_union([palm, thumb, *fingers]), .22), torso, k=HELD_K, behind=True)
     return wr
 
 
