@@ -126,7 +126,7 @@ def open_hand(s, sh, torso):
                                (3.6, -2.55), (4.5, -1.35), (5.35, -2.45), (5.7, -0.35), (5.5, 1.05), (4.4, 2.05), (2.4, 2.35), (0.5, 2.1), (-0.85, 1.35)]], tight=.26)
     fingers = []
     for bx, by, tilt, length, r0, r1 in (
-        (2.85, 1.05, 26, 5.6, .72, .56), (3.05, 0.35, 12, 6.0, .74, .58), (2.95, -.35, -6, 5.7, .72, .56), (2.45, -1.05, -24, 5.1, .68, .52)):
+        (2.85, 0.75, 26, 5.6, .72, .56), (3.05, 0.05, 12, 6.0, .74, .58), (2.95, -.65, -6, 5.7, .72, .56), (2.45, -1.35, -24, 5.1, .68, .52)):
         q = P(bx, by); fingers.append(capsule(q, add(q, d2(a + tilt, length)), r0, r1))
     q = P(0.8, 1.35); m = add(q, d2(a + 58, 2.5)); thumb = unary_union([capsule(q, m, 1.15, .82), capsule(m, add(m, d2(a + 42, 1.85)), .82, .66)])
     arm_with_hand(s, sh, *HELD, fillet(unary_union([palm, thumb, *fingers]), .22), torso, k=HELD_K, behind=True)
