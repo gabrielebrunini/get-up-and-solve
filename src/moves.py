@@ -124,7 +124,7 @@ def open_hand(s, sh, torso):
     a = HELD[1]
     # Keep the wrist anchor and arm length, but enlarge the hand vertically
     # so the palm and fingers are proportionate to the extended forearm.
-    sx, sy = 1.08, 1.62
+    sx, sy = 1.34, 1.62
     P = lambda x, y: add(wr, add(d2(a, x * sx), d2(a + 90, y * sy)))
     outline = [
         (-3.8, 1.18), (-2.2, 1.27), (-.5, 1.22), (1.0, 1.10),
