@@ -88,19 +88,19 @@ def icon(d, size=56):
         <!-- phone body -->
         <rect x="44" y="31" width="166" height="203" rx="25"/>
         <path d="M102 49H154"/>
-        <!-- hashtag bubble -->
+        <!-- hashtag bubble, upper-left -->
         <path d="M88 64H128Q148 64 148 83V103Q148 123 128 123H108L88 139V123H87Q67 123 67 103V84Q67 64 88 64Z"/>
-        <path d="M93 80L86 108 M116 80L109 108 M83 91H132 M80 104H128"/>
-        <!-- thumbs-up bubble, middle right; its symbol stays inside -->
-        <path d="M145 113H174Q195 113 195 133V151Q195 171 175 171H163L151 185V171H145Q125 171 125 151V133Q125 113 145 113Z"/>
-        <path d="M151 148L160 130Q164 124 169 130L165 143H181Q187 143 184 151L177 164H155Z M143 145H151V164H143Z"/>
-        <!-- heart bubble, lower left -->
-        <path d="M93 153H128Q148 153 148 173V190Q148 210 128 210H111L94 225V210H93Q73 210 73 190V173Q73 153 93 153Z"/>
-        <path d="M110 190L96 176Q89 166 100 165Q109 164 111 175Q118 164 128 166Q139 170 128 181Z"/>
-        <!-- clock: all four small ticks are INSIDE the circular outline -->
+        <path d="M94 81L88 106 M116 81L110 106 M85 91H132 M82 103H129"/>
+        <!-- thumbs-up bubble, middle-right -->
+        <path d="M148 113H174Q195 113 195 133V151Q195 171 175 171H163L151 185V171H148Q128 171 128 151V133Q128 113 148 113Z"/>
+        <path d="M151 147L160 130Q164 124 169 130L165 143H181Q187 143 184 151L177 164H155Z M143 145H151V164H143Z"/>
+        <!-- heart bubble, lower-left -->
+        <path d="M93 158H128Q148 158 148 178V195Q148 215 128 215H111L94 230V215H93Q73 215 73 195V178Q73 158 93 158Z"/>
+        <path d="M111 198L97 184Q90 174 101 173Q110 172 112 183Q119 172 129 174Q140 178 129 189Z"/>
+        <!-- clock with four short ticks fully inside the circumference -->
         <circle cx="332" cy="132" r="67"/>
-        <path d="M332 83V132H387 M332 67V78 M332 186V197 M267 132H278 M386 132H397"/>
-        <!-- fifteen-minute label separated from clock -->
+        <path d="M332 82V132H387 M332 69V79 M332 185V195 M267 132H278 M386 132H397"/>
+        <!-- 15-minute limit -->
         <text x="435" y="155" fill="#000" stroke="none" font-family="Arial, sans-serif" font-size="54" font-weight="700">15′</text>
         </svg>'''
     raw = I[d]; out = ""
