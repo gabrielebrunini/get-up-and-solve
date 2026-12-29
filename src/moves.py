@@ -119,15 +119,13 @@ def fist(s, sh, torso):
 
 
 def open_hand(s, sh, torso):
-    """Open hand traced as a single relaxed silhouette; fingers sit lower on the palm."""
+    """Open hand scaled to the arm: broad palm and full-height relaxed fingers."""
     wr = arm_geom(sh, *HELD, kind="none", k1=HELD_K, k2=HELD_K)[2]
     a = HELD[1]
-    k = 1.08
-    P = lambda x, y: add(wr, add(d2(a, x * k), d2(a + 90, y * k)))
-
-    # Trace the outside from the upper forearm, over the gently raised index
-    # finger, around the four relaxed fingertips, and back along the palm.
-    # The low, rounded valleys keep the fingers from reading as separate tubes.
+    # Keep the wrist anchor and arm length, but enlarge the hand vertically
+    # so the palm and fingers are proportionate to the extended forearm.
+    sx, sy = 1.08, 1.62
+    P = lambda x, y: add(wr, add(d2(a, x * sx), d2(a + 90, y * sy)))
     outline = [
         (-3.8, 1.18), (-2.2, 1.27), (-.5, 1.22), (1.0, 1.10),
         (2.10, .98), (2.55, 1.02), (2.95, 1.58), (3.55, 2.12),
